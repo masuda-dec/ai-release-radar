@@ -1,7 +1,101 @@
 {
-  "generatedAt": "2026-11-28T03:43:31Z",
+  "generatedAt": "2026-11-29T02:49:31Z",
   "note": "公式ソースを毎日確認。自動取得・機械評価と編集済み情報は明確に区別しています。プラン/利用条件は必ず出典を確認してください。",
   "items": [
+    {
+      "id": "watch:f47b84e4746aa76c2d",
+      "date": "2026-11-29",
+      "product": "Anthropic ニュース",
+      "category": "連携・自動化",
+      "title": "公式ページに変更を検知：Anthropic ニュース",
+      "score": 2,
+      "summary": "公開ページの本文が前回取得時と変わりました。新しいリリースとは限りません。内容の確認が必要です。",
+      "why": "普段使っているツールに変更があった可能性があります。ただし内容は未確認なので導入判断は保留してください。",
+      "try": "リンク先で新着日付と変更点を確認してください。重要な場合は手動で編集済みの情報に更新します。",
+      "availability": "更新検知のみ。新機能やプラン対応は確認できていません。",
+      "sourceUrl": "https://www.anthropic.com/news",
+      "sourceName": "公式ページ監視",
+      "status": "要確認",
+      "reviewed": false,
+      "channel": "stable",
+      "tags": [
+        "要確認",
+        "変更監視"
+      ],
+      "auto": true,
+      "sourceText": "公開ページの本文が前回取得時と変わりました。新しいリリースとは限りません。内容の確認が必要です。",
+      "details": {
+        "schemaVersion": 1,
+        "mode": "rule",
+        "inputHash": "c81d9b32114558bd95b3",
+        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
+        "change": "公式ページの本文ハッシュが変化しました。リリースを確認したものではありません。",
+        "before": "以前の本文ハッシュを保存していました。",
+        "after": "本文の差分内容・公開日・新機能は未確認です。",
+        "workflow": "Antigravity等の公式Changelogを開き、記載された日付とバージョンを確認する。リリースが確認できるまでは導入判断を保留します。",
+        "steps": [
+          "公式出典の最新日付とバージョンを読む。",
+          "新機能・不具合修正・レイアウト変更のどれかを見分け、リリース本文があれば編集済み情報を追加する。"
+        ],
+        "commands": [],
+        "benefit": "ページの変更を見落としにくくします。新機能が使えることの証明にはなりません。",
+        "environment": "更新検知のみ。新機能やプラン対応は確認できていません。",
+        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
+        "community": {
+          "status": "not_searched",
+          "checkedAt": null,
+          "searches": [],
+          "sources": []
+        }
+      }
+    },
+    {
+      "id": "watch:2bbc43fc486366c405",
+      "date": "2026-11-29",
+      "product": "OpenBot Changelog",
+      "category": "連携・自動化",
+      "title": "公式ページに変更を検知：OpenBot Changelog",
+      "score": 2,
+      "summary": "公開ページの本文が前回取得時と変わりました。新しいリリースとは限りません。内容の確認が必要です。",
+      "why": "普段使っているツールに変更があった可能性があります。ただし内容は未確認なので導入判断は保留してください。",
+      "try": "リンク先で新着日付と変更点を確認してください。重要な場合は手動で編集済みの情報に更新します。",
+      "availability": "更新検知のみ。新機能やプラン対応は確認できていません。",
+      "sourceUrl": "https://openbot.run/changelog",
+      "sourceName": "公式ページ監視",
+      "status": "要確認",
+      "reviewed": false,
+      "channel": "stable",
+      "tags": [
+        "要確認",
+        "変更監視"
+      ],
+      "auto": true,
+      "sourceText": "公開ページの本文が前回取得時と変わりました。新しいリリースとは限りません。内容の確認が必要です。",
+      "details": {
+        "schemaVersion": 1,
+        "mode": "rule",
+        "inputHash": "d72398978ccc3c3e9576",
+        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
+        "change": "公式ページの本文ハッシュが変化しました。リリースを確認したものではありません。",
+        "before": "以前の本文ハッシュを保存していました。",
+        "after": "本文の差分内容・公開日・新機能は未確認です。",
+        "workflow": "Antigravity等の公式Changelogを開き、記載された日付とバージョンを確認する。リリースが確認できるまでは導入判断を保留します。",
+        "steps": [
+          "公式出典の最新日付とバージョンを読む。",
+          "新機能・不具合修正・レイアウト変更のどれかを見分け、リリース本文があれば編集済み情報を追加する。"
+        ],
+        "commands": [],
+        "benefit": "ページの変更を見落としにくくします。新機能が使えることの証明にはなりません。",
+        "environment": "更新検知のみ。新機能やプラン対応は確認できていません。",
+        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
+        "community": {
+          "status": "not_searched",
+          "checkedAt": null,
+          "searches": [],
+          "sources": []
+        }
+      }
+    },
     {
       "id": "gh:nightly-labs/openbot:v0.81.0",
       "date": "2026-11-28",
@@ -80,6 +174,241 @@
         }
       },
       "sourcePublishedAt": "2026-11-27T22:00:18Z"
+    },
+    {
+      "id": "gh:nightly-labs/openbot:v0.81.1",
+      "date": "2026-11-28",
+      "product": "OpenBot",
+      "category": "連携・自動化",
+      "title": "OpenBot v0.81.1：公式リリース",
+      "score": 5,
+      "summary": "主な話題：モデル対応、エージェントの作業・設定。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
+      "why": "WindowsのAI専用PCでOpenBotとCodex/Claude/Geminiを動かす構成に影響する可能性が高い更新です。",
+      "try": "必ず重要な作業フォルダをバックアップし、公式ノートで更新手順と互換性を確認してください。",
+      "availability": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
+      "sourceUrl": "https://github.com/nightly-labs/openbot/releases/tag/v0.81.1",
+      "sourceName": "GitHub Releases",
+      "status": "自動収集",
+      "reviewed": false,
+      "channel": "stable",
+      "tags": [
+        "日本語暫定分類",
+        "OpenBot",
+        "自動収集"
+      ],
+      "auto": true,
+      "sourceText": "## What's Changed\n* release: prepare the mobile app v1.4.15 by @nrb-dev in https://github.com/nightly-labs/openbot/pull/18225\n* Check the Cloudflare Access JWT on account service admin routes by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/18228\n* Check host push and route credentials on a D1 replica first by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/18217\n* Spread the Signal ingress reconnect after an online socket closes by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/18231\n* Add the v0.81.0 schema to the released schema fixtures by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/18254\n* Run the sync E2E tests in CI by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/18257\n* Batch Signal resume checks and check only tickets from before the start by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/18265\n* Show a pace mark on the rail usage rings by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/18278\n* Queue a phone agent's model change while the agent works by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/18279\n* Test the joined-server sync over the WebRTC transport by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/18281\n* Do not open a hidden server when the extension starts by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/18323\n* Upgrade Electron to 45.3.4 so web terminals in the agent browser show normal text by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/18353\n* Do not show a no-answer error after a Claude /compact by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/18511\n* Send up to 128 Signal resume batches at a time by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/18299\n* Count an OpenBot tool call as proof that Gemini loaded the tools by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/17453\n* Leave the pool offer tool out of pool archives by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/18540\n* Show joined-server pictures in synced agents, channels and pages by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/18550\n* release: prepare v0.81.1 by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/18562\n\n\n**Full Changelog**: https://github.com/nightly-labs/openbot/compare/v0.81.0...v0.81.1",
+      "sourceExcerpt": "Queue a phone agent's model change while the agent works by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/18279 / Add the v0.81.0 schema to the released schema fixtures by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/18254",
+      "details": {
+        "schemaVersion": 1,
+        "mode": "rule",
+        "inputHash": "976d91cacdfc81c8f0d1",
+        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
+        "change": "主な話題：モデル対応、エージェントの作業・設定。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
+        "before": "旧版の具体的な挙動は取得した本文だけでは確認できません。比較結果は未確認です。",
+        "after": "「OpenBot v0.81.1：公式リリース」で案内された範囲が対象です。機能・提供条件は下の公式出典で照合してください。",
+        "workflow": "AI作業用PCのテストフォルダで、画像素材一覧の作成からSNS投稿下書きの保存までを依頼する。対象は「OpenBot v0.81.1：公式リリース」。この更新が必要な操作に影響するかを切り分けるための提案です。",
+        "steps": [
+          "現在の製品名・バージョン・ログイン方法を控え、公開データを使うテスト用フォルダを用意する。",
+          "AI作業用PCのテストフォルダで、画像素材一覧の作成からSNS投稿下書きの保存までを依頼する。同じ入力・同じ依頼を保存する。",
+          "公式ノートの対象バージョンに切り替え、同じ依頼を再実行する。成功可否・手直し回数・出力差分を記録する。"
+        ],
+        "commands": [],
+        "benefit": "この作業で再現した場合に限り、やり直しや手動確認が減る可能性があります。速度・品質の改善率は測定していません。",
+        "environment": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
+        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
+        "community": {
+          "status": "candidates",
+          "checkedAt": "2026-11-29T02:49:29Z",
+          "searches": [
+            {
+              "platform": "GitHub",
+              "query": "repo:nightly-labs/openbot is:issue \"0.81.1\"",
+              "status": "found"
+            },
+            {
+              "platform": "X",
+              "status": "unavailable",
+              "reason": "X API未設定。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
+            },
+            {
+              "platform": "Reddit",
+              "status": "not_searched",
+              "reason": "Actionsには承認済みのReddit API接続がありません。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://github.com/nightly-labs/openbot/issues/19069",
+              "title": "[Bug]: Voice server cannot select Groq Orpheus voices",
+              "publishedAt": "2026-11-29T02:48:11Z",
+              "platform": "GitHub",
+              "kind": "user_report",
+              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
+              "summary": "利用者の投稿（原文タイトル）：[Bug]: Voice server cannot select Groq Orpheus voices",
+              "excerpt": "### Platform Windows ### Installation source Other ### OpenBot version 0.81.1 ### Operating system and hardware Windows 10.0.26300 (x64) ### Agent runs on Desktop app ### Seen in Desktop app ### Providers ChatGPT (Codex CLI) ### Provider CL",
+              "verified": false
+            },
+            {
+              "url": "https://github.com/nightly-labs/openbot/issues/19066",
+              "title": "[Mobile]: iPhone remote connection intermittently drops while the Mac remains online",
+              "publishedAt": "2026-11-29T02:34:27Z",
+              "platform": "GitHub",
+              "kind": "user_report",
+              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
+              "summary": "利用者の投稿（原文タイトル）：[Mobile]: iPhone remote connection intermittently drops while the Mac remains online",
+              "excerpt": "### Platform macOS ### Installation source Other ### OpenBot version 0.81.1 ### Operating system and hardware macOS 15.7.7 (arm64) ### Agent runs on Desktop app ### Seen in Phone app ### Phone platform iOS ### Mobile app version 1.4.14 (43)",
+              "verified": false
+            },
+            {
+              "url": "https://github.com/nightly-labs/openbot/issues/19067",
+              "title": "[Feature]: Run scheduled routines in the background when desktop app is closed",
+              "publishedAt": "2026-11-29T02:41:46Z",
+              "platform": "GitHub",
+              "kind": "user_report",
+              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
+              "summary": "利用者の投稿（原文タイトル）：[Feature]: Run scheduled routines in the background when desktop app is closed",
+              "excerpt": "### Type of request New feature ### Problem Allows scheduled routines such as periodic folder checks and uploads to run reliably without requiring the user to keep the desktop application window open. ### Proposed behavior Allow scheduled r",
+              "verified": false
+            },
+            {
+              "url": "https://github.com/nightly-labs/openbot/issues/19064",
+              "title": "[Bug]: Image generation with the Z.ai GLM-Image model fails with 'zai/zai-images does not support n'",
+              "publishedAt": "2026-11-29T02:29:28Z",
+              "platform": "GitHub",
+              "kind": "user_report",
+              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
+              "summary": "利用者の投稿（原文タイトル）：[Bug]: Image generation with the Z.ai GLM-Image model fails with 'zai/zai-images does not support n'",
+              "excerpt": "### Platform Windows ### Installation source Other ### OpenBot version 0.81.1 ### Operating system and hardware Windows 10.0.26200 (x64) ### Agent runs on Desktop app ### Seen in Desktop app ### Providers OpenCode ### Provider CLI version 2",
+              "verified": false
+            }
+          ]
+        }
+      },
+      "sourcePublishedAt": "2026-11-28T11:06:22Z"
+    },
+    {
+      "id": "gh:stablyai/orca:v1.4.281",
+      "date": "2026-11-28",
+      "product": "Orca",
+      "category": "連携・自動化",
+      "title": "Orca v1.4.281：公式リリース",
+      "score": 5,
+      "summary": "主な話題：安全性・権限管理、不具合修正、MCP・外部連携。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
+      "why": "AIエージェント・画像生成・開発・制作への応用が考えられますが、環境とプランで利用可否が異なります。",
+      "try": "公式ページで利用プランと提供地域を確認し、現在の作業から小さな検証タスクを一つ選んでください。",
+      "availability": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
+      "sourceUrl": "https://github.com/stablyai/orca/releases/tag/v1.4.281",
+      "sourceName": "GitHub Releases",
+      "status": "自動収集",
+      "reviewed": false,
+      "channel": "stable",
+      "tags": [
+        "日本語暫定分類",
+        "Orca",
+        "自動収集"
+      ],
+      "auto": true,
+      "sourceText": "## Even better agy support, app rail polish & Phone app improvements ✨\n\n- 🚀 **Even better agy support.** Chats and terminals use the agy account you picked, even if an older version restores a previous sign-in.\n- 🧭 **UI polish across the app rail.** Artifacts, Automations, Skills, Tasks and Plugins share a consistent page style. Turn on the app rail in **Settings → Experimental → App Rail**.\n- 📱 **Phone app improvements.** Session tabs move into a sidebar, the browser gets a bottom bar, and pairing takes one tap. Terminal keys fit on one row. Search a workspace, comment on diff lines, or continue a Pi terminal in chat.\n- 🤖 **Bots that are easier to follow.** Bots react only when a reaction is their whole answer, and a Slack thread asking to connect an app says where the Connect card is. Each bot’s automation list opens filtered to that bot. Folded bots get a right-click menu and an attention ring.\n- 🔌 **More reliable bot tools.** A bot's Integrations tab lists tools connected with a key, answers to item questions show their formatting, and Google Calendar, Docs and Gmail handle long lists, attachments and bad dates better.\n- 💬 **Open more outside sessions in a chat.** Resume Droid and Kimi sessions in chat. Session History skips unchanged transcripts after an update.\n- 🔀 **Clearer source control.** A paused rebase, merge or cherry-pick shows in the branch row with one button for the next step, every place that sends review notes shares one **Send notes** button, and GitLab, Bitbucket, Azure DevOps and Jira get fixes.\n- 🧩 **See a chat's MCP servers up front.** `/mcp` lists the servers a new chat will get before you send anything, and shared servers start and stop more reliably.\n- 🪟 **Steadier on every platform.** Macs draw with the GPU again, so WebGL pages open in the built-in browser. Fixed a Windows freezing issue. Windows handles spaced paths and reserved file names more reliably. Agents you turn off in Settings stay off everywhere.\n\n## Coming soon\n\n- Cleaner & more polished desktop & mobile UI\n- MCP servers you add once for every agent on a computer\n- More connectors\n- Easier moves for bots between computers\n- More performance improvements\n- Improvements to pull request review, plugins and the sidebar\n\n---\n\n## What's Changed\n\n### 🖥️ SSH, WSL & remote hosts\n\n*Remote file names, SSH config paths and the browser over SSH work more reliably, and server simulators show up in their workspaces.*\n\n* fix(browser): restore lazy browser methods on restricted SSH desktop bridge (STA-19464) by @brennanb2025 in https://github.com/stablyai/orca/pull/51503\n* fix(emulator): show and stream a paired server's simulators in its workspaces by @AmoabaKelvin in https://github.com/stablyai/orca/pull/48798\n* fix(ssh): keep multibyte file names intact when a remote folder listing spans several packets by @Pr1p in https://github.com/stablyai/orca/pull/50944\n* fix(ssh): read single-quoted and escaped-space SSH config paths like OpenSSH by @Pr1p in https://github.com/stablyai/orca/pull/50976\n* fix(ssh): key the add-host duplicate check on the endpoint, not the alias by @nwparker in https://github.com/stablyai/orca/pull/51067\n* fix(managed-servers): name what blocks a server update by @joei4cm in https://github.com/stablyai/orca/pull/50841\n\n### ⌨️ Terminals\n\n*A coloured-prompt cursor fix and better Ghostty palette imports.*\n\n* fix(terminal): blink the DOM block cursor to each cell's own colours so coloured prompt lines keep their background by @mmarabel in https://github.com/stablyai/orca/pull/50986\n* fix(ghostty): import palette indexes written in hex, octal, binary or with a plus sign by @nwparker in https://github.com/stablyai/orca/pull/50608\n* fix(terminal): guard dropInheritedNiceBoost to Linux in PTY spawn paths by @nwparker in https://github.com/stablyai/orca/pull/51064\n\n### 🤖 Bots, connectors & access\n\n*Bots react only when a reaction is the whole answer, Slack connector offers point to Orca, folded bots get a right-click menu and an attention ring, and Google and Gmail tools get steadier.*\n\n* fix(bots): reserve wake reactions for Orca by @brennanb2025 in https://github.com/stablyai/orca/pull/47299\n* fix(bots): a connector offer from a Slack thread tells the bot how to reach the card by @AmethystLiang in https://github.com/stablyai/orca/pull/50694\n* fix(bots): open a bot's \"All N automations\" filtered to that bot by @AmethystLiang in https://github.com/stablyai/orca/pull/50648\n* fix(bots): show header-authenticated MCP servers in the bot's Integrations tab by @joei4cm in https://github.com/stablyai/orca/pull/50965\n* fix(bots): render Markdown in saved answers to item questions by @lafraia in https://github.com/stablyai/orca/pull/51002\n* fix(bots): stop Orca item mail from suggesting a reply that always fails by @hjKim1597 in https://github.com/stablyai/orca/pull/50618\n* fix(bots): show a paired server bot's uploaded picture once the server comes back by @AmethystLiang in https://github.com/stablyai/orca/pull/46204\n* feat(bots): allow right-click context menu in minimized bots preview by @nwparker in https://github.com/stablyai/orca/pull/50712\n* Show an attention ring instead of a ? badge on folded bot faces by @orca-remote-automation[bot] in https://github.com/stablyai/orca/pull/51117\n* feat(bots): one-row Import dialog with the source in the title by @orca-remote-automation[bot] in https://github.com/stablyai/orca/pull/49438\n* fix(bots): match Home composer's top padding to the chat composer by @brennanb2025 in https://github.com/stablyai/orca/pull/51168\n* Show owning chats for idle items in Look around by @brennanb2025 in https://github.com/stablyai/orca/pull/50089\n* Alert on connector-wake object forward failures by @Jinwoo-H in https://github.com/stablyai/orca/pull/51088\n* fix(cli): refuse impossible calendar dates in automations --by by @SeungWoonSong in https://github.com/stablyai/orca/pull/50988\n* fix(automations): decode cmd.exe precheck output in the Windows OEM code page by @Pr1p in https://github.com/stablyai/orca/pull/50960\n* fix(google): refuse impossible calendar dates and clock times in event times by @Pr1p in https://github.com/stablyai/orca/pull/51166\n* fix(google): refuse impossible minutes in suggest-time --hours by @Pr1p in https://github.com/stablyai/orca/pull/51196\n* fix(google-calendar): resolve calendar names across all calendarList pages by @Afloat16 in https://github.com/stablyai/orca/pull/50512\n* fix(google-docs): read unresolved comments across every page by @Afloat16 in https://github.com/stablyai/orca/pull/50520\n* fix(gmail): keep attachments whose bytes arrive inline in the message body by @nwparker in https://github.com/stablyai/orca/pull/50765\n* fix(gmail): limit concurrent attachment downloads when forwarding or revising drafts by @nwparker in https://github.com/stablyai/orca/pull/50671\n* fix(gmail): reuse labels created earlier in the same modify request by @nwparker in https://github.com/stablyai/orca/pull/50675\n\n### 💬 Native chat\n\n*Claude and ACP chats keep working through a restart on macOS and Linux, and Droid and Kimi sessions open in a chat.*\n\n* Claude chats keep working when Orca restarts (macOS and Linux) by @brennanb2025 in https://github.com/stablyai/orca/pull/47819\n* ACP chats keep working when Orca restarts (macOS and Linux) by @brennanb2025 in https://github.com/stablyai/orca/pull/47828\n* feat(droid): open Droid sessions from Session History in a chat by @AmoabaKelvin in https://github.com/stablyai/orca/pull/50162\n* fix(kimi): open a Kimi terminal session in the chat from /resume and Session History by @AmoabaKelvin in https://github.com/stablyai/orca/pull/50245\n* fix(chat-recovery): one-line resume card by @orca-remote-automation[bot] in https://github.com/stablyai/orca/pull/50804\n* fix(chat-recovery): resume card retry keeps earlier results, sends once, mixed line fits by @orca-remote-automation[bot] in https://github.com/stablyai/orca/pull/50855\n* fix(toasts): keep the restart-resume report still on hover by @AmethystLiang in https://github.com/stablyai/orca/pull/51229\n* fix(native-chat): turn off the New messages line for new users by @orca-remote-automation[bot] in https://github.com/stablyai/orca/pull/51129\n* fix(dictation): send a dictated message once its words land in a hidden chat by @nwparker in https://github.com/stablyai/orca/pull/51131\n* fix(chat): preserve indentation and trailing newlines in structured transcript content by @nwparker in https://github.com/stablyai/orca/pull/50670\n* fix(native-chat): keep tool previews from ending in half an emoji by @SeungWoonSong in https://github.com/stablyai/orca/pull/51217\n* fix(native-chat): read OMP's HTML-form ask questions by @Aeternologist in https://github.com/stablyai/orca/pull/51108\n* fix(claude): journal a task notification's wake-up turn after a failed turn by @nwparker in https://github.com/stablyai/orca/pull/51132\n* Keep the agent message row's chevron fixed while its time shows on hover by @orca-remote-automation[bot] in https://github.com/stablyai/orca/pull/51173\n* fix(session-history): stop re-reading every transcript after a cache format change or build switch by @AmoabaKelvin in https://github.com/stablyai/orca/pull/41091\n* fix(ai-vault): read legacy OpenCode JSON message parts by @nwparker in https://github.com/stablyai/orca/pull/50781\n* fix(ai-vault): stop double counting Copilot token usage in History by @nwparker in https://github.com/stablyai/orca/pull/50764\n\n### 🧠 Agents, models & accounts\n\n*Even better Agy support, disabled agents stay off everywhere, and agents hear plainly when Orca is restarting.*\n\n* fix(antigravity): restore the selected agy account at launch when another agy refreshes over it by @AmoabaKelvin in https://github.com/stablyai/orca/pull/50206\n* fix(antigravity): start agy chats on the selected account after an older agy wrote its login back by @AmoabaKelvin in https://github.com/stablyai/orca/pull/50703\n* fix(agents): refuse agent.launch for an agent disabled in Settings, including chat launches by @aivm23 in https://github.com/stablyai/orca/pull/50786\n* feat(cli): tell agents plainly when Orca is restarting by @brennanb2025 in https://github.com/stablyai/orca/pull/51073\n* fix(pi): invalidate Pi model catalog cache when Pi config or sign-in changes by @3dot141 in https://github.com/stablyai/orca/pull/50929\n* Show account usage errors as an alert icon that opens the usage menu by @orca-remote-automation[bot] in https://github.com/stablyai/orca/pull/51182\n\n### 🧩 MCP servers\n\n*See a new chat's MCP servers before its first message, and shared servers start and stop more reliably.*\n\n* feat(mcp): list a chat's MCP servers in the /mcp tray before its first message by @AmoabaKelvin in https://github.com/stablyai/orca/pull/50908\n* fix(mcp): stop saying 'Not started' on tray rows while the tray says they connect on send by @AmoabaKelvin in https://github.com/stablyai/orca/pull/51172\n* fix(mcp): edit the last duplicate JSONC property, the one agents actually read by @nwparker in https://github.com/stablyai/orca/pull/50664\n* fix(mcp): keep replacement resource subscribers waiting for their own result by @AmoabaKelvin in https://github.com/stablyai/orca/pull/50751\n* fix(mcp): settle stdio sends via the write callback so they reject when the shared child exits by @nwparker in https://github.com/stablyai/orca/pull/50756\n* fix(mcp): share one child across concurrent cold-start requests by @nwparker in https://github.com/stablyai/orca/pull/50761\n\n### 🤝 Workers & coordination\n\n*Workers show their provider icon, borrowed chats stay connected to bot groups, and old orchestration databases shrink.*\n\n* Show provider icons in worker tray by @brennanb2025 in https://github.com/stablyai/orca/pull/51111\n* fix(orchestration): bind reused native chats to bot groups and allow follow-ups into them by @Nikolatesla-lj in https://github.com/stablyai/orca/pull/51072\n* fix(orchestration): allow worker-start --retry-of a local attempt with --on <server> by @nwparker in https://gith",
+      "sourceExcerpt": "fix(bots): show header-authenticated MCP servers in the bot's Integrations tab by @joei4cm in https://github.com/stablyai/orca/pull/50965 / 🪟 **Steadier on every platform.** Macs draw with the GPU again, so WebGL pages open in the built-in browser. Fixed a Windows freezing issue. Windows handles spaced paths and reserved file names more reliably. Agents you turn off in Settings stay off everywhere.",
+      "details": {
+        "schemaVersion": 1,
+        "mode": "rule",
+        "inputHash": "eabe7fbf20a8435ab502",
+        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
+        "change": "主な話題：安全性・権限管理、不具合修正、MCP・外部連携。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
+        "before": "旧版の具体的な挙動は取得した本文だけでは確認できません。比較結果は未確認です。",
+        "after": "「Orca v1.4.281：公式リリース」で案内された範囲が対象です。機能・提供条件は下の公式出典で照合してください。",
+        "workflow": "読み取り専用のテスト用コネクターを一つ接続し、最初のターンと再接続後に同じツールが使えるかを確認する。対象は「Orca v1.4.281：公式リリース」。この更新が必要な操作に影響するかを切り分けるための提案です。",
+        "steps": [
+          "現在の製品名・バージョン・ログイン方法を控え、公開データを使うテスト用フォルダを用意する。",
+          "読み取り専用のテスト用コネクターを一つ接続し、最初のターンと再接続後に同じツールが使えるかを確認する。同じ入力・同じ依頼を保存する。",
+          "公式ノートの対象バージョンに切り替え、同じ依頼を再実行する。成功可否・手直し回数・出力差分を記録する。"
+        ],
+        "commands": [],
+        "benefit": "この作業で再現した場合に限り、やり直しや手動確認が減る可能性があります。速度・品質の改善率は測定していません。",
+        "environment": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
+        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
+        "community": {
+          "status": "candidates",
+          "checkedAt": "2026-11-29T02:49:30Z",
+          "searches": [
+            {
+              "platform": "GitHub",
+              "query": "repo:stablyai/orca is:issue \"1.4.281\"",
+              "status": "found"
+            },
+            {
+              "platform": "X",
+              "status": "unavailable",
+              "reason": "X API未設定。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
+            },
+            {
+              "platform": "Reddit",
+              "status": "not_searched",
+              "reason": "Actionsには承認済みのReddit API接続がありません。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://github.com/stablyai/orca/issues/52155",
+              "title": "[Bug]: Claude accounts with the same email in two organizations look like duplicates in the CLI account list",
+              "publishedAt": "2026-11-29T01:30:17Z",
+              "platform": "GitHub",
+              "kind": "user_report",
+              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
+              "summary": "利用者の投稿（原文タイトル）：[Bug]: Claude accounts with the same email in two organizations look like duplicates in the CLI account list",
+              "excerpt": "### Where were you using Orca? Desktop only ### Operating system macOS ### Remote host operating system _No response_ ### Orca version 1.4.281 on macOS. Code paths checked on `main` at `673080d420`. ### Details #### Short summary The same e",
+              "verified": false
+            },
+            {
+              "url": "https://github.com/stablyai/orca/issues/52200",
+              "title": "[Bug]: worker_done rejected with worker_identity_changed after worker completes; resource remains owned/active",
+              "publishedAt": "2026-11-29T02:40:58Z",
+              "platform": "GitHub",
+              "kind": "user_report",
+              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
+              "summary": "利用者の投稿（原文タイトル）：[Bug]: worker_done rejected with worker_identity_changed after worker completes; resource remains owned/active",
+              "excerpt": "### Where were you using Orca? Desktop only ### Operating system Linux ### Remote host operating system None ### Orca version 1.4.279 ### Details Short summary: A managed worker completed its task and offline tests, but worker_done was reje",
+              "verified": false
+            },
+            {
+              "url": "https://github.com/stablyai/orca/issues/52194",
+              "title": "[Bug]: Antigravity (agy acp) background tasks get killed by 30-min idle eviction (\"Status unavailable\" / unverifiable) — silent mismatch with agy < 1.5.12 and synthetic background tasks not exempt fro",
+              "publishedAt": "2026-11-29T02:35:01Z",
+              "platform": "GitHub",
+              "kind": "user_report",
+              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
+              "summary": "利用者の投稿（原文タイトル）：[Bug]: Antigravity (agy acp) background tasks get killed by 30-min idle eviction (\"Status unavailable\" / unverifiable) — silent mismatch with agy < 1.5.12 and synthetic background tasks not exempt fro",
+              "excerpt": "### Environment - **OS**: macOS (arm64) - **Orca**: `1.4.281` - **Antigravity CLI (`agy`)**: `1.5.9` during all 4 observed failures (`agy acp --dangerously-skip-permissions` did not trigger `agy`'s CLI self-updater; invoking `agy --version`",
+              "verified": false
+            },
+            {
+              "url": "https://github.com/stablyai/orca/issues/52123",
+              "title": "[Bug]: Agent Dashboard card popup opens almost full-width; needs a max width",
+              "publishedAt": "2026-11-29T00:37:45Z",
+              "platform": "GitHub",
+              "kind": "user_report",
+              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
+              "summary": "利用者の投稿（原文タイトル）：[Bug]: Agent Dashboard card popup opens almost full-width; needs a max width",
+              "excerpt": "### Where were you using Orca? Desktop + Orca server ### Operating system macOS ### Remote host OS Linux ### Orca version Desktop (macOS): 1.4.278 · Remote servers: 1.4.272 and 1.4.278 ### Details ### Summary When I click a worktree card in",
+              "verified": false
+            },
+            {
+              "url": "https://github.com/stablyai/orca/issues/52158",
+              "title": "[Bug]: \"Add a setup script\" card returns on every recipe workspace after being dismissed",
+              "publishedAt": "2026-11-29T01:33:29Z",
+              "platform": "GitHub",
+              "kind": "user_report",
+              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
+              "summary": "利用者の投稿（原文タイトル）：[Bug]: \"Add a setup script\" card returns on every recipe workspace after being dismissed",
+              "excerpt": "**What happens** The sidebar's **Add a setup script** card comes back for the same project on every new workspace created with a VM recipe (\"Run on: <recipe>\"), however often it's dismissed. **Steps to reproduce** 1. Add a repo with a detec",
+              "verified": false
+            }
+          ]
+        }
+      },
+      "sourcePublishedAt": "2026-11-28T08:15:01Z"
     },
     {
       "id": "gh:NousResearch/hermes-agent:v0.23.5",
@@ -2745,9 +3074,25 @@
         "environment": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
         "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
         "community": {
-          "status": "not_searched",
-          "checkedAt": null,
-          "searches": [],
+          "status": "none",
+          "checkedAt": "2026-11-29T02:49:30Z",
+          "searches": [
+            {
+              "platform": "GitHub",
+              "status": "not_applicable",
+              "reason": "対象リポジトリまたは正確な版が未特定"
+            },
+            {
+              "platform": "X",
+              "status": "unavailable",
+              "reason": "X API未設定。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
+            },
+            {
+              "platform": "Reddit",
+              "status": "not_searched",
+              "reason": "Actionsには承認済みのReddit API接続がありません。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
+            }
+          ],
           "sources": []
         }
       }
@@ -2795,10 +3140,60 @@
         "environment": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
         "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
         "community": {
-          "status": "not_searched",
-          "checkedAt": null,
-          "searches": [],
-          "sources": []
+          "status": "candidates",
+          "checkedAt": "2026-11-29T02:49:30Z",
+          "searches": [
+            {
+              "platform": "GitHub",
+              "query": "repo:google-gemini/gemini-cli is:issue \"0.71.1\"",
+              "status": "found"
+            },
+            {
+              "platform": "X",
+              "status": "unavailable",
+              "reason": "X API未設定。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
+            },
+            {
+              "platform": "Reddit",
+              "status": "not_searched",
+              "reason": "Actionsには承認済みのReddit API接続がありません。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://github.com/google-gemini/gemini-cli/issues/30514",
+              "title": "hooks migrate preserves regex SessionStart alternatives that native exact trigger matching never runs",
+              "publishedAt": "2026-11-28T19:51:24Z",
+              "platform": "GitHub",
+              "kind": "user_report",
+              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
+              "summary": "利用者の投稿（原文タイトル）：hooks migrate preserves regex SessionStart alternatives that native exact trigger matching never runs",
+              "excerpt": "Gemini CLI 0.71.1 `gemini hooks migrate --from-claude` preserves a Claude SessionStart matcher such as `startup|resume|clear|compact|fork` verbatim. Gemini's native HookPlanner.matchesTrigger compares trigger matchers as exact strings, so t",
+              "verified": false
+            },
+            {
+              "url": "https://github.com/google-gemini/gemini-cli/issues/30517",
+              "title": "Headless MCP diagnostics discard underlying errors and suggest interactive /mcp list",
+              "publishedAt": "2026-11-29T00:14:37Z",
+              "platform": "GitHub",
+              "kind": "user_report",
+              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
+              "summary": "利用者の投稿（原文タイトル）：Headless MCP diagnostics discard underlying errors and suggest interactive /mcp list",
+              "excerpt": "### Observed behavior Gemini CLI 0.71.1 headless MCP diagnostics can hide the underlying error and suggest an interactive command that cannot be entered in that run. An installed `McpClient.client.onerror` calls `emitMcpDiagnostic(\"error\", ",
+              "verified": false
+            },
+            {
+              "url": "https://github.com/google-gemini/gemini-cli/issues/30515",
+              "title": "Support a single-attempt policy across internal model generation and availability fallback",
+              "publishedAt": "2026-11-28T21:25:46Z",
+              "platform": "GitHub",
+              "kind": "user_report",
+              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
+              "summary": "利用者の投稿（原文タイトル）：Support a single-attempt policy across internal model generation and availability fallback",
+              "excerpt": "Gemini CLI 0.71.1 lacks a supported one-attempt policy across model-generation paths. The documented `general.maxAttempts` applies to the main chat model, so treating it as a global switch is an interpretation error. However, callers needin",
+              "verified": false
+            }
+          ]
         }
       },
       "sourcePublishedAt": "2026-11-24T03:50:24Z"
@@ -2846,10 +3241,38 @@
         "environment": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
         "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
         "community": {
-          "status": "not_searched",
-          "checkedAt": null,
-          "searches": [],
-          "sources": []
+          "status": "candidates",
+          "checkedAt": "2026-11-29T02:49:31Z",
+          "searches": [
+            {
+              "platform": "GitHub",
+              "query": "repo:google-gemini/gemini-cli is:issue \"0.71.0\"",
+              "status": "found"
+            },
+            {
+              "platform": "X",
+              "status": "unavailable",
+              "reason": "X API未設定。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
+            },
+            {
+              "platform": "Reddit",
+              "status": "not_searched",
+              "reason": "Actionsには承認済みのReddit API接続がありません。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://github.com/google-gemini/gemini-cli/issues/30383",
+              "title": "cli tests: gemini.test.tsx fails locally unless GEMINI_CLI_TRUST_WORKSPACE is set",
+              "publishedAt": "2026-11-20T05:29:54Z",
+              "platform": "GitHub",
+              "kind": "user_report",
+              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
+              "summary": "利用者の投稿（原文タイトル）：cli tests: gemini.test.tsx fails locally unless GEMINI_CLI_TRUST_WORKSPACE is set",
+              "excerpt": "### What happened? On a clean checkout of `main`, 10 tests in `packages/cli/src/gemini.test.tsx` fail when run locally. All 10 throw `FatalUntrustedWorkspaceError`: ``` FatalUntrustedWorkspaceError: Gemini CLI is not running in a trusted di",
+              "verified": false
+            }
+          ]
         }
       },
       "sourcePublishedAt": "2026-11-24T01:16:44Z"
