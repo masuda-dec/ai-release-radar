@@ -1,7 +1,556 @@
 {
-  "generatedAt": "2026-12-15T15:55:45Z",
+  "generatedAt": "2026-12-16T09:42:55Z",
   "note": "公式ソースを毎日確認。自動取得・機械評価と編集済み情報は明確に区別しています。プラン/利用条件は必ず出典を確認してください。",
   "items": [
+    {
+      "id": "gh:openai/codex:rust-v0.178.0",
+      "date": "2026-12-16",
+      "product": "Codex",
+      "category": "開発・CLI",
+      "title": "Codex rust-v0.178.0：公式リリース",
+      "score": 5,
+      "summary": "主な話題：安全性・権限管理、MCP・外部連携、エージェントの作業・設定。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
+      "why": "MacとWindowsのAIエージェントに作業を委任する際の安全性に関わるため、優先して確認する価値があります。",
+      "try": "検証用リポジトリで現在の設定をバックアップし、権限・サンドボックス動作を更新前後で比較してください。",
+      "availability": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
+      "sourceUrl": "https://github.com/openai/codex/releases/tag/rust-v0.178.0",
+      "sourceName": "GitHub Releases",
+      "status": "自動収集",
+      "reviewed": false,
+      "channel": "stable",
+      "tags": [
+        "日本語暫定分類",
+        "Codex",
+        "自動収集"
+      ],
+      "auto": true,
+      "sourceText": "## New Features\n\n- New chats default to GPT-6.3 Astra for eligible consumer and business accounts with no model configured. Choose **Try in this thread** to switch without changing your saved default. (#67276, #67370, #67380)\n- In supported chats, run `/goal` on its own, then send your task. Use `/persistent` to toggle Persistent mode and `Tab` to steer the current turn, even while it sleeps. (#67312, #67313, #67314, #67315)\n- Windows users can now open Cloud chats through the experimental `/agents` integration. In Cloud chats, type `$` to choose uploaded skills, built-in ChatGPT skills, or skills from installed plugins. (#66826, #66867, #66941, #67294)\n- Choose a custom MCP footer from `/statusline` in local chats without enabling an experimental setting or restarting Codex. (#66774)\n- `/status` shows monthly spending for supported providers and gateways. Codex warns you at 70% and 85% of your spending limit. (#66752, #66772, #66783)\n- `codex exec --json` reports previously missing tool calls, hook prompts, and subagent activity. It also labels warnings so scripts can distinguish them from errors. (#66906)\n\n## Bug Fixes\n\n- Switching, resuming, or forking chats preserves each chat’s permissions and workspace folders. Codex holds queued prompts if it can’t confirm a permission change after reconnecting. (#67507, #67508, #67511, #67512, #67519)\n- `codex exec resume` and `codex exec fork` retain the saved model, provider, and reasoning effort unless overridden. Both now append piped input to an explicit prompt. (#66960, #67523)\n- `codex exec` waits for an active goal’s follow-up turns before returning the final answer. (#66928)\n- Reconnecting to Cloud recovers missed replies and keeps your draft editable. Codex holds messages for review when it can’t tell whether they were delivered. (#67295, #67361)\n- Linux and macOS sandboxes keep protected workspace metadata read-only when writable folders overlap. (#66733, #67048, #67096)\n- On Unix, Codex now stops child processes left behind by local MCP servers during shutdown or after startup fails. (#66779)\n\n## Documentation\n\n- The custom status line guide explains how to check which UI elements a Codex client supports and handle older clients. (#66773)\n- The app-server reference shows how to load images and tool output on demand when reading chat history. (#66785, #67260)\n\n## Chores\n\n- Linux x86-64 musl builds now run on older CPUs that lack AVX or BMI2. (#66998)\n- The exec server now handles up to 32 requests per connection concurrently by default. File changes and writes to each process’s standard input still run in order. (#66666, #67159, #67263)\n\n## Changelog\n\nFull Changelog: https://github.com/openai/codex/compare/rust-v0.177.0...rust-v0.178.0\n\n- #66606 Preserve agent messages during hosted turn handoff @jif-oai\n- #66608 Bump `aws-config` to 1.8.13 @andy-tang-oai\n- #66615 Make exec-server file opens safe to cancel @anp-oai\n- #66620 Share MCP tool call event helpers with resource operations @jif-oai\n- #66624 Make Guardian checkpoint recovery expectations explicit @jif-oai\n- #66626 Resolve network approvals alongside their telemetry outcomes @jif-oai\n- #66630 Consolidate `view_image` detail and resolution tests @jif-oai\n- #66631 Expose generated images in thread turn metadata @btraut-openai\n- #66635 Consolidate legacy warning detection in contextual user messages @jif-oai\n- #66636 Centralize tool call and output matching in conversation history @jif-oai\n- #66637 Use a semaphore to serialize session network approvals @jif-oai\n- #66638 Avoid unnecessary clones when filtering tool call metadata @jif-oai\n- #66639 Normalize unsupported images and audio in one pass @jif-oai\n- #66640 Keep TUI prompt text readable on tinted backgrounds @fcoury-oai\n- #66644 Route TUI conversations by the selected view's backend @bc-openai\n- #66647 Test that network approval reads wait for session policy commits @jif-oai\n- #66650 Add metrics for Guardian probe comparisons @jif-oai\n- #66651 Stabilize safety buffering retry confirmation snapshots @jif-oai\n- #66656 Summarize intermediate activity in turn metadata @btraut-openai\n- #66664 Reject FIFO destinations in exec-server writes and copies @jif-oai\n- #66666 Preserve filesystem mutation order in exec-server @jif-oai\n- #66668 Avoid copying command output in unified exec @jif-oai\n- #66669 Share JSON output handling across multi-agent tools @jif-oai\n- #66672 Reduce path processing when refreshing turn diffs @jif-oai\n- #66675 Pin Linux sandbox helpers across Codex upgrades @iceweasel-oai\n- #66676 Keep cleaning stale helper directories after an error @chess-oai\n- #66678 Expose subagent activity in thread turn metadata @btraut-openai\n- #66685 Share Guardian elastic limits across sync review and async scoring @ioanbudea-OAI\n- #66686 Ignore Git replacement refs in baseline repositories @andy-tang-oai\n- #66689 Recover rejected config server OAuth grants at startup @vishnu-oai\n- #66691 Report uncollected Code Mode cells as unavailable @euroelessar\n- #66692 Group web search details in one turn metadata record per item @btraut-openai\n- #66693 Use a base WebSocket warm-up on cold resume @bkotsopoulos\n- #66696 Extract macOS release signing and verification into composite actions @tarunoai\n- #66699 Cache intrinsic height measurements in TUI tree layout @joesavona\n- #66700 Remove JSON size telemetry from MCP binding capture @dkovalenko-oai\n- #66701 Fall back to native web search when a thread cannot use Search MCP @willson-oai\n- #66702 Allow Search MCP through local Apps gateways @willson-oai\n- #66707 Update Windows CI setup and filesystem regression tests @chess-oai\n- #66710 Adopt Apps tool catalog updates during active MCP calls @fahad-OAI\n- #66713 Retry transient WinGet fork sync failures @imac-oai\n- #66714 Dismiss TUI getting-started tips after the first submission @imac-oai\n- #66721 Support Daybreak with command-authenticated model providers @pash-openai\n- #66723 Scope `command/exec` workspace writes to the selected project @dkovalenko-oai\n- #66724 Extract request preparation helpers and add prewarm test controls @bkotsopoulos\n- #66725 Add opt-in workspace roots to hook inputs @Aismit\n- #66731 Cancel one-shot fuzzy file searches on client disconnect @chess-oai\n- #66732 Pass turn and tool call IDs to the time provider @euroelessar\n- #66733 Harden sandbox write protections for workspace metadata @viyatb-oai\n- #66734 Keep filesystem watch cleanup from delaying `SessionEnd` hooks @etraut-openai\n- #66735 Add a test-only credential file masker to the network proxy @viyatb-oai\n- #66736 Preserve native scrollback over SSH with VTE 0.76.0 @apanasenko-oai\n- #66737 Use the built-in status line in native Cloud sessions @joesavona\n- #66738 Honor app-server policy for custom TUI status lines @joesavona\n- #66740 Add model catalog time budgets for root Persistent turns @rka-oai\n- #66742 Revalidate plugin recommendations after initial inventory sync @apanasenko-oai\n- #66743 Reduce filesystem work during skill discovery @chess-oai\n- #66744 Discover Search MCP tools for the active model @fahad-OAI\n- #66749 Enforce sandbox mode allowlists for root-write profiles @aionescu-oai\n- #66750 Reuse executor config reads for HTTP MCP discovery @won-openai\n- #66752 Show custom provider monthly spend in the TUI @alexsong-oai\n- #66753 Resolve image edit paths in the selected environment @sayan-oai\n- #66758 Expose file edits in app-server turn metadata @btraut-openai\n- #66761 Name Cloud threads from their first saved prompt @bc-openai\n- #66762 Hand off realtime voice between Codex terminals @bc-openai\n- #66763 Share resolved TUI keymaps across the composer and editor @bc-openai\n- #66766 Skip filesystem normalization for exact thread cwd matches @charliemarsh-oai\n- #66770 Trim tool completion payloads when parsing model context @owenlin0\n- #66771 Attribute engine timing to sampling on the turn critical path @akak-oai\n- #66772 Warn about approaching monthly provider spend limits in the TUI @alexsong-oai\n- #66773 Version the TUI rendering contract for UI extensions @joesavona\n- #66774 Enable custom MCP status line providers by default @joesavona\n- #66775 Improve context token estimates for inline audio @wei-openai\n- #66779 Clean up local stdio MCP descendants on Unix @charliemarsh-oai\n- #66782 Skip MCP startup notifications for ChatGPT mobile remote control @apanasenko-oai\n- #66783 Read usage and spend limits from managed gateways @alexsong-oai\n- #66784 Honor configured read roots in Windows sandbox setup @zm-oai\n- #66785 Defer inline images in app-server thread history lists @prajna-oai\n- #66789 Preserve subagent and side-chat views across TUI thread switches @bc-openai\n- #66792 Reuse the first history batch across Agents Overview search edits @bc-openai\n- #66793 Fix PID file publication on Windows daemon startup @etraut-openai\n- #66794 Add `g` and `G` navigation to the Agent Command Center @bc-openai\n- #66796 Preserve Cloud plugin and connector mentions in the TUI @bc-openai\n- #66798 Expose thread item revisions for cache reuse across resume @jimmyl-oai\n- #66812 Expose MCP tool calls in app-server turn metadata @btraut-openai\n- #66818 Let hosts disable app tool preapprovals @rhan-oai\n- #66826 Support uploaded skill mentions in Cloud TUI threads @bc-openai\n- #66830 Fix JSON-RPC response matching in app-server tests @euroelessar\n- #66831 Show thread renames immediately in the TUI @bc-openai\n- #66839 Suppress completion reports for standalone subagent compaction @jif-oai\n- #66848 Keep user input queued in the conditional interrupt test @jif-oai\n- #66860 Queue TUI prompts while switching to Cloud @bc-openai\n- #66867 Enable the experimental Cloud backend in the Windows TUI @bc-openai\n- #66900 Keep the Command Center dock visible while a new session loads @imac-oai\n- #66901 Show task startup progress in the Command Center @imac-oai\n- #66903 Batch line scrolling in the TUI transcript @etraut-openai\n- #66904 Resolve local `codex exec` sessions by name in session commands @etraut-openai\n- #66906 Report more tool and sub-agent activity in `codex exec --json` @etraut-openai\n- #66907 Add an opt-in Search MCP preference for local CLI threads @willson-oai\n- #66924 Expose tool cards in app-server turn metadata @btraut-openai\n- #66925 Make Guardian direct review preparation explicit @swastik-oai\n- #66926 Support guardian review of recorded native agent calls @swastik-oai\n- #66928 Keep codex exec running across active goal turns @etraut-openai\n- #66931 Classify early app-server exits in daemon startup metrics @etraut-openai\n- #66932 Add display-only previews for native Cloud threads @bc-openai\n- #66934 Retry transient rusty_v8 release asset download failures @imac-oai\n- #66935 Add plugin metadata for grouped skill catalogs @adaley-openai\n- #66936 Let skills.read open host skills by name @adaley-openai\n- #66937 Repaint styled spaces exposed by overlapping wide glyphs @fcoury-oai\n- #66941 Support installed plugin skill mentions in Cloud threads @bc-openai\n- #66943 Keep Linux sandbox workloads tied to their launchers @jackz100\n- #66947 Add hosted MCP tool cards to turn metadata @btraut-openai\n- #66951 Hide the safety buffering UI when the server releases buffering @jif-oai\n- #66956 Route policy discovery by ChatGPT account @jackz100\n- #66958 Tell Guardian reviewers not to execute proposed actions @felixxia-oai\n- #66960 Preserve saved model settings in `codex exec` @etraut-openai\n- #66966 List host skills by name when `skills.read` is available @adaley-openai\n- #66968 Broker file-based credentials through the HTTPS proxy @viyatb-oai\n- #66969 Show retry guidance for terminal rate-limit errors @etraut-openai\n- #66970 Enable active Tempest review for the TUI @bc-openai\n- #66971 Move default shell detection off the async worker @zm-oai\n- #66972 Reuse discovered skill roots when loading plugins @zm-oai\n- #66973 Forward OpenAI credentials through authenticated gateways @smurching-oai\n- #66974 Skip rusty_v8 Git submodules in macOS Cargo release builds @imac-oai\n- #66979 Skip ",
+      "sourceExcerpt": "Windows users can now open Cloud chats through the experimental /agents integration. In Cloud chats, type $ to choose uploaded skills, built-in ChatGPT skills, or skills from installed plugins. (#66826, #66867, #66941, #67294) / Linux and macOS sandboxes keep protected workspace metadata read-only when writable folders overlap. (#66733, #67048, #67096)",
+      "details": {
+        "schemaVersion": 1,
+        "mode": "rule",
+        "inputHash": "9d80613881030dff857a",
+        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
+        "change": "主な話題：安全性・権限管理、MCP・外部連携、エージェントの作業・設定。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
+        "before": "旧版の具体的な挙動は取得した本文だけでは確認できません。比較結果は未確認です。",
+        "after": "「Codex rust-v0.178.0：公式リリース」で案内された範囲が対象です。機能・提供条件は下の公式出典で照合してください。",
+        "workflow": "このサイトの更新スクリプトを複製し、1件のデータ追加と差分レビューを依頼する。対象は「Codex rust-v0.178.0：公式リリース」。この更新が必要な操作に影響するかを切り分けるための提案です。",
+        "steps": [
+          "現在の製品名・バージョン・ログイン方法を控え、公開データを使うテスト用フォルダを用意する。",
+          "このサイトの更新スクリプトを複製し、1件のデータ追加と差分レビューを依頼する。同じ入力・同じ依頼を保存する。",
+          "公式ノートの対象バージョンに切り替え、同じ依頼を再実行する。成功可否・手直し回数・出力差分を記録する。"
+        ],
+        "commands": [],
+        "benefit": "この作業で再現した場合に限り、やり直しや手動確認が減る可能性があります。速度・品質の改善率は測定していません。",
+        "environment": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
+        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
+        "community": {
+          "status": "candidates",
+          "checkedAt": "2026-12-16T09:42:53Z",
+          "searches": [
+            {
+              "platform": "GitHub",
+              "query": "repo:openai/codex is:issue \"0.178.0\"",
+              "status": "found"
+            },
+            {
+              "platform": "X",
+              "status": "unavailable",
+              "reason": "X API未設定。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
+            },
+            {
+              "platform": "Reddit",
+              "status": "not_searched",
+              "reason": "Actionsには承認済みのReddit API接続がありません。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://github.com/openai/codex/issues/68492",
+              "title": "Repeated cybersecurity false positives during legitimate functional regression testing",
+              "publishedAt": "2026-12-16T09:41:23Z",
+              "platform": "GitHub",
+              "kind": "user_report",
+              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
+              "summary": "利用者の投稿（原文タイトル）：Repeated cybersecurity false positives during legitimate functional regression testing",
+              "excerpt": "### What version of Codex CLI is running? 0.178.0 ### What subscription do you have? ChatGPT Plus ### Which model were you using? GPT-6.2 Sol (medium reasoning) ### What platform is your computer? Darwin 27.0.0 arm64 arm ### What terminal e",
+              "verified": false
+            },
+            {
+              "url": "https://github.com/openai/codex/issues/68475",
+              "title": "Ship default UI design skills for desktop and web, and activate them on ordinary coding requests",
+              "publishedAt": "2026-12-16T08:12:56Z",
+              "platform": "GitHub",
+              "kind": "user_report",
+              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
+              "summary": "利用者の投稿（原文タイトル）：Ship default UI design skills for desktop and web, and activate them on ordinary coding requests",
+              "excerpt": "### What variant of Codex are you using? Codex CLI 0.178.0 on Windows, generating a PyQt6 desktop application. Model and reasoning effort as reported by the user: `gpt-6.3-astra`, `high`. ### What feature would you like to see? I asked Code",
+              "verified": false
+            },
+            {
+              "url": "https://github.com/openai/codex/issues/68463",
+              "title": "Persistent \"Selected model is at capacity\" (server_overloaded, 300-370s delay) across all models on Pro subscription",
+              "publishedAt": "2026-12-16T07:17:20Z",
+              "platform": "GitHub",
+              "kind": "user_report",
+              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
+              "summary": "利用者の投稿（原文タイトル）：Persistent \"Selected model is at capacity\" (server_overloaded, 300-370s delay) across all models on Pro subscription",
+              "excerpt": "### What version of the Codex App are you using (From “About Codex” dialog)? 26.1212.41730 (client_version 0.178.0) ### What subscription do you have? ChatGPT Pro (Google Play) ### What platform is your computer? Microsoft Windows NT 10.0.2",
+              "verified": false
+            }
+          ]
+        }
+      },
+      "sourcePublishedAt": "2026-12-15T22:13:51Z"
+    },
+    {
+      "id": "gh:anthropics/claude-code:v2.1.348",
+      "date": "2026-12-16",
+      "product": "Claude Code",
+      "category": "開発・CLI",
+      "title": "Claude Code v2.1.348：公式リリース",
+      "score": 5,
+      "summary": "主な話題：不具合修正、モデル対応、MCP・外部連携。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
+      "why": "現在使っているコーディングエージェントの操作性・信頼性に関わる更新です。MCPやCLIと組み合わせた作業への影響を確認できます。",
+      "try": "更新版のCLIを検証環境で試し、既存のスキル・設定・MCP接続に影響がないか確認してください。",
+      "availability": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
+      "sourceUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
+      "sourceName": "GitHub Releases",
+      "status": "自動収集",
+      "reviewed": false,
+      "channel": "stable",
+      "tags": [
+        "日本語暫定分類",
+        "Claude Code",
+        "自動収集"
+      ],
+      "auto": true,
+      "sourceText": "## What's changed\n\n- Added `attachments` to the input of `UserPromptSubmit` hooks: the images and documents sent with the prompt, with a file path for each image\n- Added keys to select text and open links in fullscreen mode: `Shift+Left` at an empty prompt shows a cursor to select from, and `Ctrl+]` opens the link under it\n- Added `CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP`: with it set, `claude -p` restores a damaged `~/.claude.json` from its newest good backup instead of exiting\n- Added a warning on stderr when `claude -p` continues although a managed hook couldn't run, timed out or returned invalid JSON (on Windows, only with text output in a terminal)\n- Added a note field to permission prompts in screen reader mode. Select an option, then press Tab\n- Windows: Added a check that refuses an `rm` of your home folder typed directly in a Git Bash command, though not one in a script, `bash -c` or PowerShell\n- Fixed some HTTP MCP servers losing their tools after a short network loss (regression in 2.1.347)\n- Fixed every message failing on newer models behind a gateway or cloud proxy that refuses a new beta header with a 403 naming it (regression in 2.1.347)\n- Fixed Claude restarting a background command, agent, monitor or MCP call that you had stopped, after the app restarts or you reopen the session\n- Fixed the usage limit message repeating each time a background command, scheduled task, teammate or other notice woke Claude at the limit\n- Fixed messages typed during `/compact` or a `!` command being sent as separate turns, one per message\n- Fixed Claude removing passwords and codes from auto memory after you had asked it to remember them, in conversations started on 2.1.341 through 2.1.346\n- Fixed auto mode blocking steps of a plan that you had just approved in the terminal, VS Code or Claude Desktop's Code tab\n- Fixed auto mode refusing Claude's first edit to common project files, such as `package.json`, just because your `PreToolUse` or `PermissionRequest` hooks mention them (regression in 2.1.346)\n- Fixed auto mode refusing some Bash commands that delete nothing as dangerous removals\n- Fixed Claude waiting indefinitely when told to continue only after a background subagent completes\n- Fixed auto mode behind a gateway sending a message up to 13 times when the gateway refuses it with an unexplained 400 or 422 later in a session (regression in 2.1.347)\n- Fixed a slow commit or push being moved to the background when a subagent reported back, where a failing commit hook could erase Claude's next edits\n- Fixed resumed sessions outside auto mode failing with a 400 at every message when a non-Claude model behind a gateway requires its earlier thinking (regression in 2.1.347)\n- Fixed a session resumed right after a compaction overwriting its earlier file backups, so that rewinding code restored the wrong text\n- Fixed rewinds in cloud and `claude remote-control` sessions: one to before a `/compact` came undone when the session restarted, and some were reported as done though the server hadn't saved them\n- Fixed Claude being able to overwrite a notebook that it hadn't seen, or any file on older models, after you stopped it while it was reading that file\n- Fixed Claude Code signing you out of the GitHub CLI (`gh` 2.103+) by stopping a `gh` call while it renewed your token; with `CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` on Linux, also update to `gh` 2.104+\n- Fixed a session rename or automatic title sometimes reverting to the old name, and background sessions being renamed after their first turn\n- Fixed mouse movement interrupting Claude or typing text like `35;61;29M` into the prompt in fullscreen mode on a slow connection or busy container\n- Fixed tall tables losing or repeating text in scrollback outside fullscreen when their column widths changed while streaming\n- Fixed undo (`Ctrl+_`) removing typed text along with a paste, completion or history pick, and doing nothing after a dialog; it can now also restore a draft replaced by a recalled prompt that you sent\n- Fixed a half-written prompt being lost when you pressed `↑` and then opened a dialog or `Ctrl+O`, and `↑` bringing back a stopped prompt without its image\n- Fixed a stashed `!` or `/` command returning to the prompt by itself and running with the next line typed; it now waits for `Ctrl+S`\n- Fixed a stray space being added to the prompt when a new line follows a pasted image (anthropics/claude-code#91929)\n- Fixed plugin marketplace updates deleting your own unpushed changes in the marketplace's folder; they now go to `~/.claude/plugins/.trash` for a while\n- Fixed automatic plugin updates replacing a working plugin with one whose npm packages couldn't be installed\n- Fixed `git-subdir` plugins in private repositories failing to install on macOS when Apple's git keeps the HTTPS login in the keychain\n- Fixed custom agents, commands, and output styles in `~/.claude` disappearing from a running session when reloading them took longer than 3 seconds\n- Fixed \"No transcript found for agent ID\" when Claude messages an earlier subagent after `/branch` or after copying a session to another account\n- Fixed some workflows failing immediately with the error \"parallel() expects an array of functions, not promises\"\n- Fixed subagents not getting the new folder's `CLAUDE.md` after a `/cd`, and `InstructionsLoaded` hooks not firing for that folder's `CLAUDE.md`, `AGENTS.md` and rules\n- Fixed Bash commands sometimes running in the wrong folder when a shell startup file, such as `.bash_profile`, changes directory\n- Fixed a symlinked `.git/hooks` or settings file sometimes being deleted after a sandboxed command on macOS and Linux; it is now renamed, and Claude tells you\n- Fixed stopping a status line, hook, or shell command on macOS and Linux sometimes terminating an unrelated process that had been given the same process ID\n- Fixed connectors sometimes having no tools when their server refused a setup message\n- Fixed a claude.ai connector being hidden in interactive sessions by a plugin's MCP server at the same address that you hadn't signed in to\n- Fixed forms from MCP servers: some were cancelled after a sign-in or reconnect, the first stayed open after the server cancelled it, and HTTP tool calls timed out after 60 seconds while one was open\n- Fixed dated model IDs such as `claude-haiku-4-5-20251001` failing on Microsoft Foundry when the deployment has its default name\n- Fixed the `anthropic-user-profile-id` custom header having no effect on Amazon Bedrock, also through `claude gateway`: the ID now goes in the request body, for models that accept it\n- Fixed OpenTelemetry export over gRPC with TLS to a collector set by IP address\n- Fixed `CLAUDE_CODE_MAX_TOOL_USE_CONCURRENCY` not limiting how many of a reply's tool calls run at once\n- Fixed the Read tool showing garbled text for many UTF-16 files that have no byte-order mark\n- Fixed `/code-review <number>` reviewing the checked-out branch instead of that pull request in cloud sessions with a newer GitHub CLI\n- Fixed `/permissions` and `/config` saying that a change was made when the settings file couldn't be written\n- Fixed `claude purge` silently leaving the transcripts of git worktrees outside the project folder; it now warns about them\n- Fixed Claude in Chrome setup waiting forever, and `/chrome` showing the installed extension as not detected, on macOS 27\n- Fixed an unknown command starting shells until memory ran out on Fedora without `gettext` installed (anthropics/claude-code#115140)\n- Fixed links in Claude's replies not showing their address in screen reader mode\n- Fixed the folder trust prompt not showing the security guide's address in screen reader mode and in Terminal.app\n- Fixed the timers on shell and agent pages in `/tasks` redrawing every second in screen reader mode\n- Fixed Ctrl+Backspace, Option+Delete and Ctrl+W not deleting a word in menu text fields in screen reader mode\n- Fixed screen magnifiers not following the selected row in `/diff` and other plugin panes. The cursor now moves to that row when `CLAUDE_CODE_ACCESSIBILITY=1` is set\n- Linux: Fixed `pkill -f` ending the Bash command that ran it, and `pgrep -f` finding that command's own shell\n- Linux: Fixed `~/.claude.json` not being saved, and first-run setup repeating, when the file is writable but its folder is read-only, as in a sandbox\n- Remote Control: Fixed `claude remote-control` reopening an archived session at each start, and still refusing to run after an administrator had allowed it\n- Remote Control: Fixed deleting a background session sometimes signing you out when your login had expired (regression in 2.1.347)\n- Windows: Fixed most cases of editors and scripts failing to save large files, or to move or rewrite files in a slow Git repository, while Claude runs shell commands\n- Improved the contrast of gray text, and of colored words in the light themes\n- Improved the prompt after auto mode blocks a command: commands with pipes or `&&` can now be allowed for the session, not just once\n- Improved `claude -p` and `dontAsk` mode: when a permission rule allows a program but not through `xargs`, Claude now runs the program directly instead of giving up\n- Improved startup time of sessions with many plugin skills, most of all on slow disks\n- Improved Remote Control and cloud sessions on desktop and web: they now show how far the branch is behind its base, and when its pull request has new commits to pull\n- Windows: Improved Bash command speed on some slow PCs where Git Bash takes over 10 seconds to start; `ssh` there now needs an SSH agent for keys with a passphrase\n- Changed `/code-review` in the terminal and cloud, on Opus 5.5 and Fable below max effort, to look for missed bugs and hide minor findings; `--include-nits` or `--include-pre-existing` shows them\n- Changed auto memory so that `MEMORY.md` is no longer presented to Claude as instructions it must follow exactly; put strict rules in `CLAUDE.md`\n- Changed VS Code and `claude -p` to stop before a Claude plan's chat continues on a Console API key. To go on, use `/fork` in VS Code, or `--fork-session` or `--allow-account-switch` with `claude -p`\n- Changed OpenTelemetry cost, token and API request data, when you're signed in to Claude, to name third-party plugins and their skills; to keep those names out, set `OTEL_LOG_TOOL_DETAILS=0`\n- Changed signing out in a container that mounts `.credentials.json` to also sign out the host and erase its saved plugin secrets\n- Changed `claude -p` and piped runs: `!` shell lines in skills and commands that use piped arguments, beyond one plain word, are left for Claude to run; pass arguments you trust in the prompt instead\n- Changed diff views in sandboxed, cloud and Remote Control sessions to show no content for files that the repository's own git filters change, such as notebooks under `nbstripout`\n- Changed the Artifact tool to publish pages and files of up to 23 MiB, up from 16 MiB for pages and text files and 15 MiB for others\n- Mods: Changed `ui.offer` to also fire before a prompt suggestion is generated, so that a mod can decline it; match `place: \"toast\"` to hear only toasts\n- Self-hosted runner: Added orchestrator metrics that show when every `spawn-runner` hook slot is busy, and failures that could not be reported to Anthropic\n- Self-hosted runner: Fixed failed repository downloads staying on the disk and filling it\n- Self-hosted runner: Fixed `git fetch` being cut off after two minutes while Gerrit or an older git server prepares a large repository; it now waits up to ten minutes\n- Self-hosted runner: Fixed auto mode turns failing with an authentication error behind a gateway that answers its safety check with a 403\n- Self-hosted runner: Changed (breaking) `--nested-model-access` to work as in 2.1.346: no nested model access under server-managed settings or Anthropic-managed git\n- Self-hosted runner: Changed (breaking) git reads without workspace trust to skip most of a clone's filters, not plain Git LFS: diffs can fail o",
+      "sourceExcerpt": "Fixed Claude restarting a background command, agent, monitor or MCP call that you had stopped, after the app restarts or you reopen the session / Fixed resumed sessions outside auto mode failing with a 400 at every message when a non-Claude model behind a gateway requires its earlier thinking (regression in 2.1.347)",
+      "details": {
+        "schemaVersion": 1,
+        "mode": "rule",
+        "inputHash": "67e1a8c9899a5db71ccf",
+        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
+        "change": "主な話題：不具合修正、モデル対応、MCP・外部連携。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
+        "before": "旧版の具体的な挙動は取得した本文だけでは確認できません。比較結果は未確認です。",
+        "after": "「Claude Code v2.1.348：公式リリース」で案内された範囲が対象です。機能・提供条件は下の公式出典で照合してください。",
+        "workflow": "読み取り専用のテスト用コネクターを一つ接続し、最初のターンと再接続後に同じツールが使えるかを確認する。対象は「Claude Code v2.1.348：公式リリース」。この更新が必要な操作に影響するかを切り分けるための提案です。",
+        "steps": [
+          "現在の製品名・バージョン・ログイン方法を控え、公開データを使うテスト用フォルダを用意する。",
+          "読み取り専用のテスト用コネクターを一つ接続し、最初のターンと再接続後に同じツールが使えるかを確認する。同じ入力・同じ依頼を保存する。",
+          "公式ノートの対象バージョンに切り替え、同じ依頼を再実行する。成功可否・手直し回数・出力差分を記録する。"
+        ],
+        "commands": [],
+        "benefit": "この作業で再現した場合に限り、やり直しや手動確認が減る可能性があります。速度・品質の改善率は測定していません。",
+        "environment": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
+        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
+        "community": {
+          "status": "candidates",
+          "checkedAt": "2026-12-16T09:42:53Z",
+          "searches": [
+            {
+              "platform": "GitHub",
+              "query": "repo:anthropics/claude-code is:issue \"2.1.348\"",
+              "status": "found"
+            },
+            {
+              "platform": "X",
+              "status": "unavailable",
+              "reason": "X API未設定。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
+            },
+            {
+              "platform": "Reddit",
+              "status": "not_searched",
+              "reason": "Actionsには承認済みのReddit API接続がありません。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://github.com/anthropics/claude-code/issues/117570",
+              "title": "[Bug] Remote Control: /restart creates duplicate archived session under same name",
+              "publishedAt": "2026-12-15T17:58:53Z",
+              "platform": "GitHub",
+              "kind": "user_report",
+              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
+              "summary": "利用者の投稿（原文タイトル）：[Bug] Remote Control: /restart creates duplicate archived session under same name",
+              "excerpt": "**Bug Description** Remote Control: /restart (2.1.347 → 2.1.348) on a session started with claude -c --remote-control INFRASTRUCTURE keeps the same local conversation but creates a new claude.ai session and archives the old one under the sa",
+              "verified": false
+            },
+            {
+              "url": "https://github.com/anthropics/claude-code/issues/117660",
+              "title": "[BUG] OTel skill.name is not set on a subagent's requests when the subagent itself invokes the Skill tool",
+              "publishedAt": "2026-12-16T00:41:30Z",
+              "platform": "GitHub",
+              "kind": "user_report",
+              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
+              "summary": "利用者の投稿（原文タイトル）：[BUG] OTel skill.name is not set on a subagent's requests when the subagent itself invokes the Skill tool",
+              "excerpt": "### Preflight Checklist - [x] I have searched existing issues and this hasn't been reported yet - [x] This is a single bug report - [ ] I am using the latest version of Claude Code: observed on 2.1.345; the latest release, 2.1.348, is not t",
+              "verified": false
+            }
+          ]
+        }
+      },
+      "sourcePublishedAt": "2026-12-15T20:07:02Z"
+    },
+    {
+      "id": "gh:nightly-labs/openbot:v0.90.0",
+      "date": "2026-12-16",
+      "product": "OpenBot",
+      "category": "連携・自動化",
+      "title": "OpenBot v0.90.0：公式リリース",
+      "score": 5,
+      "summary": "主な話題：モデル対応、エージェントの作業・設定。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
+      "why": "WindowsのAI専用PCでOpenBotとCodex/Claude/Geminiを動かす構成に影響する可能性が高い更新です。",
+      "try": "必ず重要な作業フォルダをバックアップし、公式ノートで更新手順と互換性を確認してください。",
+      "availability": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
+      "sourceUrl": "https://github.com/openbot-hub/openbot/releases/tag/v0.90.0",
+      "sourceName": "GitHub Releases",
+      "status": "自動収集",
+      "reviewed": false,
+      "channel": "stable",
+      "tags": [
+        "日本語暫定分類",
+        "OpenBot",
+        "自動収集"
+      ],
+      "auto": true,
+      "sourceText": "## What's Changed\n* Read host role checks from the membership copy in production by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/29951\n* Add OpenBot chat to the Obsidian sidebar by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/30203\n* Read host state from the host object in production by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/29957\n* Leave full screen before the main window hides on macOS by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/30257\n* Make the rail usage card smaller and show meters for Cursor by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/30264\n* Copy host D1 rows to HOST_DB when HOST_D1_MODE is shadow by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/30229\n* build(nix): install OpenBot 0.89.0 by @github-actions[bot] in https://github.com/openbot-hub/openbot/pull/30314\n* Let agents on a joined server use the member's own computer by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/30274\n* Add v0.89.0 to the released database schemas by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/30318\n* Stop the work of left agents before the live provider check deletes them by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/30325\n* Ask for the Kimi site before sign-in and add Kimi sign-out by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/18397\n* Add an interactive agent machine to the OpenBot home page by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/30297\n* Add email triggers and outputs to workflows by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/30331\n* Keep the reading place of each chat and thread tab by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/30338\n* Pick the video-language caption track for auto-dubbed YouTube videos by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/30365\n* Keep a D1 bookmark for each database in the account service by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/30375\n* Measure startup time without sign-in and setup time by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/30378\n* Make replies stream fast in long web chats by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/30390\n* Show the search text for Grok file searches by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/30406\n* Run the host D1 split in shadow in production and add compare by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/30379\n* Do not count computer sleep as Gemini agent silence by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/30432\n* Let agents keep background work in their own threads by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/30415\n* Stop Chromium background requests in the GitHub proxy E2E test by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/30452\n* Show the answer as done before the finish check ends by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/30458\n* Simplify provider setup and show download progress in each row by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/30445\n* Move the session and ticket reads off the host table joins by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/30409\n* Show the weekly and 5-hour limits as two rings in the rail again by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/30476\n* Move the host list, transfer and entitlement reads off the main table joins by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/30417\n* Stop the spellchecker download in the GitHub proxy E2E test by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/30506\n* Move the hosted server, billing and company sign-in reads off the main table joins by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/30430\n* Keep the original name of a server file that the desktop opens by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/30562\n* Give the agent the reason when a Dashboard page publish fails by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/30634\n* Keep a server with many open threads reachable while messages wait by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/30645\n* Wait for a channel result when the plan has open steps by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/30649\n* Keep the main process running when the system clock moves back by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/30677\n* Copy 2000 host rows in each cron run, as the Apps and Billing D1 copies did by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/30673\n* Mark the billing copy stale before the writer reads the truth by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/30668\n* Compare sampled host reads on the host D1 copy in production by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/30679\n* Attach .asar files that an agent sends with its reply by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/30750\n* Add the host D1 read mode with only the server usage display read on the host D1 by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/30749\n* Ask WhatsApp for a new media address after a failed query by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/30763\n* Add ordered host D1 writes for the SCIM user, the mobile ticket and the mobile link by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/30754\n* Revoke mobile links on the host database first and write a pending session before the link use in host write mode by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/30762\n* Turn OpenBot's enabled Codex MCP placeholders off again by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/30790\n* Add the ordered host D1 truth copy for write mode by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/30785\n* Add resultType to the sign-in proxy's tool limit answer on MCP 2026-07-28 by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/30806\n* Keep the iPhone message box empty after Send when autocorrect changes the text by @nrb-dev in https://github.com/openbot-hub/openbot/pull/29924\n* Load pictures only for the top cards of a phone picture stack by @nrb-dev in https://github.com/openbot-hub/openbot/pull/29613\n* Refresh ended in-progress chat rows above the newest page on the phone by @nrb-dev in https://github.com/openbot-hub/openbot/pull/30036\n* Write gh config.yml for the GitHub connection so gh works in Workspace only agents by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/30815\n* Show the plan on the plan approval card as block Markdown by @nrb-dev in https://github.com/openbot-hub/openbot/pull/30591\n* Show readable notification text for HTML replies by @nrb-dev in https://github.com/openbot-hub/openbot/pull/30309\n* Show no inline link icon in Android chat text by @nrb-dev in https://github.com/openbot-hub/openbot/pull/29739\n* Upgrade Electron to 45.7.0 for the newest Chromium 156 build by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/30813\n* Show a clear message when a new agent has no provider that can run by @nrb-dev in https://github.com/openbot-hub/openbot/pull/29942\n* Show plan limit accounts that have no usage reading on the phone by @nrb-dev in https://github.com/openbot-hub/openbot/pull/30592\n* Hide a past reset time on the phone Plan limits screen by @nrb-dev in https://github.com/openbot-hub/openbot/pull/30708\n* Show Select text on messages in mobile agent threads by @nrb-dev in https://github.com/openbot-hub/openbot/pull/30003\n* Show the way to WhatsApp groups on the WhatsApp agent page by @nrb-dev in https://github.com/openbot-hub/openbot/pull/29974\n* Use the account chat color for the custom message color on the phone by @nrb-dev in https://github.com/openbot-hub/openbot/pull/30043\n* Save a phone Vault card with a two-digit expiry year by @nrb-dev in https://github.com/openbot-hub/openbot/pull/29676\n* Open the primary sign-in from the primary account page on the phone by @nrb-dev in https://github.com/openbot-hub/openbot/pull/29737\n* Stop a stalled chat download after 1 minute with no data by @nrb-dev in https://github.com/openbot-hub/openbot/pull/29848\n* Add the host D1 auth event outbox for write mode by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/30811\n* Remove the signed-out sheet from the mobile sign-in screen by @nrb-dev in https://github.com/openbot-hub/openbot/pull/29020\n* Load routine schedules in one request, much faster on phones, desktop and web by @nrb-dev in https://github.com/openbot-hub/openbot/pull/28951\n* Show the target of a Codex file change on its approval card by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/28764\n* Add main guard host D1 writes for the hosted server service by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/30812\n* Keep the main chat selected when an agent closes the open thread by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/28593\n* Read the usage again before an agent goes back after a usage limit by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/28774\n* Add main guard host D1 writes for plan move and owner sessions by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/30816\n* Keep a one-time Grok Bot task as a one-time routine by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/30847\n* Keep a Muse chat working after a late approval update by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/30861\n* Let async Pi subagents use custom endpoint models by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/28831\n* Queue host D1 compare reads from the replica, primary and session views by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/30863\n* Read the mobile workspace cache before the first render and save only changed chats by @nrb-dev in https://github.com/openbot-hub/openbot/pull/30860\n* Send the session notice on a 409 of the ordered owner session and use one HOST_DB option by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/30855\n* Add dev:remote to run the desktop dev app with code from another computer by @nrb-dev in https://github.com/openbot-hub/openbot/pull/30870\n* Let a model come back after a usage limit only on proof by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/28923\n* Say that the Vault is closed when an agent lists saved logins by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/30891\n* Add account session revoke order and sweep for host D1 write mode by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/30878\n* Format chat tables and code blocks on desktop and web as on the phone by @nrb-dev in https://github.com/openbot-hub/openbot/pull/30880\n* Read host rows from the HOST_DB primary in host write mode by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/30894\n* Give each Expo Go server its own Bonjour name by @nrb-dev in https://github.com/openbot-hub/openbot/pull/30905\n* Sample host D1 compare reads on the routes that read the bindings from env by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/30906\n* Show agent charts as charts in the mobile chat by @nrb-dev in https://github.com/openbot-hub/openbot/pull/30910\n* Write the host rows of 11 control plane functions to HOST_DB in host write mode by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/30908\n* Stop OpenCode tool calls from waiting on hidden app approvals by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/30846\n* Keep the phone chat still when a send closes the keyboard by @nrb-dev in https://github.com/openbot-hub/openbot/pull/30889\n* Run OpenBot tools of a Workspace only Cursor agent without a card by @Sniezka",
+      "sourceExcerpt": "Let agents on a joined server use the member's own computer by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/30274 / Do not count computer sleep as Gemini agent silence by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/30432",
+      "details": {
+        "schemaVersion": 1,
+        "mode": "rule",
+        "inputHash": "522c1d5e43bc50f68bba",
+        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
+        "change": "主な話題：モデル対応、エージェントの作業・設定。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
+        "before": "旧版の具体的な挙動は取得した本文だけでは確認できません。比較結果は未確認です。",
+        "after": "「OpenBot v0.90.0：公式リリース」で案内された範囲が対象です。機能・提供条件は下の公式出典で照合してください。",
+        "workflow": "AI作業用PCのテストフォルダで、画像素材一覧の作成からSNS投稿下書きの保存までを依頼する。対象は「OpenBot v0.90.0：公式リリース」。この更新が必要な操作に影響するかを切り分けるための提案です。",
+        "steps": [
+          "現在の製品名・バージョン・ログイン方法を控え、公開データを使うテスト用フォルダを用意する。",
+          "AI作業用PCのテストフォルダで、画像素材一覧の作成からSNS投稿下書きの保存までを依頼する。同じ入力・同じ依頼を保存する。",
+          "公式ノートの対象バージョンに切り替え、同じ依頼を再実行する。成功可否・手直し回数・出力差分を記録する。"
+        ],
+        "commands": [],
+        "benefit": "この作業で再現した場合に限り、やり直しや手動確認が減る可能性があります。速度・品質の改善率は測定していません。",
+        "environment": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
+        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
+        "community": {
+          "status": "none",
+          "checkedAt": "2026-12-16T09:42:54Z",
+          "searches": [
+            {
+              "platform": "GitHub",
+              "query": "repo:nightly-labs/openbot is:issue \"0.90.0\"",
+              "status": "unavailable",
+              "reason": "HTTPError"
+            },
+            {
+              "platform": "X",
+              "status": "unavailable",
+              "reason": "X API未設定。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
+            },
+            {
+              "platform": "Reddit",
+              "status": "not_searched",
+              "reason": "Actionsには承認済みのReddit API接続がありません。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
+            }
+          ],
+          "sources": []
+        }
+      },
+      "sourcePublishedAt": "2026-12-15T20:39:00Z"
+    },
+    {
+      "id": "gh:stablyai/orca:v1.4.311",
+      "date": "2026-12-16",
+      "product": "Orca",
+      "category": "連携・自動化",
+      "title": "Orca v1.4.311：公式リリース",
+      "score": 5,
+      "summary": "主な話題：不具合修正、エージェントの作業・設定、画像・動画生成。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
+      "why": "AIエージェント・画像生成・開発・制作への応用が考えられますが、環境とプランで利用可否が異なります。",
+      "try": "公式ページで利用プランと提供地域を確認し、現在の作業から小さな検証タスクを一つ選んでください。",
+      "availability": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
+      "sourceUrl": "https://github.com/stablyai/orca/releases/tag/v1.4.311",
+      "sourceName": "GitHub Releases",
+      "status": "自動収集",
+      "reviewed": false,
+      "channel": "stable",
+      "tags": [
+        "日本語暫定分類",
+        "Orca",
+        "自動収集"
+      ],
+      "auto": true,
+      "sourceText": "## Drag tabs and workspaces into their own windows 🪟! Plus Codex Auto-switch, easier bot agent switching and smoother terminals\n\nYou can now drag almost anything in Orca out into its own window. Also in this release:\n\n- Codex chats can switch to your other account on their own when they hit a usage limit\n- Smoother terminals that stay light on CPU\n- Switching a bot's agent keeps its Home Chat and becomes the bot's new default\n\nPlus bots that take your follow-ups right away, faster chats and app startup, a bots introduction for new users, and hundreds of fixes.\n\n> Windows ARM64 stays on version 1.4.308 in this release.\n\n### New in this release\n\n- 🪟 **Drag out to a new window:** Drag a tab, workspace, project or bot past the window edge to open it in its own window. Drag it back to return it.\n- 🤖 **Smarter agents and bots:** When a Codex chat hits its usage limit, Auto-switch moves it to your other saved account by itself. Switching a bot's agent keeps its Home Chat history, busy bots take your follow-ups right away, and Antigravity, Droid, Codex and Hermes chats each get small upgrades.\n- ⚡ **Faster and smoother:** Chats stream lighter, bot rooms open faster and Orca starts up quicker. Terminals come right back after an update, stay light on CPU, and pasting just works.\n- ✈️ **Connectors and servers:** Feishu / Lark and Telegram DMs each get their own chat under the bot, with prompt approvals. Headless Linux servers update in one click from your desktop or phone, and remote hosts work behind company proxies.\n- 👋 **A friendlier start and phone chat:** New users get a short bots introduction and a simpler agent and theme picker. On the phone, Permissions and Context get their own pages; update Orca on your desktop to get them, no store update needed.\n- ✨ **Workspaces and polish:** Multi-repo workspaces show exactly which repositories and files a delete or commit touches, and workspace cards can show a project badge. GitLab lists in Tasks get search, and Quick Open ranks exact filenames first.\n\n### Recent releases\n\n**[v1.4.310](https://github.com/stablyai/orca/releases/tag/v1.4.310)**\n- 🪟 Multi-window: open bots, projects, workspaces and tabs in their own windows\n- 🔑 Antigravity's new sign-in works right inside Orca\n- ✈️ Telegram connector is available now\n\n**[v1.4.309](https://github.com/stablyai/orca/releases/tag/v1.4.309)**\n- 🔑 Antigravity recognizes agy 1.5.30 sign-ins\n- 📱 A bigger, tidier phone chat\n- 🧭 Code navigation and Vim mode in the editor\n\n### Bug fixes\n\n- 🔀 **Source control and GitHub:** Pull request diffs compare against the merge base and show large text files, Sync stops before a force-push when diffs don't match exactly, branches with work still on them are kept, GitLab shows \"Auto-merge enabled\" when a merge is only scheduled, and accented commit subjects match in the commit filter.\n- 🖥️ **WSL and remote hosts:** A removed machine's relayed WSL hosts disappear everywhere, a relayed WSL host shows up once, and a sleeping relayed host keeps its tabs.\n- 📱 **Phone:** Saving a phone note keeps tables, code blocks, links and front matter intact, file and attachment previews stay loaded across reconnects, large HTML previews open, you can mute workspace notifications, and tapping a file link opens the file. Update Orca on your desktop and reopen the phone app to get these; no store update needed. A faster Agents list and @ bot mentions in item comments come with the next App Store / Google Play update.\n- 💬 **Clearer errors:** More error toasts across pairing, sessions, settings, the emulator and source control show the real reason.\n- 🧭 **Code navigation:** Go to Symbol lists Go struct fields, Rust and C++ unions, C++ member functions and Bash variables, and Go to Definition handles nested Rust imports, PHP and Java edge cases and namespaced Ruby classes.\n- 🤖 **Bots and automations:** Group replies show as separate messages, notifications open the right group room, Windows automation prechecks run every line, automations keep their time zone when moved to another host, and automation event rules can name Slack apps.\n- 🌍 **Translations:** Newly added desktop and phone text is translated across 10 languages.\n- 🛠️ **Many more:** Fixes across computer use on macOS and Windows, link previews through your proxy, Linux AppImage relaunches, Volta-installed agent updates and the CLI.\n\n## What's Changed\n* fix(session-history): refuse terminal resumes wrapped in timeout, nice or setsid by @Pr1p in https://github.com/stablyai/orca/pull/67888\n* perf(ratchets): share parsed ASTs across main-blocking ratchets and prefer Bun for AST-heavy ratchets by @nwparker in https://github.com/stablyai/orca/pull/67957\n* fix(editor): keep Navigate Back on a renamed open file by @zehalor in https://github.com/stablyai/orca/pull/67843\n* fix(mobile-browser): keep touch scrolling gliding after a fast swipe by @AmethystLiang in https://github.com/stablyai/orca/pull/67827\n* chore(deps): update perf-related dev deps within release window by @nwparker in https://github.com/stablyai/orca/pull/67823\n* fix(accounts): preserve the launch account when reattaching a chat by @AmethystLiang in https://github.com/stablyai/orca/pull/64800\n* fix(browser): let a cold first key wait for the focused frame's clipboard bridge ack by @AmethystLiang in https://github.com/stablyai/orca/pull/67804\n* fix(rpc): check the device's agent support on queued Send all by @xiaoyuCR7 in https://github.com/stablyai/orca/pull/67916\n* fix(pull-request): show the diff load reason without Electron's IPC wrapper by @Pr1p in https://github.com/stablyai/orca/pull/67918\n* fix(codex): save the hook trust grant ledger atomically by @Pr1p in https://github.com/stablyai/orca/pull/67931\n* fix(github-item-dialog): show the main-process reason in pull request action error toasts by @Pr1p in https://github.com/stablyai/orca/pull/67912\n* fix(antigravity): don't call an MCP session replacement a failed reopen by @AmethystLiang in https://github.com/stablyai/orca/pull/58511\n* fix(editor): skip module-only probes on passive import hovers by @nwparker in https://github.com/stablyai/orca/pull/67714\n* fix(git): reject independent branches before listing target commits by @nwparker in https://github.com/stablyai/orca/pull/67715\n* fix(terminal): check the idle Linux shell without scanning the host by @nwparker in https://github.com/stablyai/orca/pull/67716\n* fix(cli): make paired WSL discovery opt-in for host list by @nwparker in https://github.com/stablyai/orca/pull/67717\n* perf(agent-status): resolve folder workspace status owners from id indexes by @orca-remote-automation[bot] in https://github.com/stablyai/orca/pull/67976\n* fix(mcp): create a missing agent MCP config atomically by @Pr1p in https://github.com/stablyai/orca/pull/67833\n* docs: update WeChat community QR code to Group 29 by @AmethystLiang in https://github.com/stablyai/orca/pull/67998\n* fix(relay): handle over-budget staged replies, deferred read announcements, and floor edge cases by @AmethystLiang in https://github.com/stablyai/orca/pull/64845\n* fix(ai-vault): match macOS-decomposed workspace names in session search by @Pr1p in https://github.com/stablyai/orca/pull/67928\n* feat(tabs): pin local bot side chats and show close on pinned tabs by @AmethystLiang in https://github.com/stablyai/orca/pull/67984\n* perf(ai-vault): resolve folder group search scope without rescanning the catalog per member by @orca-remote-automation[bot] in https://github.com/stablyai/orca/pull/67983\n* Localize the desktop chat notice for MCP server changes by @AmethystLiang in https://github.com/stablyai/orca/pull/67986\n* Localize the mobile chat notice for MCP server changes by @AmethystLiang in https://github.com/stablyai/orca/pull/67994\n* fix(editor): copy the remote URL from the line-number menu in folder workspaces by @yohangwak in https://github.com/stablyai/orca/pull/67950\n* fix(github): find a PR author, assignee, or reviewer typed with a leading @ by @Pr1p in https://github.com/stablyai/orca/pull/67873\n* fix(codex): keep PTY host env fallback synchronous with zero spawn-path discovery by @AmoabaKelvin in https://github.com/stablyai/orca/pull/68007\n* fix(i18n): fix wrong-sense Japanese settings search keywords by @AmethystLiang in https://github.com/stablyai/orca/pull/68019\n* fix(cli): print a runnable next-page command for orca search by @Pr1p in https://github.com/stablyai/orca/pull/67894\n* fix(tasks): show tooltips on sidebar Tasks provider shortcuts by @ai-turn in https://github.com/stablyai/orca/pull/67979\n* fix(editor): show the Markdown listing failure reason without Electron's IPC wrapper by @Pr1p in https://github.com/stablyai/orca/pull/67942\n* perf(bots): virtualize BotGroupChat, unmount hidden rooms, and bound chatTreeRead by @nwparker in https://github.com/stablyai/orca/pull/63923\n* perf(ratchets): prefilter 11 token-based ratchets with git grep by @nwparker in https://github.com/stablyai/orca/pull/68039\n* Offer Auto-switch on Codex usage limits with one saved alternative by @AmethystLiang in https://github.com/stablyai/orca/pull/67669\n* perf(preflight): coalesce main-blocking ratchets and prefer Bun in check:changed by @nwparker in https://github.com/stablyai/orca/pull/68040\n* fix(i18n): translate newly merged desktop strings across 10 locales by @AmethystLiang in https://github.com/stablyai/orca/pull/68021\n* perf(preflight): skip unneeded AST parses in import-boundary checks and overlap i18n extraction by @nwparker in https://github.com/stablyai/orca/pull/68047\n* fix(runtime): fix Bun AOT boot ordering, daemon host binary lookup, Windows hook env, and health telemetry by @nwparker in https://github.com/stablyai/orca/pull/68045\n* fix(wsl): wait through a relayed WSL host's wake for a person's call by @nwparker in https://github.com/stablyai/orca/pull/67911\n* fix(git): keep a branch when replacement refs or a failed merge count could hide work by @orca-remote-automation[bot] in https://github.com/stablyai/orca/pull/68006\n* fix(git): keep a branch whose edit the target made only at another place by @orca-remote-automation[bot] in https://github.com/stablyai/orca/pull/68008\n* test(wsl): pin the strict fence and the listed-idle status wake by @nwparker in https://github.com/stablyai/orca/pull/68060\n* fix(relay): enforce multipart pacing floor inside per-server read queue by @AmethystLiang in https://github.com/stablyai/orca/pull/68044\n* fix(terminal): park a remote pane whose host terminal has no PTY by @AmethystLiang in https://github.com/stablyai/orca/pull/64452\n* fix(daemon): write terminal history meta.json atomically so a failed save cannot truncate it by @Pr1p in https://github.com/stablyai/orca/pull/68052\n* fix(editor): list and resolve namespaced Ruby classes and modules by @Pr1p in https://github.com/stablyai/orca/pull/68055\n* fix(bots): render recovered group replies and peer answers as separate Markdown rows by @nwparker in https://github.com/stablyai/orca/pull/68080\n* fix(native-chat): reserve room for user message hover meta strip by @orca-remote-automation[bot] in https://github.com/stablyai/orca/pull/68090\n* fix(renderer): reduce UI flicker under GPU memory pressure by @nwparker in https://github.com/stablyai/orca/pull/68096\n* fix(automations): hide unused removed hosts and qualify routes in the Host filter by @LyleLiu666 in https://github.com/stablyai/orca/pull/68005\n* fix(browser): let snapshots run during long selector waits by @AmethystLiang in https://github.com/stablyai/orca/pull/68091\n* fix(terminal): drop Electron's IPC wrapper from agent-session fork errors by @Pr1p in https://github.com/stablyai/orca/pull/68071\n* perf(renderer): avoid per-placeholder GPU layers on loading screens by @nwparker in https://github.com/stablyai/orca/pull/68111\n* fix(editor): list and resolve Java interface constants and C# events by @Pr1p in https://github.com/stablyai/orca/pull/68079\n* fix(github-projects): keep frozen cells beneath the sticky header by @nwparker in https://github.com/stablyai",
+      "sourceExcerpt": "🛠️ **Many more:** Fixes across computer use on macOS and Windows, link previews through your proxy, Linux AppImage relaunches, Volta-installed agent updates and the CLI. / fix(agent-hooks): resolve PATHEXT extensions for absolute Windows CLI overrides by @xiaoyuCR7 in https://github.com/stablyai/orca/pull/69539",
+      "details": {
+        "schemaVersion": 1,
+        "mode": "rule",
+        "inputHash": "77b746221b294c4c14eb",
+        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
+        "change": "主な話題：不具合修正、エージェントの作業・設定、画像・動画生成。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
+        "before": "旧版の具体的な挙動は取得した本文だけでは確認できません。比較結果は未確認です。",
+        "after": "「Orca v1.4.311：公式リリース」で案内された範囲が対象です。機能・提供条件は下の公式出典で照合してください。",
+        "workflow": "公開記事3件からSNS投稿の下書きと出典表を作り、事実と提案が混ざらないか確かめる。対象は「Orca v1.4.311：公式リリース」。この更新が必要な操作に影響するかを切り分けるための提案です。",
+        "steps": [
+          "現在の製品名・バージョン・ログイン方法を控え、公開データを使うテスト用フォルダを用意する。",
+          "公開記事3件からSNS投稿の下書きと出典表を作り、事実と提案が混ざらないか確かめる。同じ入力・同じ依頼を保存する。",
+          "公式ノートの対象バージョンに切り替え、同じ依頼を再実行する。成功可否・手直し回数・出力差分を記録する。"
+        ],
+        "commands": [],
+        "benefit": "この作業で再現した場合に限り、やり直しや手動確認が減る可能性があります。速度・品質の改善率は測定していません。",
+        "environment": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
+        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
+        "community": {
+          "status": "candidates",
+          "checkedAt": "2026-12-16T09:42:54Z",
+          "searches": [
+            {
+              "platform": "GitHub",
+              "query": "repo:stablyai/orca is:issue \"1.4.311\"",
+              "status": "found"
+            },
+            {
+              "platform": "X",
+              "status": "unavailable",
+              "reason": "X API未設定。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
+            },
+            {
+              "platform": "Reddit",
+              "status": "not_searched",
+              "reason": "Actionsには承認済みのReddit API接続がありません。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://github.com/stablyai/orca/issues/71033",
+              "title": "[Feature]: Non-interactive read-only orchestration principal scoped to explicit Runs",
+              "publishedAt": "2026-12-16T09:16:06Z",
+              "platform": "GitHub",
+              "kind": "user_report",
+              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
+              "summary": "利用者の投稿（原文タイトル）：[Feature]: Non-interactive read-only orchestration principal scoped to explicit Runs",
+              "excerpt": "### Problem or use case A scheduled Windows service needs to refresh an orchestration inventory without an open agent or terminal. It observes Worker, Task, and Dispatch state for a small, fixed set of Runs. In Orca 1.4.311 our background c",
+              "verified": false
+            },
+            {
+              "url": "https://github.com/stablyai/orca/issues/71049",
+              "title": "[Feature]: Name share links and rename saved Remote Orca Servers",
+              "publishedAt": "2026-12-16T09:31:44Z",
+              "platform": "GitHub",
+              "kind": "user_report",
+              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
+              "summary": "利用者の投稿（原文タイトル）：[Feature]: Name share links and rename saved Remote Orca Servers",
+              "excerpt": "### Problem or use case We pair two Windows Orca hosts with a desktop client and a phone. Two names are missing. 1. **Share links have no name.** Each active link in Share this computer shows only \"Link · Dec 12\" and its times. With several",
+              "verified": false
+            },
+            {
+              "url": "https://github.com/stablyai/orca/issues/71040",
+              "title": "[Feature]: Let plugins start an agent as a chat through `agent.launch`",
+              "publishedAt": "2026-12-16T09:23:54Z",
+              "platform": "GitHub",
+              "kind": "user_report",
+              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
+              "summary": "利用者の投稿（原文タイトル）：[Feature]: Let plugins start an agent as a chat through `agent.launch`",
+              "excerpt": "### Problem or use case **Short version:** a plugin can only start an agent in a terminal, so the tasks it dispatches never reach the chat interface, even when the person has set that agent to Chat. We maintain an Orca plugin whose panel di",
+              "verified": false
+            },
+            {
+              "url": "https://github.com/stablyai/orca/issues/71037",
+              "title": "[Bug]: Windows AZERTY: typing ~/ in the terminal gives //",
+              "publishedAt": "2026-12-16T09:18:42Z",
+              "platform": "GitHub",
+              "kind": "user_report",
+              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
+              "summary": "利用者の投稿（原文タイトル）：[Bug]: Windows AZERTY: typing ~/ in the terminal gives //",
+              "excerpt": "### Where were you using Orca? Desktop + WSL ### Operating system Windows ### Remote host operating system _No response_ ### Orca version 1.4.311 ### Details **Short summary:** On a French AZERTY keyboard, typing `~/` in a terminal pane giv",
+              "verified": false
+            },
+            {
+              "url": "https://github.com/stablyai/orca/issues/71016",
+              "title": "[Bug]: createing/closing a new chat splits a new window",
+              "publishedAt": "2026-12-16T09:03:02Z",
+              "platform": "GitHub",
+              "kind": "user_report",
+              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
+              "summary": "利用者の投稿（原文タイトル）：[Bug]: createing/closing a new chat splits a new window",
+              "excerpt": "### Where were you using Orca? Desktop only Windows Desktop, Mac Desktop, paired with linked client ### Operating system Windows, Mac ### Remote host operating system None ### Orca version 1.4.311 ### Details I experienced following issue 1",
+              "verified": false
+            }
+          ]
+        }
+      },
+      "sourcePublishedAt": "2026-12-15T22:50:43Z"
+    },
+    {
+      "id": "rss:9c626afa46de07342f",
+      "date": "2026-12-16",
+      "product": "Google 公式ブログ",
+      "category": "モデル・エージェント",
+      "title": "Gemini Decision 2: A frontier decision model",
+      "score": 5,
+      "summary": "主な話題：モデル対応。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
+      "why": "AIエージェント・画像生成・開発・制作への応用が考えられますが、環境とプランで利用可否が異なります。",
+      "try": "公式ページで利用プランと提供地域を確認し、現在の作業から小さな検証タスクを一つ選んでください。",
+      "availability": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
+      "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+      "sourceName": "Google 公式ブログ RSS",
+      "status": "自動収集",
+      "reviewed": false,
+      "channel": "stable",
+      "tags": [
+        "日本語暫定分類",
+        "Google 公式ブログ",
+        "自動収集"
+      ],
+      "auto": true,
+      "sourceText": "Gemini Decision 2: a faster, frontier Decisions API upgrade with big gains in long-context, multimodal, and routing tasks.",
+      "sourceExcerpt": "Gemini Decision 2: a faster, frontier Decisions API upgrade with big gains in long-context, multimodal, and routing tasks.",
+      "details": {
+        "schemaVersion": 1,
+        "mode": "rule",
+        "inputHash": "e68c49ff591b53896a7a",
+        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
+        "change": "主な話題：モデル対応。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
+        "before": "旧版の具体的な挙動は取得した本文だけでは確認できません。比較結果は未確認です。",
+        "after": "「Gemini Decision 2: A frontier decision model」で案内された範囲が対象です。機能・提供条件は下の公式出典で照合してください。",
+        "workflow": "公開記事3件からSNS投稿の下書きと出典表を作り、事実と提案が混ざらないか確かめる。対象は「Gemini Decision 2: A frontier decision model」。この更新が必要な操作に影響するかを切り分けるための提案です。",
+        "steps": [
+          "現在の製品名・バージョン・ログイン方法を控え、公開データを使うテスト用フォルダを用意する。",
+          "公開記事3件からSNS投稿の下書きと出典表を作り、事実と提案が混ざらないか確かめる。同じ入力・同じ依頼を保存する。",
+          "公式ノートの対象バージョンに切り替え、同じ依頼を再実行する。成功可否・手直し回数・出力差分を記録する。"
+        ],
+        "commands": [],
+        "benefit": "この作業で再現した場合に限り、やり直しや手動確認が減る可能性があります。速度・品質の改善率は測定していません。",
+        "environment": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
+        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
+        "community": {
+          "status": "none",
+          "checkedAt": "2026-12-16T09:42:55Z",
+          "searches": [
+            {
+              "platform": "GitHub",
+              "status": "not_applicable",
+              "reason": "対象リポジトリまたは正確な版が未特定"
+            },
+            {
+              "platform": "X",
+              "status": "unavailable",
+              "reason": "X API未設定。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
+            },
+            {
+              "platform": "Reddit",
+              "status": "not_searched",
+              "reason": "Actionsには承認済みのReddit API接続がありません。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
+            }
+          ],
+          "sources": []
+        }
+      }
+    },
+    {
+      "id": "gh:google-gemini/gemini-cli:v0.74.0",
+      "date": "2026-12-16",
+      "product": "Gemini CLI",
+      "category": "開発・CLI",
+      "title": "Gemini CLI v0.74.0：公式リリース",
+      "score": 4,
+      "summary": "主な話題：安全性・権限管理、不具合修正、モデル対応。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
+      "why": "MacとWindowsのAIエージェントに作業を委任する際の安全性に関わるため、優先して確認する価値があります。",
+      "try": "検証用リポジトリで現在の設定をバックアップし、権限・サンドボックス動作を更新前後で比較してください。",
+      "availability": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
+      "sourceUrl": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.74.0",
+      "sourceName": "GitHub Releases",
+      "status": "自動収集",
+      "reviewed": false,
+      "channel": "stable",
+      "tags": [
+        "日本語暫定分類",
+        "Gemini CLI",
+        "自動収集"
+      ],
+      "auto": true,
+      "sourceText": "## What's Changed\n* fix(core): add a time limit to web search and stop retries on abort by @sanvisasanapuri in https://github.com/google-gemini/gemini-cli/pull/30415\n* refactor(docker): ship bundled CLI on clean multi-stage Node 22 runtime by @DavidAPierce in https://github.com/google-gemini/gemini-cli/pull/30601\n* chore(deps): update workspace dependencies and sandbox runtime pins by @DavidAPierce in https://github.com/google-gemini/gemini-cli/pull/30594\n* chore(gcp): tag superseded sandbox images with update-available lifecycle tags by @DavidAPierce in https://github.com/google-gemini/gemini-cli/pull/30629\n* chore(docker): omit global npm/npx from default sandbox image and document opt-in by @DavidAPierce in https://github.com/google-gemini/gemini-cli/pull/30672\n* fix(patch): cherry-pick 35ffa2f to release/v0.74.0-preview.0-pr-30711 to patch version v0.74.0-preview.0 and create version 0.74.0-preview.1 by @gemini-cli-robot in https://github.com/google-gemini/gemini-cli/pull/30836\n\n## New Contributors\n* @sanvisasanapuri made their first contribution in https://github.com/google-gemini/gemini-cli/pull/30415\n\n**Full Changelog**: https://github.com/google-gemini/gemini-cli/compare/v0.73.0...v0.74.0",
+      "sourceExcerpt": "fix(core): add a time limit to web search and stop retries on abort by @sanvisasanapuri in https://github.com/google-gemini/gemini-cli/pull/30415 / chore(deps): update workspace dependencies and sandbox runtime pins by @DavidAPierce in https://github.com/google-gemini/gemini-cli/pull/30594",
+      "details": {
+        "schemaVersion": 1,
+        "mode": "rule",
+        "inputHash": "56aec921fa9f6601c445",
+        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
+        "change": "主な話題：安全性・権限管理、不具合修正、モデル対応。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
+        "before": "旧版の具体的な挙動は取得した本文だけでは確認できません。比較結果は未確認です。",
+        "after": "「Gemini CLI v0.74.0：公式リリース」で案内された範囲が対象です。機能・提供条件は下の公式出典で照合してください。",
+        "workflow": "空の検証フォルダで、許可した操作と確認・拒否されるべき操作を一つずつ実行し、ダイアログと実行結果を比較する。対象は「Gemini CLI v0.74.0：公式リリース」。この更新が必要な操作に影響するかを切り分けるための提案です。",
+        "steps": [
+          "現在の製品名・バージョン・ログイン方法を控え、公開データを使うテスト用フォルダを用意する。",
+          "空の検証フォルダで、許可した操作と確認・拒否されるべき操作を一つずつ実行し、ダイアログと実行結果を比較する。同じ入力・同じ依頼を保存する。",
+          "公式ノートの対象バージョンに切り替え、同じ依頼を再実行する。成功可否・手直し回数・出力差分を記録する。"
+        ],
+        "commands": [],
+        "benefit": "この作業で再現した場合に限り、やり直しや手動確認が減る可能性があります。速度・品質の改善率は測定していません。",
+        "environment": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
+        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
+        "community": {
+          "status": "not_searched",
+          "checkedAt": null,
+          "searches": [],
+          "sources": []
+        }
+      },
+      "sourcePublishedAt": "2026-12-15T21:16:30Z"
+    },
+    {
+      "id": "rss:d479c9a88cf521215d",
+      "date": "2026-12-16",
+      "product": "Google 公式ブログ",
+      "category": "モデル・エージェント",
+      "title": "How Gemini 4 is helping scientists accelerate their research",
+      "score": 4,
+      "summary": "主な話題：モデル対応。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
+      "why": "AIエージェント・画像生成・開発・制作への応用が考えられますが、環境とプランで利用可否が異なります。",
+      "try": "公式ページで利用プランと提供地域を確認し、現在の作業から小さな検証タスクを一つ選んでください。",
+      "availability": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
+      "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
+      "sourceName": "Google 公式ブログ RSS",
+      "status": "自動収集",
+      "reviewed": false,
+      "channel": "stable",
+      "tags": [
+        "日本語暫定分類",
+        "Google 公式ブログ",
+        "自動収集"
+      ],
+      "auto": true,
+      "sourceText": "See how Gemini 4 and Google Antigravity are accelerating discovery across quantum physics, protein biology, and scientific simulation.",
+      "sourceExcerpt": "See how Gemini 4 and Google Antigravity are accelerating discovery across quantum physics, protein biology, and scientific simulation.",
+      "details": {
+        "schemaVersion": 1,
+        "mode": "rule",
+        "inputHash": "8ebe5813c0883e2a49e8",
+        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
+        "change": "主な話題：モデル対応。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
+        "before": "旧版の具体的な挙動は取得した本文だけでは確認できません。比較結果は未確認です。",
+        "after": "「How Gemini 4 is helping scientists accelerate their research」で案内された範囲が対象です。機能・提供条件は下の公式出典で照合してください。",
+        "workflow": "公開記事3件からSNS投稿の下書きと出典表を作り、事実と提案が混ざらないか確かめる。対象は「How Gemini 4 is helping scientists accelerate their research」。この更新が必要な操作に影響するかを切り分けるための提案です。",
+        "steps": [
+          "現在の製品名・バージョン・ログイン方法を控え、公開データを使うテスト用フォルダを用意する。",
+          "公開記事3件からSNS投稿の下書きと出典表を作り、事実と提案が混ざらないか確かめる。同じ入力・同じ依頼を保存する。",
+          "公式ノートの対象バージョンに切り替え、同じ依頼を再実行する。成功可否・手直し回数・出力差分を記録する。"
+        ],
+        "commands": [],
+        "benefit": "この作業で再現した場合に限り、やり直しや手動確認が減る可能性があります。速度・品質の改善率は測定していません。",
+        "environment": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
+        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
+        "community": {
+          "status": "not_searched",
+          "checkedAt": null,
+          "searches": [],
+          "sources": []
+        }
+      }
+    },
     {
       "id": "watch:96128f46fc9398607e",
       "date": "2026-12-16",
@@ -98,6 +647,147 @@
     },
     {
       "id": "watch:f080230c8ab7b7e38b",
+      "date": "2026-12-16",
+      "product": "OpenBot Changelog",
+      "category": "連携・自動化",
+      "title": "公式ページに変更を検知：OpenBot Changelog",
+      "score": 2,
+      "summary": "公開ページの本文が前回取得時と変わりました。新しいリリースとは限りません。内容の確認が必要です。",
+      "why": "普段使っているツールに変更があった可能性があります。ただし内容は未確認なので導入判断は保留してください。",
+      "try": "リンク先で新着日付と変更点を確認してください。重要な場合は手動で編集済みの情報に更新します。",
+      "availability": "更新検知のみ。新機能やプラン対応は確認できていません。",
+      "sourceUrl": "https://openbot.run/changelog",
+      "sourceName": "公式ページ監視",
+      "status": "要確認",
+      "reviewed": false,
+      "channel": "stable",
+      "tags": [
+        "要確認",
+        "変更監視"
+      ],
+      "auto": true,
+      "sourceText": "公開ページの本文が前回取得時と変わりました。新しいリリースとは限りません。内容の確認が必要です。",
+      "details": {
+        "schemaVersion": 1,
+        "mode": "rule",
+        "inputHash": "d72398978ccc3c3e9576",
+        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
+        "change": "公式ページの本文ハッシュが変化しました。リリースを確認したものではありません。",
+        "before": "以前の本文ハッシュを保存していました。",
+        "after": "本文の差分内容・公開日・新機能は未確認です。",
+        "workflow": "Antigravity等の公式Changelogを開き、記載された日付とバージョンを確認する。リリースが確認できるまでは導入判断を保留します。",
+        "steps": [
+          "公式出典の最新日付とバージョンを読む。",
+          "新機能・不具合修正・レイアウト変更のどれかを見分け、リリース本文があれば編集済み情報を追加する。"
+        ],
+        "commands": [],
+        "benefit": "ページの変更を見落としにくくします。新機能が使えることの証明にはなりません。",
+        "environment": "更新検知のみ。新機能やプラン対応は確認できていません。",
+        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
+        "community": {
+          "status": "not_searched",
+          "checkedAt": null,
+          "searches": [],
+          "sources": []
+        }
+      }
+    },
+    {
+      "id": "watch:54dd447e74ccdba86b",
+      "date": "2026-12-16",
+      "product": "Anthropic ニュース",
+      "category": "連携・自動化",
+      "title": "公式ページに変更を検知：Anthropic ニュース",
+      "score": 2,
+      "summary": "公開ページの本文が前回取得時と変わりました。新しいリリースとは限りません。内容の確認が必要です。",
+      "why": "普段使っているツールに変更があった可能性があります。ただし内容は未確認なので導入判断は保留してください。",
+      "try": "リンク先で新着日付と変更点を確認してください。重要な場合は手動で編集済みの情報に更新します。",
+      "availability": "更新検知のみ。新機能やプラン対応は確認できていません。",
+      "sourceUrl": "https://www.anthropic.com/news",
+      "sourceName": "公式ページ監視",
+      "status": "要確認",
+      "reviewed": false,
+      "channel": "stable",
+      "tags": [
+        "要確認",
+        "変更監視"
+      ],
+      "auto": true,
+      "sourceText": "公開ページの本文が前回取得時と変わりました。新しいリリースとは限りません。内容の確認が必要です。",
+      "details": {
+        "schemaVersion": 1,
+        "mode": "rule",
+        "inputHash": "c81d9b32114558bd95b3",
+        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
+        "change": "公式ページの本文ハッシュが変化しました。リリースを確認したものではありません。",
+        "before": "以前の本文ハッシュを保存していました。",
+        "after": "本文の差分内容・公開日・新機能は未確認です。",
+        "workflow": "Antigravity等の公式Changelogを開き、記載された日付とバージョンを確認する。リリースが確認できるまでは導入判断を保留します。",
+        "steps": [
+          "公式出典の最新日付とバージョンを読む。",
+          "新機能・不具合修正・レイアウト変更のどれかを見分け、リリース本文があれば編集済み情報を追加する。"
+        ],
+        "commands": [],
+        "benefit": "ページの変更を見落としにくくします。新機能が使えることの証明にはなりません。",
+        "environment": "更新検知のみ。新機能やプラン対応は確認できていません。",
+        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
+        "community": {
+          "status": "not_searched",
+          "checkedAt": null,
+          "searches": [],
+          "sources": []
+        }
+      }
+    },
+    {
+      "id": "watch:421b929afcd3dfae9a",
+      "date": "2026-12-16",
+      "product": "Antigravity 公式 Changelog",
+      "category": "連携・自動化",
+      "title": "公式ページに変更を検知：Antigravity 公式 Changelog",
+      "score": 2,
+      "summary": "公開ページの本文が前回取得時と変わりました。新しいリリースとは限りません。内容の確認が必要です。",
+      "why": "普段使っているツールに変更があった可能性があります。ただし内容は未確認なので導入判断は保留してください。",
+      "try": "リンク先で新着日付と変更点を確認してください。重要な場合は手動で編集済みの情報に更新します。",
+      "availability": "更新検知のみ。新機能やプラン対応は確認できていません。",
+      "sourceUrl": "https://antigravity.google/docs/changelog",
+      "sourceName": "公式ページ監視",
+      "status": "要確認",
+      "reviewed": false,
+      "channel": "stable",
+      "tags": [
+        "要確認",
+        "変更監視"
+      ],
+      "auto": true,
+      "sourceText": "公開ページの本文が前回取得時と変わりました。新しいリリースとは限りません。内容の確認が必要です。",
+      "details": {
+        "schemaVersion": 1,
+        "mode": "rule",
+        "inputHash": "2dcba4d2e9d8a0b06bc9",
+        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
+        "change": "公式ページの本文ハッシュが変化しました。リリースを確認したものではありません。",
+        "before": "以前の本文ハッシュを保存していました。",
+        "after": "本文の差分内容・公開日・新機能は未確認です。",
+        "workflow": "Antigravity等の公式Changelogを開き、記載された日付とバージョンを確認する。リリースが確認できるまでは導入判断を保留します。",
+        "steps": [
+          "公式出典の最新日付とバージョンを読む。",
+          "新機能・不具合修正・レイアウト変更のどれかを見分け、リリース本文があれば編集済み情報を追加する。"
+        ],
+        "commands": [],
+        "benefit": "ページの変更を見落としにくくします。新機能が使えることの証明にはなりません。",
+        "environment": "更新検知のみ。新機能やプラン対応は確認できていません。",
+        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
+        "community": {
+          "status": "not_searched",
+          "checkedAt": null,
+          "searches": [],
+          "sources": []
+        }
+      }
+    },
+    {
+      "id": "watch:ba4a8cec08be573817",
       "date": "2026-12-16",
       "product": "OpenBot Changelog",
       "category": "連携・自動化",
@@ -495,6 +1185,56 @@
               "reason": "Actionsには承認済みのReddit API接続がありません。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
             }
           ],
+          "sources": []
+        }
+      }
+    },
+    {
+      "id": "rss:a2973c1d600e533ebe",
+      "date": "2026-12-15",
+      "product": "ChatGPT & Codex Changelog",
+      "category": "モデル・エージェント",
+      "title": "Codex CLI Release: 0.178.0",
+      "score": 5,
+      "summary": "主な話題：モデル対応、エージェントの作業・設定。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
+      "why": "MacとWindowsのAIエージェントに作業を委任する際の安全性に関わるため、優先して確認する価値があります。",
+      "try": "検証用リポジトリで現在の設定をバックアップし、権限・サンドボックス動作を更新前後で比較してください。",
+      "availability": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
+      "sourceUrl": "https://developers.openai.com/codex/changelog/#github-release-483942721",
+      "sourceName": "ChatGPT & Codex Changelog RSS",
+      "status": "自動収集",
+      "reviewed": false,
+      "channel": "stable",
+      "tags": [
+        "日本語暫定分類",
+        "ChatGPT & Codex Changelog",
+        "自動収集"
+      ],
+      "auto": true,
+      "sourceText": "New Features New chats default to GPT-6.3 Astra for eligible consumer and business accounts with no model configured. Choose Try in this thread to switch without changing your saved default. ( #67276 , #67370 , #67380 ) In supported chats, run /goal on its own, then send your task. Use /persistent to toggle Persistent mode and Tab to steer the current turn, even while it sleeps. ( #67312 , #67313 , #67314 , #67315 ) Windows users can now open Cloud chats through the experimental /agents integration. In Cloud chats, type $ to choose uploaded skills, built-in ChatGPT skills, or skills from installed plugins. ( #66826 , #66867 , #66941 , #67294 ) Choose a custom MCP footer from /statusline in local chats without enabling an experimental setting or restarting Codex. ( #66774 ) /status shows monthly spending for supported providers and gateways. Codex warns you at 70% and 85% of your spending limit. ( #66752 , #66772 , #66783 ) codex exec --json reports previously missing tool calls, hook prompts, and subagent activity. It also labels warnings so scripts can distinguish them from errors. ( #66906 ) Bug Fixes Switching, resuming, or forking chats preserves each chat’s permissions and workspace folders. Codex holds queued prompts if it can’t confirm a permission change after reconnecting. ( #67507 , #67508 , #67511 , #67512 , #67519 ) codex exec resume and codex exec fork retain the saved model, provider, and reasoning effort unless overridden. Both now append piped input to an explicit prompt. ( #66960 , #67523 ) codex exec waits for an active goal’s follow-up turns before returning the final answer. ( #66928 ) Reconnecting to Cloud recovers missed replies and keeps your draft editable. Codex holds messages for review when it can’t tell whether they were delivered. ( #67295 , #67361 ) Linux and macOS sandboxes keep protected workspace metadata read-only when writable folders overlap. ( #66733 , #67048 , #67096 ) On Unix, Codex now stops child processes left behind by local MCP servers during shutdown or after startup fails. ( #66779 ) Documentation The custom status line guide explains how to check which UI elements a Codex client supports and handle older clients. ( #66773 ) The app-server reference shows how to load images and tool output on demand when reading chat history. ( #66785 , #67260 ) Chores Linux x86-64 musl builds now run on older CPUs that lack AVX or BMI2. ( #66998 ) The exec server now handles up to 32 requests per connection concurrently by default. File changes and writes to each process’s standard input still run in order. ( #66666 , #67159 , #67263 ) Changelog Full Changelog: rust-v0.177.0...rust-v0.178.0 #66606 Preserve agent messages during hosted turn handoff @jif-oai #66608 Bump aws-config to 1.8.13 @andy-tang-oai #66615 Make exec-server file opens safe to cancel @anp-oai #66620 Share MCP tool call event helpers with resource operations @jif-oai #66624 Make Guardian checkpoint recovery expectations explicit @jif-oai #66626 Resolve network approvals alongside their telemetry outcomes @jif-oai #66630 Consolidate view_image detail and resolution tests @jif-oai #66631 Expose generated images in thread turn metadata @btraut-openai #66635 Consolidate legacy warning detection in contextual user messages @jif-oai #66636 Centralize tool call and output matching in conversation history @jif-oai #66637 Use a semaphore to serialize session network approvals @jif-oai #66638 Avoid unnecessary clones when filtering tool call metadata @jif-oai #66639 Normalize unsupported images and audio in one pass @jif-oai #66640 Keep TUI prompt text readable on tinted backgrounds @fcoury-oai #66644 Route TUI conversations by the selected view's backend @bc-openai #66647 Test that network approval reads wait for session policy commits @jif-oai #66650 Add metrics for Guardian probe comparisons @jif-oai #66651 Stabilize safety buffering retry confirmation snapshots @jif-oai #66656 Summarize intermediate activity in turn metadata @btraut-openai #66664 Reject FIFO destinations in exec-server writes and copies @jif-oai #66666 Preserve filesystem mutation order in exec-server @jif-oai #66668 Avoid copying command output in unified exec @jif-oai #66669 Share JSON output handling across multi-agent tools @jif-oai #66672 Reduce path processing when refreshing turn diffs @jif-oai #66675 Pin Linux sandbox helpers across Codex upgrades @iceweasel-oai #66676 Keep cleaning stale helper directories after an error @chess-oai #66678 Expose subagent activity in thread turn metadata @btraut-openai #66685 Share Guardian elastic limits across sync review and async scoring @ioanbudea-OAI #66686 Ignore Git replacement refs in baseline repositories @andy-tang-oai #66689 Recover rejected config server OAuth grants at startup @vishnu-oai #66691 Report uncollected Code Mode cells as unavailable @euroelessar #66692 Group web search details in one turn metadata record per item @btraut-openai #66693 Use a base WebSocket warm-up on cold resume @bkotsopoulos #66696 Extract macOS release signing and verification into composite actions @tarunoai #66699 Cache intrinsic height measurements in TUI tree layout @joesavona #66700 Remove JSON size telemetry from MCP binding capture @dkovalenko-oai #66701 Fall back to native web search when a thread cannot use Search MCP @willson-oai #66702 Allow Search MCP through local Apps gateways @willson-oai #66707 Update Windows CI setup and filesystem regression tests @chess-oai #66710 Adopt Apps tool catalog updates during active MCP calls @fahad-OAI #66713 Retry transient WinGet fork sync failures @imac-oai #66714 Dismiss TUI getting-started tips after the first submission @imac-oai #66721 Support Daybreak with command-authenticated model providers @pash-openai #66723 Scope command/exec workspace writes to the selected project @dkovalenko-oai #66724 Extract request preparation helpers and add prewarm test controls @bkotsopoulos #66725 Add opt-in workspace roots to hook inputs @Aismit #66731 Cancel one-shot fuzzy file searches on client disconnect @chess-oai #66732 Pass turn and tool call IDs to the time provider @euroelessar #66733 Harden sandbox write protections for workspace metadata @viyatb-oai #66734 Keep filesystem watch cleanup from delaying SessionEnd hooks @etraut-openai #66735 Add a test-only credential file masker to the network proxy @viyatb-oai #66736 Preserve native scrollback over SSH with VTE 0.76.0 @apanasenko-oai #66737 Use the built-in status line in native Cloud sessions @joesavona #66738 Honor app-server policy for custom TUI status lines @joesavona #66740 Add model catalog time budgets for root Persistent turns @rka-oai #66742 Revalidate plugin recommendations after initial inventory sync @apanasenko-oai #66743 Reduce filesystem work during skill discovery @chess-oai #66744 Discover Search MCP tools for the active model @fahad-OAI #66749 Enforce sandbox mode allowlists for root-write profiles @aionescu-oai #66750 Reuse executor config reads for HTTP MCP discovery @won-openai #66752 Show custom provider monthly spend in the TUI @alexsong-oai #66753 Resolve image edit paths in the selected environment @sayan-oai #66758 Expose file edits in app-server turn metadata @btraut-openai #66761 Name Cloud threads from their first saved prompt @bc-openai #66762 Hand off realtime voice between Codex terminals @bc-openai #66763 Share resolved TUI keymaps across the composer and editor @bc-openai #66766 Skip filesystem normalization for exact thread cwd matches @charliemarsh-oai #66770 Trim tool completion payloads when parsing model context @owenlin0 #66771 Attribute engine timing to sampling on the turn critical path @akak-oai #66772 Warn about approaching monthly provider spend limits in the TUI @alexsong-oai #66773 Version the TUI rendering contract for UI extensions @joesavona #66774 Enable custom MCP status line providers by default @joesavona #66775 Improve context token estimates for inline audio @wei-openai #66779 Clean up local stdio MCP descendants on Unix @charliemarsh-oai #66782 Skip MCP startup notifications for ChatGPT mobile remote control @apanasenko-oai #66783 Read usage and spend limits from managed gateways @alexsong-oai #66784 Honor configured read roots in Windows sandbox setup @zm-oai #66785 Defer inline images in app-server thread history lists @prajna-oai #66789 Preserve subagent and side-chat views across TUI thread switches @bc-openai #66792 Reuse the first history batch across Agents Overview search edits @bc-openai #66793 Fix PID file publication on Windows daemon startup @etraut-openai #66794 Add g and G navigation to the Agent Command Center @bc-openai #66796 Preserve Cloud plugin and connector mentions in the TUI @bc-openai #66798 Expose thread item revisions for cache reuse across resume @jimmyl-oai #66812 Expose MCP tool calls in app-server turn metadata @btraut-openai #66818 Let hosts disable app tool preapprovals @rhan-oai #66826 Support uploaded skill mentions in Cloud TUI threads @bc-openai #66830 Fix JSON-RPC response matching in app-server tests @euroelessar #66831 Show thread renames immediately in the TUI @bc-openai #66839 Suppress completion reports for standalone subagent compaction @jif-oai #66848 Keep user input queued in the conditional interrupt test @jif-oai #66860 Queue TUI prompts while switching to Cloud @bc-openai #66867 Enable the experimental Cloud backend in the Windows TUI @bc-openai #66900 Keep the Command Center dock visible while a new session loads @imac-oai #66901 Show task startup progress in the Command Center @imac-oai #66903 Batch line scrolling in the TUI transcript @etraut-openai #66904 Resolve local codex exec sessions by name in session commands @etraut-openai #66906 Report more tool and sub-agent activity in codex exec --json @etraut-openai #66907 Add an opt-in Search MCP preference for local CLI threads @willson-oai #66924 Expose tool cards in app-server turn metadata @btraut-openai #66925 Make Guardian direct review preparation explicit @swastik-oai #66926 Support guardian review of recorded native agent calls @swastik-oai #66928 Keep codex exec running across active goal turns @etraut-openai #66931 Classify early app-server exits in daemon startup metrics @etraut-openai #66932 Add display-only previews for native Cloud threads @bc-openai #66934 Retry transient rusty_v8 release asset download failures @imac-oai #66935 Add plugin metadata for grouped skill catalogs @adaley-openai #66936 Let skills.read open host skills by name @adaley-openai #66937 Repaint styled spaces exposed by overlapping wide glyphs @fcoury-oai #66941 Support installed plugin skill mentions in Cloud threads @bc-openai #66943 Keep Linux sandbox workloads tied to their launchers @jackz100 #66947 Add hosted MCP tool cards to turn metadata @btraut-openai #66951 Hide the safety buffering UI when the server releases buffering @jif-oai #66956 Route policy discovery by ChatGPT account @jackz100 #66958 Tell Guardian reviewers not to execute proposed actions @felixxia-oai #66960 Preserve saved model settings in codex exec @etraut-openai #66966 List host skills by name when skills.read is available @adaley-openai #66968 Broker file-based credentials through the HTTPS proxy @viyatb-oai #66969 Show retry guidance for terminal rate-limit errors @etraut-openai #66970 Enable active Tempest review for the TUI @bc-openai #66971 Move default shell detection off the async worker @zm-oai #66972 Reuse discovered skill roots when loading plugins @zm-oai #66973 Forward OpenAI credentials through authenticated gateways @smurching-oai #66974 Skip rusty_v8 Git submodules in macOS Cargo release builds @imac-oai #66979 Skip redundant config reloads for repeated feature settings @bz-openai #66985 Wait for artifact DNS before uploading macOS release packages @imac-oai #66987 Support file credential placeholders in Bearer and Basic auth @viyatb-oai #66989 Add test-only support for grouping prompt catalog skills by plugin @adaley-openai #66993 Budget prior revie",
+      "sourceExcerpt": "New Features New chats default to GPT-6.3 Astra for eligible consumer and business accounts with no model configured. Choose Try in this thread to switch without changing your saved default. ( #67276 , #67370 , #67380 ) In supported chats, run /goal on its own, then send your task. Use /persistent to toggle Persistent mode and Tab to steer the current turn, even while it sleeps. ( #67312 , #67313 , #67314 , #67315 ) Windows users can now open Cloud chats through the experimen",
+      "details": {
+        "schemaVersion": 1,
+        "mode": "rule",
+        "inputHash": "17dcda5f4fae4488f8ef",
+        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
+        "change": "主な話題：モデル対応、エージェントの作業・設定。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
+        "before": "旧版の具体的な挙動は取得した本文だけでは確認できません。比較結果は未確認です。",
+        "after": "「Codex CLI Release: 0.178.0」で案内された範囲が対象です。機能・提供条件は下の公式出典で照合してください。",
+        "workflow": "このサイトの更新スクリプトを複製し、1件のデータ追加と差分レビューを依頼する。対象は「Codex CLI Release: 0.178.0」。この更新が必要な操作に影響するかを切り分けるための提案です。",
+        "steps": [
+          "現在の製品名・バージョン・ログイン方法を控え、公開データを使うテスト用フォルダを用意する。",
+          "このサイトの更新スクリプトを複製し、1件のデータ追加と差分レビューを依頼する。同じ入力・同じ依頼を保存する。",
+          "公式ノートの対象バージョンに切り替え、同じ依頼を再実行する。成功可否・手直し回数・出力差分を記録する。"
+        ],
+        "commands": [],
+        "benefit": "この作業で再現した場合に限り、やり直しや手動確認が減る可能性があります。速度・品質の改善率は測定していません。",
+        "environment": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
+        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
+        "community": {
+          "status": "not_searched",
+          "checkedAt": null,
+          "searches": [],
           "sources": []
         }
       }
@@ -20284,815 +21024,6 @@
           "sources": []
         }
       }
-    },
-    {
-      "id": "gh:openai/codex:rust-v0.169.0",
-      "date": "2026-11-13",
-      "product": "Codex",
-      "category": "開発・CLI",
-      "title": "Codex rust-v0.169.0：公式リリース",
-      "score": 5,
-      "summary": "主な話題：安全性・権限管理、不具合修正、エージェントの作業・設定。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
-      "why": "MacとWindowsのAIエージェントに作業を委任する際の安全性に関わるため、優先して確認する価値があります。",
-      "try": "検証用リポジトリで現在の設定をバックアップし、権限・サンドボックス動作を更新前後で比較してください。",
-      "availability": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
-      "sourceUrl": "https://github.com/openai/codex/releases/tag/rust-v0.169.0",
-      "sourceName": "GitHub Releases",
-      "status": "自動収集",
-      "reviewed": false,
-      "channel": "stable",
-      "tags": [
-        "日本語暫定分類",
-        "Codex",
-        "自動収集"
-      ],
-      "auto": true,
-      "sourceText": "## New Features\n\n- The opt-in terminal workspace supports multiple side-chat tabs. Switch between them with the keyboard or mouse, and reopen saved local side chats after restarting Codex. (#59784, #60152, #60181)\n- Search older tasks from the agent command center by name, prompt preview, or working directory. (#60286)\n- Turn on **Collapse turn details** in the full-screen transcript to fold completed activity beneath each prompt while keeping answers visible and tool output searchable. (#60554, #60555, #60556, #60557)\n- Add or edit custom model providers from the terminal. With custom gateway onboarding enabled, you can create a provider during sign-in and use a device code for supported gateways over SSH or without a local browser. (#59779, #60009, #60186, #60486, #60662)\n- Press `Ctrl+S` in the terminal report editor to save a diagnostic ZIP locally, even when uploads are disabled. (#60542)\n- With the opt-in Cloud connection on macOS and Linux, send images, choose a model and reasoning effort, and archive or restore Cloud conversations from the terminal. (#59828, #60061, #60635, #60651)\n\n## Bug Fixes\n\n- `codex exec` keeps project configuration and MCP servers disabled in untrusted directories, even with `--sandbox workspace-write`. Use `--trust` with `codex exec` or `codex review` to explicitly save project trust. (#60041)\n- **Yes, clear context and implement** now hands the full approved plan to the fresh session and keeps the current session open if the handoff fails. (#60763)\n- Fixed Windows sandbox handling for quoted `cmd.exe` paths and for PowerShell sessions whose working directory has an unreadable parent. (#60624, #60647)\n- Pasted images on macOS retain their intended orientation and use native PNG or JPEG clipboard data when available. (#60455)\n- The terminal no longer stays busy waiting for MCP servers that a shared app server did not report. (#60280, #60622)\n- Interrupted turns now close cleanly, and delayed aborts or file approval cancellations no longer interrupt a later turn. (#59910, #60700)\n\n## Documentation\n\n- Updated the `openai-docs` skill to focus on Codex and ChatGPT Work questions and first-time API setup, with dedicated guidance for configuring Codex across a team. (#59944, #59949)\n- Documented how app-server clients can list models or authorize a gateway for a configured provider without changing the default provider. (#59776, #59819)\n\n## Chores\n\n- Updated bundled SQLite to 3.54 to pick up write-ahead log fixes. (#60432)\n- Plugin marketplace upgrades can reuse Git objects already on disk, reducing repeat downloads. (#60528)\n\n## Changelog\n\nFull Changelog: https://github.com/openai/codex/compare/rust-v0.168.0...rust-v0.169.0\n\n- #59739 Add a sidebar chooser and floating workspace shortcut panels @fcoury-oai\n- #59743 Forward explicit cyber access programs with header authentication @jamy-OAI\n- #59745 Repair legacy Windows sandbox bin permissions for SYSTEM @zm-oai\n- #59746 Add typed Cloud user-message submission receipts @bc-openai\n- #59749 Use runtime authentication for OpenAI MCP and app requests @cooper-oai\n- #59750 Stop Noise relay recovery on rejected executor credentials @richardopenai\n- #59752 Configure the Opus Bazel patch and isolate auth tests @bkotsopoulos\n- #59754 Enforce host-required cyber access programs per thread @jamy-OAI\n- #59759 Update WebSocket dependency forks @charliemarsh-oai\n- #59767 Add sidebar tabs and nonblocking side-chat creation @fcoury-oai\n- #59768 Stop prefetching plugin discovery at app-server startup @zamoshchin-openai\n- #59769 Reuse decoded WebSocket event kinds in telemetry @charliemarsh-oai\n- #59770 Add shared service-tier support for host-owned agents @rhan-oai\n- #59772 Remove the legacy sandbox policy constructor @ioanbudea-OAI\n- #59774 Remove the legacy Seatbelt command wrapper @ioanbudea-OAI\n- #59776 Allow selecting a configured provider in `model/list` @abhinav-oai\n- #59778 Expose acceptance metadata and code-cell links in rollout traces @tz-openai\n- #59779 Add provider configuration editing to the TUI @alexsong-oai\n- #59780 Enable safe identical code folding for x86-64 musl releases @dkovalenko-oai\n- #59783 Tie gRPC code-mode connection lifetime to live sessions @frantic-openai\n- #59784 Support multiple side chats in the TUI sidebar @fcoury-oai\n- #59785 Decouple message lifecycle state from model-visible item IDs @euroelessar\n- #59787 Support credential export commands for gateway authentication @alexsong-oai\n- #59789 Render delegated thread messages as Markdown in the TUI @bc-openai\n- #59792 Centralize managed proxy preparation and sandbox routing @viyatb-oai\n- #59793 Support update-boundary paging across forked thread histories @owenlin0\n- #59794 Check extension budgets before model generation requests @rhan-oai\n- #59795 Support optional thread IDs in hosted file uploads @lt-oai\n- #59805 Pack relative relocations in x86-64 musl release builds @dkovalenko-oai\n- #59816 Retry gateway credential exports after unauthorized responses @alexsong-oai\n- #59817 Handle TUI message submission receipts and preserve uncertain drafts @bc-openai\n- #59819 Allow provider selection for gateway OAuth reads and logins @abhinav-oai\n- #59822 Add device-code authorization for gateway OAuth @smurching-oai\n- #59823 Bind runtime auth to the provider's selected credential source @cooper-oai\n- #59824 Enable resizing the sidebar chooser @fcoury-oai\n- #59826 Preserve client metadata through queued submissions @eddie-openai\n- #59828 Add a gated Cloud backend to the TUI @bc-openai\n- #59832 Add opt-in incremental tools for regular OpenAI Responses @akira-oai\n- #59842 Carry targeted moderation decisions on final-answer messages @psachdeva-oai\n- #59887 Remove incomplete prereleases after asset upload failures @jif-oai\n- #59891 Bound REPL provenance costs in elastic context preparation @jif-oai\n- #59893 Recompute the approval reviewer when switching models @jif-oai\n- #59902 Keep verified question/answer records whole under elastic budgets @jif-oai\n- #59903 Delete incomplete prereleases by release ID @jif-oai\n- #59905 Validate implicit API keys for Guardian Decisions @jif-oai\n- #59908 Avoid full image decoding for original-detail context estimates @jif-oai\n- #59910 Scope file change approval cancellation to the requesting turn @jif-oai\n- #59913 Resolve Guardian policy from the reviewed thread's catalog @jif-oai\n- #59914 Bind Guardian Decisions requests to their credential source @jif-oai\n- #59928 Improve sidebar chat selection and tab hover highlighting @fcoury-oai\n- #59933 Use permission profiles for protected-model startup downgrades @ioanbudea-OAI\n- #59944 Narrow openai-docs to product Q&A and first-time API setup @provencher-oai\n- #59949 Route broad Codex setup questions through self-knowledge guidance @vb-openai\n- #59954 Resolve skill display names in read and installations tools @jif-oai\n- #59955 Bump `ignore` to `0.4.30` @iceweasel-oai\n- #59958 Expose model metadata from each thread's catalog and settings @seanh-oai\n- #59960 Skip the network denial grace period when remote decisions drain @jif-oai\n- #59963 Normalize turn context permissions to a required profile @ioanbudea-OAI\n- #59969 Reduce contention in thread writer lock coordination @dkovalenko-oai\n- #59972 Fix Opus header installation with relative symlink inputs @bc-openai\n- #59973 Enable gRPC and host output truncation by default for Code Mode @seanh-oai\n- #59974 Test command completion before network denial grace expires @jif-oai\n- #59980 Test rejection of PNGs with readable dimensions but corrupt pixels @fjord-oai\n- #59983 Render typed prompts as Markdown in the TUI @bc-openai\n- #59987 Resolve startup models using thread creation options @seanh-oai\n- #59988 Add inherited styling to TUI display trees @joesavona\n- #59991 Preserve app invocation context across MCP tool refreshes @fahad-OAI\n- #59993 Add fixed read views for local message boards @felixxia-oai\n- #59994 Add read-only evidence retrieval tools for Guardian reviewers @felixxia-oai\n- #59995 Add subscription tools for Guardian reviewers @felixxia-oai\n- #59998 Add atomic bulk channel subscription updates @felixxia-oai\n- #59999 Add model-driven Guardian channel selection @felixxia-oai\n- #60000 Plan Guardian evidence delivery in source order @felixxia-oai\n- #60001 Add bounded original-evidence delivery for Guardian reviewers @felixxia-oai\n- #60002 Decouple Guardian retrieval from local message-board handles @felixxia-oai\n- #60003 Apply runtime authentication to realtime connections @cooper-oai\n- #60004 Expose ChatGPT user IDs in `account/read` responses @dand-oai\n- #60006 Reduce SQLite write overhead for thread activity and history @jonluca\n- #60007 Start cloud threads with the local GitHub project @bc-openai\n- #60008 Refactor TUI clipboard and composer input handling @bc-openai\n- #60009 Add custom gateway selection to TUI sign-in @alexsong-oai\n- #60010 Add a shared Windows Bazel setup action @dkovalenko-oai\n- #60011 Adapt multi-agent mode guidance for hosted tools @rhan-oai\n- #60014 Honor managed runtime authentication modes and expand coverage @cooper-oai\n- #60017 Disable bundled skills in the prompt-prefix comparison test @felixxia-oai\n- #60018 Propagate turn triggers to usage analytics events @chrisdong-oai\n- #60019 Add theme-aware semantic colors to extension UI trees @joesavona\n- #60020 Strip terminal commands from UI tree strings @joesavona\n- #60021 Normalize inline UI tree text across styled leaves @joesavona\n- #60022 Separate UI tree preparation from line rendering @joesavona\n- #60026 Add multiline layout and row wrapping to UI trees @joesavona\n- #60027 Keep configured status lines on the native renderer @joesavona\n- #60028 Reuse prepared UI trees for footer rendering @joesavona\n- #60029 Render UI trees directly into terminal buffers @joesavona\n- #60031 Unify TUI status line layout for extension content @joesavona\n- #60032 Allow extension status content to use multiple footer rows @joesavona\n- #60034 Omit sensitive process inputs from spawn trace logs @etraut-openai\n- #60035 Fix authentication for git-attribution settings requests @cooper-oai\n- #60037 Preserve MCP sharing discovery when deferring cached stdio startup @charliemarsh-oai\n- #60038 Surface MCP server startup errors when preparing cached tool calls @charliemarsh-oai\n- #60039 Add opt-in lazy startup for cached stdio MCP servers @charliemarsh-oai\n- #60040 Restrict legacy incremental tools to Amazon Bedrock providers @akira-oai\n- #60041 Require explicit project trust in non-interactive runs @etraut-openai\n- #60042 Centralize Windows sandbox filesystem override resolution @viyatb-oai\n- #60046 Derive MCP network policy and preserve saved denials @viyatb-oai\n- #60048 Allow plugin starter prompts up to 512 characters @karenwong-openai\n- #60049 Preserve model catalogs when starting child agents @evanz-oai\n- #60055 Reauthenticate runtime requests before reusing WebSocket access @cooper-oai\n- #60061 Support Cloud image messages and editable draft handoffs @bc-openai\n- #60064 Use thread runtime auth for Guardian Decisions and memory quota checks @cooper-oai\n- #60067 Ensure side-chat policy reaches the first model request @fcoury-oai\n- #60073 Use runtime authentication for remote-control requests @cooper-oai\n- #60075 Support asynchronous host service-tier reads and acceptance @rhan-oai\n- #60080 Allow asynchronous model request budget checks @rhan-oai\n- #60082 Fetch account security reminders through app-server @cooper-oai\n- #60096 Stop retrying terminal runtime authentication denials @cooper-oai\n- #60101 Use runtime authentication for Analytics requests @cooper-oai\n- #60118 Buffer payload JSON reads during rollout trace replay @tz-openai\n- #60122 Preserve code mode dispatch errors in rollout traces @tz-openai\n- #60152 Persist local workspace side chats and add tab close controls @fcoury-oai\n- #60157 Add support for incremental code mode tool definitions @akira-oai\n- #60163 Wire incremental exec tool updates into Code Mode sessions @akira-oai\n- #60172 Preserve dis",
-      "sourceExcerpt": "Fixed Windows sandbox handling for quoted cmd.exe paths and for PowerShell sessions whose working directory has an unreadable parent. (#60624, #60647) / Documented how app-server clients can list models or authorize a gateway for a configured provider without changing the default provider. (#59776, #59819)",
-      "details": {
-        "schemaVersion": 1,
-        "mode": "rule",
-        "inputHash": "29e46f8ca984283ee4fb",
-        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
-        "change": "主な話題：安全性・権限管理、不具合修正、エージェントの作業・設定。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
-        "before": "旧版の具体的な挙動は取得した本文だけでは確認できません。比較結果は未確認です。",
-        "after": "「Codex rust-v0.169.0：公式リリース」で案内された範囲が対象です。機能・提供条件は下の公式出典で照合してください。",
-        "workflow": "空の検証フォルダで、許可した操作と確認・拒否されるべき操作を一つずつ実行し、ダイアログと実行結果を比較する。対象は「Codex rust-v0.169.0：公式リリース」。この更新が必要な操作に影響するかを切り分けるための提案です。",
-        "steps": [
-          "現在の製品名・バージョン・ログイン方法を控え、公開データを使うテスト用フォルダを用意する。",
-          "空の検証フォルダで、許可した操作と確認・拒否されるべき操作を一つずつ実行し、ダイアログと実行結果を比較する。同じ入力・同じ依頼を保存する。",
-          "公式ノートの対象バージョンに切り替え、同じ依頼を再実行する。成功可否・手直し回数・出力差分を記録する。"
-        ],
-        "commands": [],
-        "benefit": "この作業で再現した場合に限り、やり直しや手動確認が減る可能性があります。速度・品質の改善率は測定していません。",
-        "environment": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
-        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
-        "community": {
-          "status": "candidates",
-          "checkedAt": "2026-11-14T01:58:36Z",
-          "searches": [
-            {
-              "platform": "GitHub",
-              "query": "repo:openai/codex is:issue \"0.169.0\"",
-              "status": "found"
-            },
-            {
-              "platform": "X",
-              "status": "unavailable",
-              "reason": "X API未設定。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
-            },
-            {
-              "platform": "Reddit",
-              "status": "not_searched",
-              "reason": "Actionsには承認済みのReddit API接続がありません。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
-            }
-          ],
-          "sources": [
-            {
-              "url": "https://github.com/openai/codex/issues/61441",
-              "title": "gitDiffToRemote fails on an unpushed topic branch when the remote default branch contains a slash",
-              "publishedAt": "2026-11-14T01:35:52Z",
-              "platform": "GitHub",
-              "kind": "user_report",
-              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
-              "summary": "利用者の投稿（原文タイトル）：gitDiffToRemote fails on an unpushed topic branch when the remote default branch contains a slash",
-              "excerpt": "The app-server RPC cannot generate a patch for a local topic branch based on `origin/release/stable`. It returns JSON-RPC error `-32600` even though the base commit is available locally. The same sequence with the default branch named `stab",
-              "verified": false
-            },
-            {
-              "url": "https://github.com/openai/codex/issues/61435",
-              "title": "Importing an MCP server erases unrelated comments and disabled settings from the project config",
-              "publishedAt": "2026-11-14T01:34:01Z",
-              "platform": "GitHub",
-              "kind": "user_report",
-              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
-              "summary": "利用者の投稿（原文タイトル）：Importing an MCP server erases unrelated comments and disabled settings from the project config",
-              "excerpt": "Importing one Claude Code MCP server through the app server rewrites the entire existing `.codex/config.toml`. The import reports success, but setup notes and commented-out settings elsewhere in the file disappear. **Environment** Codex CLI",
-              "verified": false
-            },
-            {
-              "url": "https://github.com/openai/codex/issues/61431",
-              "title": "apply_patch drops the executable bit when moving a script",
-              "publishedAt": "2026-11-14T01:29:24Z",
-              "platform": "GitHub",
-              "kind": "user_report",
-              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
-              "summary": "利用者の投稿（原文タイトル）：apply_patch drops the executable bit when moving a script",
-              "excerpt": "Moving and editing an executable script with `*** Move to:` reports success, but the new file is mode 0644. A build or CI job that invokes the renamed script directly fails with exit status 126. **Environment** Official Linux x86_64 CLI 0.1",
-              "verified": false
-            }
-          ]
-        }
-      },
-      "sourcePublishedAt": "2026-11-13T08:37:05Z"
-    },
-    {
-      "id": "gh:openai/codex:rust-v0.168.0",
-      "date": "2026-11-13",
-      "product": "Codex",
-      "category": "開発・CLI",
-      "title": "Codex rust-v0.168.0：公式リリース",
-      "score": 5,
-      "summary": "主な話題：安全性・権限管理、不具合修正。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
-      "why": "MacとWindowsのAIエージェントに作業を委任する際の安全性に関わるため、優先して確認する価値があります。",
-      "try": "検証用リポジトリで現在の設定をバックアップし、権限・サンドボックス動作を更新前後で比較してください。",
-      "availability": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
-      "sourceUrl": "https://github.com/openai/codex/releases/tag/rust-v0.168.0",
-      "sourceName": "GitHub Releases",
-      "status": "自動収集",
-      "reviewed": false,
-      "channel": "stable",
-      "tags": [
-        "日本語暫定分類",
-        "Codex",
-        "自動収集"
-      ],
-      "auto": true,
-      "sourceText": "## New Features\n\n- Browse model providers under Sessions → Model providers and choose the default for new chats. (#59541, #59722)\n- Enable `features.tui_workspace` to view a side conversation beside the main chat. Drag the divider to resize the panes or press `leader z` to zoom the focused pane. (#58992, #59527, #59595)\n- Attach recordings when using an audio-capable model. Codex skips confirmed rejected recordings on later turns and uses clip duration to keep more short recordings in context. (#59234, #59268)\n- Enable `features.image_generation_animation` to generate or edit animated GIFs with optional frame count and timing controls. (#59073)\n- Fullscreen Codex displays image previews and pets in tmux on Ghostty and Kitty with `allow-passthrough all`. (#59579, #59580)\n- Set `tui.notification_method = \"osc777\"` for terminal notifications. Approval notifications show longer command previews and distinguish terminal input from network access requests. (#59256)\n\n## Bug Fixes\n\n- Local TUI history and resume pickers filter newly created threads by the signed-in ChatGPT account. (#58918)\n- Open and resumed chats use their saved model provider after you change the default for new chats. (#59503)\n- The TUI renders replies interrupted by tool calls as a single Markdown message and restores reasoning summaries when replaying a conversation. (#59698, #59700)\n- Steering messages reach running turns when sent during the final transcript save or after switching back to a long-running chat. (#58877, #58998)\n- Fuzzy file search gives filename matches more weight so matching parent directories are less likely to crowd them out. (#59709)\n- Idle local MCP servers on Windows leave filesystem I/O available to the rest of Codex. (#59726)\n\n## Documentation\n\n- The app-server reference covers listing model providers, creating custom gateways, and updating gateway, Bedrock, and GCP settings. (#58845, #58876)\n\n## Chores\n\n- Codex warns when `features.multi_agent` is explicitly configured and points to `agents.enabled` for disabling subagent tools. (#59479)\n- Contributors can run Bazel CI jobs locally without BuildBuddy credentials. (#59055)\n\n## Changelog\n\nFull Changelog: https://github.com/openai/codex/compare/rust-v0.167.0...rust-v0.168.0\n\n- #58766 Distinguish update handoffs in TUI startup telemetry @etraut-openai\n- #58767 Validate `/fork` before consuming the composer draft @etraut-openai\n- #58829 Accept agent follow-ups through native turn input delivery @won-openai\n- #58845 Add model provider discovery to the app server @alexsong-oai\n- #58876 Add model provider configuration writes to the app-server @alexsong-oai\n- #58877 Handle steers accepted during the final transcript flush @charliemarsh-oai\n- #58886 Preserve timestamp ties when paginating threads @jif-oai\n- #58890 Add a feature-gated account check for CLI thread resume @jif-oai\n- #58894 Support model catalog overrides for plugin guidance @goodman-oai\n- #58899 Add native patch support to direct Guardian review @swastik-oai\n- #58903 Support permission requests in direct Guardian review @swastik-oai\n- #58904 Add a standalone HTTP MCP server for the agent message board @jif-oai\n- #58908 Package the message board MCP connection as a plugin @jif-oai\n- #58909 Add an in-memory launcher for the message-board MCP server @jif-oai\n- #58918 Scope local history discovery to the current ChatGPT account @jif-oai\n- #58927 Fix live stream reflow at the allocated conversation width @fcoury-oai\n- #58931 Support direct Guardian review of patches invoked through exec_command @swastik-oai\n- #58933 Release message-board state before HTTP shutdown returns @jif-oai\n- #58935 Defer Guardian context trimming in elastic preparation @ioanbudea-OAI\n- #58936 Extract model-provider unit tests into separate files @ioanbudea-OAI\n- #58937 Verify queued network approval wakeups before polling again @seanh-oai\n- #58938 Skip attribution for direct MCP tool calls @victor-openai\n- #58939 Refine additional-context byte histogram buckets @akira-oai\n- #58940 Retire the daemon_auto_start feature flag @etraut-openai\n- #58945 Fix model selection after provider setup @etraut-openai\n- #58946 Preserve Guardian sender context for cloud deliveries with orbit IDs @felixxia-oai\n- #58950 Recover WebSocket transport after transient HTTP fallback @charliemarsh-oai\n- #58953 Support caller-owned sideband channels for realtime attachments @jiahao-oai\n- #58954 Add a thread-store builder with host cleanup support @felixxia-oai\n- #58955 Delete Guardian evidence boards when permanently deleting threads @felixxia-oai\n- #58956 Allow volatile World State sections to refresh after compaction @rhan-oai\n- #58957 Cache marketplace name mismatches during automatic upgrades @charliemarsh-oai\n- #58959 Recover inherited history from alternate rollout copies @charliemarsh-oai\n- #58960 Prefer indexed rollout paths when resolving ancestors @charliemarsh-oai\n- #58962 Preserve Guardian budget policy through review recovery @ioanbudea-OAI\n- #58963 Add host-owned turn admission to the agent runtime @rhan-oai\n- #58964 Stabilize and enable client tool output retention by default @jif-oai\n- #58966 Move protocol permissions tests into a separate file @viyatb-oai\n- #58969 Avoid unnecessary rendering during TUI history loading and insertion @etraut-openai\n- #58970 Keep automatic thread title saves off the TUI event loop @etraut-openai\n- #58971 Fix Escape handling in memory reset confirmation @imac-oai\n- #58973 Add opt-in MCP discovery for in-memory agent message boards @jif-oai\n- #58974 Bind final-message output before running sandboxed tools @viyatb-oai\n- #58975 Add usage accounting for host-owned agent runtimes @rhan-oai\n- #58978 Enable the segment heap on Windows CI runners @anp-oai\n- #58980 Record turn critical path metrics and trace fields @bkotsopoulos\n- #58983 Extend and bound exec-server session recovery @richardopenai\n- #58984 Allow hosts to restrict a thread's root-only capabilities @rhan-oai\n- #58986 Move agent message-board backend construction into the extension @jif-oai\n- #58988 Respect delivery boundaries for injected agent messages @won-openai\n- #58989 Keep HTTP fallback active for the rest of the session @charliemarsh-oai\n- #58990 Preserve modified Ctrl+C keys in active TUI views @imac-oai\n- #58992 Add opt-in side conversation panes to the TUI @fcoury-oai\n- #58996 Deliver environment hook decisions while output reads are queued @andrewgu-oai\n- #58998 Preserve steering when returning to a long-running turn @tamird\n- #59000 Allow hosted child threads to inherit a root session ID @rhan-oai\n- #59001 Test connection events against active environment selections @anp-oai\n- #59003 Preserve Guardian review framing under elastic context limits @ioanbudea-OAI\n- #59007 Add host cycling and saved defaults for new TUI conversations @bc-openai\n- #59009 Centralize filesystem permission resolution for sandbox enforcement @viyatb-oai\n- #59011 Add optional total token limits to elastic section configuration @ioanbudea-OAI\n- #59015 Make SQLite schema migrations safe for concurrent startup @dkovalenko-oai\n- #59016 Make observed thread metadata writes atomic and retryable @dkovalenko-oai\n- #59018 Add WebSocket connection metrics with reauthentication labels @bromano-oai\n- #59020 Preserve sandbox context in prepared MCP calls @sayan-oai\n- #59021 Allow concurrent readers of the installation ID @dkovalenko-oai\n- #59025 Remove strict third-party tool deferral in Code Mode Only @rishab-openai\n- #59028 Use prepared MCP owner permissions in Guardian reviews @sayan-oai\n- #59033 Add web search provider metadata and configuration @yitaoh-oai\n- #59034 Add model Search discovery to MCP bindings @yitaoh-oai\n- #59036 Resolve model-selected search providers with policy-aware fallback @yitaoh-oai\n- #59041 Expose assistant content token counts in completion notifications @aojiao-oai\n- #59043 Tie executor attachments to environment selection lifetimes @anp-oai\n- #59047 Decode live transcript updates in the cloud client @bc-openai\n- #59055 Run Bazel CI locally without BuildBuddy credentials @dkovalenko-oai\n- #59057 Tailor MCP doctor remediation to detected problems @etraut-openai\n- #59058 Classify daemon auto-start failures in TUI telemetry @etraut-openai\n- #59066 Add typed item lifecycle events to the cloud client @bc-openai\n- #59068 Enable Bedrock onboarding through the local daemon @etraut-openai\n- #59071 Enforce strict third-party tool deferral in Code Mode Only @rishab-openai\n- #59073 Add optional animated GIF output to image generation @Gan-Tu\n- #59075 Add paginated history reads to the cloud client @bc-openai\n- #59076 Clarify argument meanings in marketplace and guardian tests @fcoury-oai\n- #59082 Make native startup libraries available to Windows voice-host tests @fcoury-oai\n- #59107 Add opt-in reconsideration of Guardian denials @jif-oai\n- #59111 Normalize saved chat settings after model catalog refreshes @dpatel-oai\n- #59115 Preserve worker permissions across sibling-triggered reloads @jif-oai\n- #59118 Preserve Guardian denials when reconsideration times out @jif-oai\n- #59120 Allow dangerous-command review when sandbox approvals are disabled @jif-oai\n- #59124 Remove a redundant permission profile clone in exec policy tests @jif-oai\n- #59125 Add context to Guardian test setup failures @jif-oai\n- #59130 Add a shortcut to hide the focused side conversation pane @fcoury-oai\n- #59131 Clarify test failures and annotate a backend registration invariant @oh-openai\n- #59136 Parse Guardian review responses once @felixxia-oai\n- #59139 Route message-board notifications through agent mailboxes @jif-oai\n- #59154 Expose thread APIs for message board access @jif-oai\n- #59159 Move Guardian unit tests into their owning crates @felixxia-oai\n- #59161 Clarify token-count and screen-ownership arguments in tests @jif-oai\n- #59162 Move agent message board host integration to app-server @jif-oai\n- #59167 Move agent message board cleanup into the app server @jif-oai\n- #59177 Wire shared runtime authentication through threads and API clients @cooper-oai\n- #59192 Resolve saved Daybreak preferences against advertised model programs @jamy-OAI\n- #59201 Add cloud client message submission and turn interruption @bc-openai\n- #59208 Add shortcuts to focus the main composer and side conversation @fcoury-oai\n- #59217 Use the public managed-features constructor in the guardian config test @dylan-hurd-oai\n- #59219 Use Bazel's zstd library for zstd-sys @cayoub-oai\n- #59225 Revalidate Guardian denials when parent authorization changes @felixxia-oai\n- #59227 Preserve installer stderr when releasing the install lock @etraut-openai\n- #59228 Handle `budget_reached` as a terminal session budget error @yuning-oai\n- #59231 Fix test fixtures for Bazel sandboxes and Windows voice runtimes @dkovalenko-oai\n- #59232 Suppress macOS warnings in the V8 libc++ Bazel build @dkovalenko-oai\n- #59233 Use resolved filesystem permissions in Windows sandbox policies @viyatb-oai\n- #59234 Enable uploaded audio with durable rejection recovery @hung-oai\n- #59237 Budget retained file audio during remote compaction @hung-oai\n- #59238 Register the Guardian additional-context feature flag @akira-oai\n- #59239 Honor Guardian's additional-context setting for tool outputs @akira-oai\n- #59240 Mark deny-path parent directories created by the Windows MXC launcher @iceweasel-oai\n- #59242 Set seven-day garbage collection ages for Bazel caches @anp-oai\n- #59245 Expand per-turn critical path capture and split inference timing @taohong339\n- #59250 Expand Windows deny-read globs without invoking ripgrep @iceweasel-oai\n- #59251 Track automatic review overhead in critical-path durations @taohong339\n- #59253 Clarify TUI reconnect status for HTTP 429 stream errors @etraut-openai\n- #59254 Add stdin bearer authentication for exec-server registration @apanasenko-oai\n- #59255 Bind reusable backend clients to runtime authentication @cooper-oai\n- #59256 Add OSC 777 notifications and improve approval notification text @etraut-opena",
-      "sourceExcerpt": "59231 Fix test fixtures for Bazel sandboxes and Windows voice runtimes @dkovalenko-oai / 59233 Use resolved filesystem permissions in Windows sandbox policies @viyatb-oai",
-      "details": {
-        "schemaVersion": 1,
-        "mode": "rule",
-        "inputHash": "25c330f73a88acd9ffa1",
-        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
-        "change": "主な話題：安全性・権限管理、不具合修正。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
-        "before": "旧版の具体的な挙動は取得した本文だけでは確認できません。比較結果は未確認です。",
-        "after": "「Codex rust-v0.168.0：公式リリース」で案内された範囲が対象です。機能・提供条件は下の公式出典で照合してください。",
-        "workflow": "空の検証フォルダで、許可した操作と確認・拒否されるべき操作を一つずつ実行し、ダイアログと実行結果を比較する。対象は「Codex rust-v0.168.0：公式リリース」。この更新が必要な操作に影響するかを切り分けるための提案です。",
-        "steps": [
-          "現在の製品名・バージョン・ログイン方法を控え、公開データを使うテスト用フォルダを用意する。",
-          "空の検証フォルダで、許可した操作と確認・拒否されるべき操作を一つずつ実行し、ダイアログと実行結果を比較する。同じ入力・同じ依頼を保存する。",
-          "公式ノートの対象バージョンに切り替え、同じ依頼を再実行する。成功可否・手直し回数・出力差分を記録する。"
-        ],
-        "commands": [],
-        "benefit": "この作業で再現した場合に限り、やり直しや手動確認が減る可能性があります。速度・品質の改善率は測定していません。",
-        "environment": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
-        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
-        "community": {
-          "status": "candidates",
-          "checkedAt": "2026-11-15T01:30:35Z",
-          "searches": [
-            {
-              "platform": "GitHub",
-              "query": "repo:openai/codex is:issue \"0.168.0\"",
-              "status": "found"
-            },
-            {
-              "platform": "X",
-              "status": "unavailable",
-              "reason": "X API未設定。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
-            },
-            {
-              "platform": "Reddit",
-              "status": "not_searched",
-              "reason": "Actionsには承認済みのReddit API接続がありません。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
-            }
-          ],
-          "sources": [
-            {
-              "url": "https://github.com/openai/codex/issues/61491",
-              "title": "CLI 0.169.0: resume panics in history pagination with reversed slice",
-              "publishedAt": "2026-11-14T08:52:31Z",
-              "platform": "GitHub",
-              "kind": "user_report",
-              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
-              "summary": "利用者の投稿（原文タイトル）：CLI 0.169.0: resume panics in history pagination with reversed slice",
-              "excerpt": "### What version of Codex CLI is running? `codex-cli 0.169.0` (upgraded from 0.168.0). ### What subscription do you have? Not recorded for this report. The crash occurs while loading saved history. ### Which model were you using? `gpt-6.1-s",
-              "verified": false
-            },
-            {
-              "url": "https://github.com/openai/codex/issues/61271",
-              "title": "codex exec --output-last-message leaves an empty file behind when the run fails (0.168.0)",
-              "publishedAt": "2026-11-13T06:07:19Z",
-              "platform": "GitHub",
-              "kind": "user_report",
-              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
-              "summary": "利用者の投稿（原文タイトル）：codex exec --output-last-message leaves an empty file behind when the run fails (0.168.0)",
-              "excerpt": "### What version of Codex CLI is running? codex-cli 0.168.0 (standalone package, x86_64-unknown-linux-musl). 0.163.0 behaves as before. `main` is unchanged here: `codex-rs/exec/src/lib.rs` still binds the file before the agent starts, and `",
-              "verified": false
-            },
-            {
-              "url": "https://github.com/openai/codex/issues/61287",
-              "title": "Codex remote control LMDE",
-              "publishedAt": "2026-11-13T08:32:55Z",
-              "platform": "GitHub",
-              "kind": "user_report",
-              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
-              "summary": "利用者の投稿（原文タイトル）：Codex remote control LMDE",
-              "excerpt": "### What version of Codex CLI is running? codex-cli 0.168.0 ### What subscription do you have? Plus ### Which model were you using? _No response_ ### What platform is your computer? Linux 6.12.116+deb13-amd64 x86_64 unknown ### What termina",
-              "verified": false
-            },
-            {
-              "url": "https://github.com/openai/codex/issues/61288",
-              "title": "Homebrew CLI 0.167.1 hangs at _dyld_start on macOS 26.7.2; identical binary works outside Caskroom",
-              "publishedAt": "2026-11-13T08:47:41Z",
-              "platform": "GitHub",
-              "kind": "user_report",
-              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
-              "summary": "利用者の投稿（原文タイトル）：Homebrew CLI 0.167.1 hangs at _dyld_start on macOS 26.7.2; identical binary works outside Caskroom",
-              "excerpt": "## Possible recurrence after earlier issue was closed Related: #23802, which is closed as completed. Reopening this report because the observed startup hang occurs with Homebrew CLI 0.167.1 on macOS 26.7.2. The earlier report involved older",
-              "verified": false
-            }
-          ]
-        }
-      },
-      "sourcePublishedAt": "2026-11-13T03:54:29Z"
-    },
-    {
-      "id": "gh:nightly-labs/openbot:v0.70.0",
-      "date": "2026-11-13",
-      "product": "OpenBot",
-      "category": "連携・自動化",
-      "title": "OpenBot v0.70.0：公式リリース",
-      "score": 5,
-      "summary": "主な話題：MCP・外部連携、エージェントの作業・設定。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
-      "why": "WindowsのAI専用PCでOpenBotとCodex/Claude/Geminiを動かす構成に影響する可能性が高い更新です。",
-      "try": "必ず重要な作業フォルダをバックアップし、公式ノートで更新手順と互換性を確認してください。",
-      "availability": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
-      "sourceUrl": "https://github.com/nightly-labs/openbot/releases/tag/v0.70.0",
-      "sourceName": "GitHub Releases",
-      "status": "自動収集",
-      "reviewed": false,
-      "channel": "stable",
-      "tags": [
-        "日本語暫定分類",
-        "OpenBot",
-        "自動収集"
-      ],
-      "auto": true,
-      "sourceText": "## What's Changed\n* Restart a self-hosted server from the server menu by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/8373\n* Keep the saved OpenCode key away from the free models by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8374\n* Add an app icon picker to the mobile app by @nrb-dev in https://github.com/nightly-labs/openbot/pull/8376\n* Add the shared test Google account to the development settings by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/8378\n* Show the cloud server plans in mobile Settings > Billing by @nrb-dev in https://github.com/nightly-labs/openbot/pull/8382\n* Open a new agent after you create it by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/8384\n* Keep a same-page sign-in after a secure password fill by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8383\n* Let the user choose the agents of each Vault item by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/8377\n* Add two-step codes to Vault logins in the mobile app by @nrb-dev in https://github.com/nightly-labs/openbot/pull/8379\n* build(nix): install OpenBot 0.69.0 by @github-actions[bot] in https://github.com/nightly-labs/openbot/pull/8385\n* Show a notice when a Codex model is at capacity by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/8394\n* Continue an agent turn that ends on a Portuguese or status next step by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8393\n* Add Image and Video steps to workflows by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/8389\n* Play M4A, WAV and AAC attachments in the chat by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/6831\n* Ask before closing the window stops working agents on Windows and Linux by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/6841\n* Show the agent's text above a waiting question in the mobile app by @nrb-dev in https://github.com/nightly-labs/openbot/pull/8405\n* Offer the Android app as an APK on openbot.run by @nrb-dev in https://github.com/nightly-labs/openbot/pull/8404\n* Let users copy the cause behind the general agent error by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/6842\n* Add the Agents page to mobile Settings and Server Settings by @nrb-dev in https://github.com/nightly-labs/openbot/pull/8396\n* End failed channel replies when their run completes by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8402\n* Retry a flaky smoke item one time in smoke-and-ship by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8410\n* Let admins edit a custom provider of a server in the mobile app by @nrb-dev in https://github.com/nightly-labs/openbot/pull/8413\n* Add Ultrafast and Claude fast mode to the mobile app by @nrb-dev in https://github.com/nightly-labs/openbot/pull/8422\n* Keep a host answering devices when one device's setup stops by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8423\n* Report a shared database failure from list_tables, not an empty list by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/6685\n* Explain a Hermes turn that fails with admitted_turn_failed by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8424\n* Fill a password and its confirmation in one secure fill by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8426\n* Send the skill card's yes to the chat where Save was clicked by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8433\n* Replace an OpenCode session of another folder by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8432\n* Let a channel task save a key that the user wrote in its request by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8415\n* Open the workflow when its notification is clicked by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8430\n* Tell the agent that a WhatsApp list has only the allowed chats by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/6683\n* Count half of the active file cache as free server memory by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8439\n* Let the user run their own provider CLI again after an update by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8438\n* Send a WhatsApp post to an allowed number in any written form by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8453\n* Skip a channel routine occurrence while its earlier run has open work by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/6603\n* Tell the channel when another Codex app holds the agent's chat by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8467\n* Open the Vault dialog for an API key request by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/8475\n* Keep a WhatsApp turn silent when the agent must not answer by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8477\n* Fill a saved card in a payment frame inside another payment frame by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8485\n* Put the browser message box at the bottom centre again by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/8490\n* Keep the browser live view open on a slow server connection by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8482\n* Send the server pool snapshot each minute by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/8501\n* Set up a custom Leaseweb server with one command by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/8496\n* Show the third usage window on a joined server by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8508\n* Let owners set how many agent threads run at the same time by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/8517\n* Show agents with new messages on the agent dock by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/8518\n* Open the Add a server pricing page faster by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/8514\n* Fill a Vault authenticator code into fields named by their label by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/8524\n* Give GitHub Copilot agents Computer Use and their stdio MCP servers by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8519\n* Open the app faster when chats are long by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8528\n* Let a browser drag render one frame before the drop by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8529\n* Show OpenCode replies after a background shell command by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8538\n* Send the server pool snapshot each 5 minutes by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/8543\n* Send fewer requests to the account service by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/8547\n* Accept a form post on the MCP sign-in callback by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8549\n* Say plainly when a sign-in server refuses the OpenBot app name by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8551\n* Show the replies to a steered message below it in the agent chat by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8558\n* Show a new server as ready only when it is online, and welcome its owner by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/8561\n* Move the Agents settings to Server settings for each server by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/8559\n* Keep skill scripts executable after install by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8571\n* Check Pi again when its models.json changes by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8577\n* Report an Akamai check only on a short page by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8579\n* Keep JSON examples that redaction does not change as written by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8576\n* Get the page files again when the browser reloads a tab by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8593\n* Read a drawn page when its main container is hidden from the snapshot by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8595\n* Add Sunra to the Apps marketplace and the Workflows canvas by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/8589\n* Move the Settings close button to the corner of the window by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/8562\n* Ask for the authorization server scopes when an MCP server has no resource metadata by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8604\n* Draw light HTML previews on the light chat background by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8602\n* Post a channel result once when the task has assigned work by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8603\n* Show the correct plan storage of a hosted server on a virtual server by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/8611\n* Add TryPost to the Apps marketplace by @paulocastellano in https://github.com/nightly-labs/openbot/pull/8363\n* Do not list a provider that cannot run in list_models by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8619\n* Make transparent pictures on the Canvas and paste pictures into it by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/8634\n* Name the MCP server that Codex could not start by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8641\n* Resume an unloaded Codex session before a compaction by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8644\n* Use the saved code length for a Vault authenticator fill by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8646\n* Show the agent title after its name in the chat header by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/8642\n* Open chat file links from an agent's added folders and tool history by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8650\n* Give a person's channel request to the lead when routing answers idle by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8655\n* Make Computer Use ready after a grant while OpenBot runs by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8662\n* Name the spent model in the backup switch note by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8667\n* Start an agent's long job in its own process group by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8673\n* Read the Hermes version without its update check by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8684\n* Ask the teammate again for the status of its work in external chats by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8688\n* Count the owner of a server on this computer as this computer's user by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8695\n* Make a new browser background window after Linux closes it by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8701\n* Connect Dropbox by registering the /callback path when a server refuses /mcp-auth by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8703\n* Tell the agent which reload lets a saved login fill again by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8707\n* Say why a member's computer did not open a local address by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8711\n* Keep a model that only the agent's second account lists by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8717\n* Start a new Hermes session when Hermes reports it as not_found by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8740\n* Show only the redo when a Stop hook blocks a Claude reply by @Sniezka1",
-      "sourceExcerpt": "Give GitHub Copilot agents Computer Use and their stdio MCP servers by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/8519 / Ask before closing the window stops working agents on Windows and Linux by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/6841",
-      "details": {
-        "schemaVersion": 1,
-        "mode": "rule",
-        "inputHash": "08ce11b731d2706dd65f",
-        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
-        "change": "主な話題：MCP・外部連携、エージェントの作業・設定。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
-        "before": "旧版の具体的な挙動は取得した本文だけでは確認できません。比較結果は未確認です。",
-        "after": "「OpenBot v0.70.0：公式リリース」で案内された範囲が対象です。機能・提供条件は下の公式出典で照合してください。",
-        "workflow": "読み取り専用のテスト用コネクターを一つ接続し、最初のターンと再接続後に同じツールが使えるかを確認する。対象は「OpenBot v0.70.0：公式リリース」。この更新が必要な操作に影響するかを切り分けるための提案です。",
-        "steps": [
-          "現在の製品名・バージョン・ログイン方法を控え、公開データを使うテスト用フォルダを用意する。",
-          "読み取り専用のテスト用コネクターを一つ接続し、最初のターンと再接続後に同じツールが使えるかを確認する。同じ入力・同じ依頼を保存する。",
-          "公式ノートの対象バージョンに切り替え、同じ依頼を再実行する。成功可否・手直し回数・出力差分を記録する。"
-        ],
-        "commands": [],
-        "benefit": "この作業で再現した場合に限り、やり直しや手動確認が減る可能性があります。速度・品質の改善率は測定していません。",
-        "environment": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
-        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
-        "community": {
-          "status": "candidates",
-          "checkedAt": "2026-11-15T01:30:35Z",
-          "searches": [
-            {
-              "platform": "GitHub",
-              "query": "repo:nightly-labs/openbot is:issue \"0.70.0\"",
-              "status": "found"
-            },
-            {
-              "platform": "X",
-              "status": "unavailable",
-              "reason": "X API未設定。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
-            },
-            {
-              "platform": "Reddit",
-              "status": "not_searched",
-              "reason": "Actionsには承認済みのReddit API接続がありません。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
-            }
-          ],
-          "sources": [
-            {
-              "url": "https://github.com/nightly-labs/openbot/issues/9543",
-              "title": "[Bug]: Unable to enable account grouping",
-              "publishedAt": "2026-11-14T16:27:31Z",
-              "platform": "GitHub",
-              "kind": "user_report",
-              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
-              "summary": "利用者の投稿（原文タイトル）：[Bug]: Unable to enable account grouping",
-              "excerpt": "### Platform Linux ### Installation source Other ### OpenBot version 0.70.0 ### Operating system and hardware Linux 6.8.0-149-generic (x64) ### Agent runs on Server ### Providers ChatGPT (Codex CLI) ### Provider CLI version 0.169.0 ### Mode",
-              "verified": false
-            },
-            {
-              "url": "https://github.com/nightly-labs/openbot/issues/9525",
-              "title": "[Bug]: Bot replies render inconsistently in the conversation",
-              "publishedAt": "2026-11-14T16:00:11Z",
-              "platform": "GitHub",
-              "kind": "user_report",
-              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
-              "summary": "利用者の投稿（原文タイトル）：[Bug]: Bot replies render inconsistently in the conversation",
-              "excerpt": "### Platform Windows ### Installation source Other ### OpenBot version 0.70.0 ### Operating system and hardware Windows 10.0.22631 (x64) ### Agent runs on Desktop app ### Seen in Desktop app ### Providers ChatGPT (Codex CLI) ### Provider CL",
-              "verified": false
-            }
-          ]
-        }
-      },
-      "sourcePublishedAt": "2026-11-13T14:45:46Z"
-    },
-    {
-      "id": "rss:85f9f9753e9ed94e99",
-      "date": "2026-11-13",
-      "product": "ChatGPT & Codex Changelog",
-      "category": "モデル・エージェント",
-      "title": "Codex CLI Release: 0.169.0",
-      "score": 5,
-      "summary": "主な話題：エージェントの作業・設定、画面・操作性。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
-      "why": "MacとWindowsのAIエージェントに作業を委任する際の安全性に関わるため、優先して確認する価値があります。",
-      "try": "検証用リポジトリで現在の設定をバックアップし、権限・サンドボックス動作を更新前後で比較してください。",
-      "availability": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
-      "sourceUrl": "https://developers.openai.com/codex/changelog/#github-release-443990865",
-      "sourceName": "ChatGPT & Codex Changelog RSS",
-      "status": "自動収集",
-      "reviewed": false,
-      "channel": "stable",
-      "tags": [
-        "日本語暫定分類",
-        "ChatGPT & Codex Changelog",
-        "自動収集"
-      ],
-      "auto": true,
-      "sourceText": "New Features The opt-in terminal workspace supports multiple side-chat tabs. Switch between them with the keyboard or mouse, and reopen saved local side chats after restarting Codex. ( #59784 , #60152 , #60181 ) Search older tasks from the agent command center by name, prompt preview, or working directory. ( #60286 ) Turn on Collapse turn details in the full-screen transcript to fold completed activity beneath each prompt while keeping answers visible and tool output searchable. ( #60554 , #60555 , #60556 , #60557 ) Add or edit custom model providers from the terminal. With custom gateway onboarding enabled, you can create a provider during sign-in and use a device code for supported gateways over SSH or without a local browser. ( #59779 , #60009 , #60186 , #60486 , #60662 ) Press Ctrl+S in the terminal report editor to save a diagnostic ZIP locally, even when uploads are disabled. ( #60542 ) With the opt-in Cloud connection on macOS and Linux, send images, choose a model and reasoning effort, and archive or restore Cloud conversations from the terminal. ( #59828 , #60061 , #60635 , #60651 ) Bug Fixes codex exec keeps project configuration and MCP servers disabled in untrusted directories, even with --sandbox workspace-write . Use --trust with codex exec or codex review to explicitly save project trust. ( #60041 ) Yes, clear context and implement now hands the full approved plan to the fresh session and keeps the current session open if the handoff fails. ( #60763 ) Fixed Windows sandbox handling for quoted cmd.exe paths and for PowerShell sessions whose working directory has an unreadable parent. ( #60624 , #60647 ) Pasted images on macOS retain their intended orientation and use native PNG or JPEG clipboard data when available. ( #60455 ) The terminal no longer stays busy waiting for MCP servers that a shared app server did not report. ( #60280 , #60622 ) Interrupted turns now close cleanly, and delayed aborts or file approval cancellations no longer interrupt a later turn. ( #59910 , #60700 ) Documentation Updated the openai-docs skill to focus on Codex and ChatGPT Work questions and first-time API setup, with dedicated guidance for configuring Codex across a team. ( #59944 , #59949 ) Documented how app-server clients can list models or authorize a gateway for a configured provider without changing the default provider. ( #59776 , #59819 ) Chores Updated bundled SQLite to 3.54 to pick up write-ahead log fixes. ( #60432 ) Plugin marketplace upgrades can reuse Git objects already on disk, reducing repeat downloads. ( #60528 ) Changelog Full Changelog: rust-v0.168.0...rust-v0.169.0 #59739 Add a sidebar chooser and floating workspace shortcut panels @fcoury-oai #59743 Forward explicit cyber access programs with header authentication @jamy-OAI #59745 Repair legacy Windows sandbox bin permissions for SYSTEM @zm-oai #59746 Add typed Cloud user-message submission receipts @bc-openai #59749 Use runtime authentication for OpenAI MCP and app requests @cooper-oai #59750 Stop Noise relay recovery on rejected executor credentials @richardopenai #59752 Configure the Opus Bazel patch and isolate auth tests @bkotsopoulos #59754 Enforce host-required cyber access programs per thread @jamy-OAI #59759 Update WebSocket dependency forks @charliemarsh-oai #59767 Add sidebar tabs and nonblocking side-chat creation @fcoury-oai #59768 Stop prefetching plugin discovery at app-server startup @zamoshchin-openai #59769 Reuse decoded WebSocket event kinds in telemetry @charliemarsh-oai #59770 Add shared service-tier support for host-owned agents @rhan-oai #59772 Remove the legacy sandbox policy constructor @ioanbudea-OAI #59774 Remove the legacy Seatbelt command wrapper @ioanbudea-OAI #59776 Allow selecting a configured provider in model/list @abhinav-oai #59778 Expose acceptance metadata and code-cell links in rollout traces @tz-openai #59779 Add provider configuration editing to the TUI @alexsong-oai #59780 Enable safe identical code folding for x86-64 musl releases @dkovalenko-oai #59783 Tie gRPC code-mode connection lifetime to live sessions @frantic-openai #59784 Support multiple side chats in the TUI sidebar @fcoury-oai #59785 Decouple message lifecycle state from model-visible item IDs @euroelessar #59787 Support credential export commands for gateway authentication @alexsong-oai #59789 Render delegated thread messages as Markdown in the TUI @bc-openai #59792 Centralize managed proxy preparation and sandbox routing @viyatb-oai #59793 Support update-boundary paging across forked thread histories @owenlin0 #59794 Check extension budgets before model generation requests @rhan-oai #59795 Support optional thread IDs in hosted file uploads @lt-oai #59805 Pack relative relocations in x86-64 musl release builds @dkovalenko-oai #59816 Retry gateway credential exports after unauthorized responses @alexsong-oai #59817 Handle TUI message submission receipts and preserve uncertain drafts @bc-openai #59819 Allow provider selection for gateway OAuth reads and logins @abhinav-oai #59822 Add device-code authorization for gateway OAuth @smurching-oai #59823 Bind runtime auth to the provider's selected credential source @cooper-oai #59824 Enable resizing the sidebar chooser @fcoury-oai #59826 Preserve client metadata through queued submissions @eddie-openai #59828 Add a gated Cloud backend to the TUI @bc-openai #59832 Add opt-in incremental tools for regular OpenAI Responses @akira-oai #59842 Carry targeted moderation decisions on final-answer messages @psachdeva-oai #59887 Remove incomplete prereleases after asset upload failures @jif-oai #59891 Bound REPL provenance costs in elastic context preparation @jif-oai #59893 Recompute the approval reviewer when switching models @jif-oai #59902 Keep verified question/answer records whole under elastic budgets @jif-oai #59903 Delete incomplete prereleases by release ID @jif-oai #59905 Validate implicit API keys for Guardian Decisions @jif-oai #59908 Avoid full image decoding for original-detail context estimates @jif-oai #59910 Scope file change approval cancellation to the requesting turn @jif-oai #59913 Resolve Guardian policy from the reviewed thread's catalog @jif-oai #59914 Bind Guardian Decisions requests to their credential source @jif-oai #59928 Improve sidebar chat selection and tab hover highlighting @fcoury-oai #59933 Use permission profiles for protected-model startup downgrades @ioanbudea-OAI #59944 Narrow openai-docs to product Q&A and first-time API setup @provencher-oai #59949 Route broad Codex setup questions through self-knowledge guidance @vb-openai #59954 Resolve skill display names in read and installations tools @jif-oai #59955 Bump ignore to 0.4.30 @iceweasel-oai #59958 Expose model metadata from each thread's catalog and settings @seanh-oai #59960 Skip the network denial grace period when remote decisions drain @jif-oai #59963 Normalize turn context permissions to a required profile @ioanbudea-OAI #59969 Reduce contention in thread writer lock coordination @dkovalenko-oai #59972 Fix Opus header installation with relative symlink inputs @bc-openai #59973 Enable gRPC and host output truncation by default for Code Mode @seanh-oai #59974 Test command completion before network denial grace expires @jif-oai #59980 Test rejection of PNGs with readable dimensions but corrupt pixels @fjord-oai #59983 Render typed prompts as Markdown in the TUI @bc-openai #59987 Resolve startup models using thread creation options @seanh-oai #59988 Add inherited styling to TUI display trees @joesavona #59991 Preserve app invocation context across MCP tool refreshes @fahad-OAI #59993 Add fixed read views for local message boards @felixxia-oai #59994 Add read-only evidence retrieval tools for Guardian reviewers @felixxia-oai #59995 Add subscription tools for Guardian reviewers @felixxia-oai #59998 Add atomic bulk channel subscription updates @felixxia-oai #59999 Add model-driven Guardian channel selection @felixxia-oai #60000 Plan Guardian evidence delivery in source order @felixxia-oai #60001 Add bounded original-evidence delivery for Guardian reviewers @felixxia-oai #60002 Decouple Guardian retrieval from local message-board handles @felixxia-oai #60003 Apply runtime authentication to realtime connections @cooper-oai #60004 Expose ChatGPT user IDs in account/read responses @dand-oai #60006 Reduce SQLite write overhead for thread activity and history @jonluca #60007 Start cloud threads with the local GitHub project @bc-openai #60008 Refactor TUI clipboard and composer input handling @bc-openai #60009 Add custom gateway selection to TUI sign-in @alexsong-oai #60010 Add a shared Windows Bazel setup action @dkovalenko-oai #60011 Adapt multi-agent mode guidance for hosted tools @rhan-oai #60014 Honor managed runtime authentication modes and expand coverage @cooper-oai #60017 Disable bundled skills in the prompt-prefix comparison test @felixxia-oai #60018 Propagate turn triggers to usage analytics events @chrisdong-oai #60019 Add theme-aware semantic colors to extension UI trees @joesavona #60020 Strip terminal commands from UI tree strings @joesavona #60021 Normalize inline UI tree text across styled leaves @joesavona #60022 Separate UI tree preparation from line rendering @joesavona #60026 Add multiline layout and row wrapping to UI trees @joesavona #60027 Keep configured status lines on the native renderer @joesavona #60028 Reuse prepared UI trees for footer rendering @joesavona #60029 Render UI trees directly into terminal buffers @joesavona #60031 Unify TUI status line layout for extension content @joesavona #60032 Allow extension status content to use multiple footer rows @joesavona #60034 Omit sensitive process inputs from spawn trace logs @etraut-openai #60035 Fix authentication for git-attribution settings requests @cooper-oai #60037 Preserve MCP sharing discovery when deferring cached stdio startup @charliemarsh-oai #60038 Surface MCP server startup errors when preparing cached tool calls @charliemarsh-oai #60039 Add opt-in lazy startup for cached stdio MCP servers @charliemarsh-oai #60040 Restrict legacy incremental tools to Amazon Bedrock providers @akira-oai #60041 Require explicit project trust in non-interactive runs @etraut-openai #60042 Centralize Windows sandbox filesystem override resolution @viyatb-oai #60046 Derive MCP network policy and preserve saved denials @viyatb-oai #60048 Allow plugin starter prompts up to 512 characters @karenwong-openai #60049 Preserve model catalogs when starting child agents @evanz-oai #60055 Reauthenticate runtime requests before reusing WebSocket access @cooper-oai #60061 Support Cloud image messages and editable draft handoffs @bc-openai #60064 Use thread runtime auth for Guardian Decisions and memory quota checks @cooper-oai #60067 Ensure side-chat policy reaches the first model request @fcoury-oai #60073 Use runtime authentication for remote-control requests @cooper-oai #60075 Support asynchronous host service-tier reads and acceptance @rhan-oai #60080 Allow asynchronous model request budget checks @rhan-oai #60082 Fetch account security reminders through app-server @cooper-oai #60096 Stop retrying terminal runtime authentication denials @cooper-oai #60101 Use runtime authentication for Analytics requests @cooper-oai #60118 Buffer payload JSON reads during rollout trace replay @tz-openai #60122 Preserve code mode dispatch errors in rollout traces @tz-openai #60152 Persist local workspace side chats and add tab close controls @fcoury-oai #60157 Add support for incremental code mode tool definitions @akira-oai #60163 Wire incremental exec tool updates into Code Mode sessions @akira-oai #60172 Preserve display instructions in answer moderation @psachdeva-oai #60173 Test exec catalog preservation across session and compaction changes @akira-oai #60177 Add metrics for incremental exec catalog updates @akira-oai #60180 Attach typed punctuation to completed skill mentions @bc-openai #60181 Add keyboard and mouse navigation for s",
-      "sourceExcerpt": "New Features The opt-in terminal workspace supports multiple side-chat tabs. Switch between them with the keyboard or mouse, and reopen saved local side chats after restarting Codex. ( #59784 , #60152 , #60181 ) Search older tasks from the agent command center by name, prompt preview, or working directory. ( #60286 ) Turn on Collapse turn details in the full-screen transcript to fold completed activity beneath each prompt while keeping answers visible and tool output searchab",
-      "details": {
-        "schemaVersion": 1,
-        "mode": "rule",
-        "inputHash": "1248e2539b84b2cbab7d",
-        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
-        "change": "主な話題：エージェントの作業・設定、画面・操作性。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
-        "before": "旧版の具体的な挙動は取得した本文だけでは確認できません。比較結果は未確認です。",
-        "after": "「Codex CLI Release: 0.169.0」で案内された範囲が対象です。機能・提供条件は下の公式出典で照合してください。",
-        "workflow": "このサイトの更新スクリプトを複製し、1件のデータ追加と差分レビューを依頼する。対象は「Codex CLI Release: 0.169.0」。この更新が必要な操作に影響するかを切り分けるための提案です。",
-        "steps": [
-          "現在の製品名・バージョン・ログイン方法を控え、公開データを使うテスト用フォルダを用意する。",
-          "このサイトの更新スクリプトを複製し、1件のデータ追加と差分レビューを依頼する。同じ入力・同じ依頼を保存する。",
-          "公式ノートの対象バージョンに切り替え、同じ依頼を再実行する。成功可否・手直し回数・出力差分を記録する。"
-        ],
-        "commands": [],
-        "benefit": "この作業で再現した場合に限り、やり直しや手動確認が減る可能性があります。速度・品質の改善率は測定していません。",
-        "environment": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
-        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
-        "community": {
-          "status": "none",
-          "checkedAt": "2026-11-15T01:30:35Z",
-          "searches": [
-            {
-              "platform": "GitHub",
-              "status": "not_applicable",
-              "reason": "対象リポジトリまたは正確な版が未特定"
-            },
-            {
-              "platform": "X",
-              "status": "unavailable",
-              "reason": "X API未設定。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
-            },
-            {
-              "platform": "Reddit",
-              "status": "not_searched",
-              "reason": "Actionsには承認済みのReddit API接続がありません。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
-            }
-          ],
-          "sources": []
-        }
-      }
-    },
-    {
-      "id": "rss:7b23a58f130749579d",
-      "date": "2026-11-13",
-      "product": "ChatGPT & Codex Changelog",
-      "category": "モデル・エージェント",
-      "title": "Codex CLI Release: 0.168.0",
-      "score": 5,
-      "summary": "主な話題：モデル対応、エージェントの作業・設定。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
-      "why": "MacとWindowsのAIエージェントに作業を委任する際の安全性に関わるため、優先して確認する価値があります。",
-      "try": "検証用リポジトリで現在の設定をバックアップし、権限・サンドボックス動作を更新前後で比較してください。",
-      "availability": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
-      "sourceUrl": "https://developers.openai.com/codex/changelog/#github-release-443793906",
-      "sourceName": "ChatGPT & Codex Changelog RSS",
-      "status": "自動収集",
-      "reviewed": false,
-      "channel": "stable",
-      "tags": [
-        "日本語暫定分類",
-        "ChatGPT & Codex Changelog",
-        "自動収集"
-      ],
-      "auto": true,
-      "sourceText": "New Features Browse model providers under Sessions → Model providers and choose the default for new chats. ( #59541 , #59722 ) Enable features.tui_workspace to view a side conversation beside the main chat. Drag the divider to resize the panes or press leader z to zoom the focused pane. ( #58992 , #59527 , #59595 ) Attach recordings when using an audio-capable model. Codex skips confirmed rejected recordings on later turns and uses clip duration to keep more short recordings in context. ( #59234 , #59268 ) Enable features.image_generation_animation to generate or edit animated GIFs with optional frame count and timing controls. ( #59073 ) Fullscreen Codex displays image previews and pets in tmux on Ghostty and Kitty with allow-passthrough all . ( #59579 , #59580 ) Set tui.notification_method = \"osc777\" for terminal notifications. Approval notifications show longer command previews and distinguish terminal input from network access requests. ( #59256 ) Bug Fixes Local TUI history and resume pickers filter newly created threads by the signed-in ChatGPT account. ( #58918 ) Open and resumed chats use their saved model provider after you change the default for new chats. ( #59503 ) The TUI renders replies interrupted by tool calls as a single Markdown message and restores reasoning summaries when replaying a conversation. ( #59698 , #59700 ) Steering messages reach running turns when sent during the final transcript save or after switching back to a long-running chat. ( #58877 , #58998 ) Fuzzy file search gives filename matches more weight so matching parent directories are less likely to crowd them out. ( #59709 ) Idle local MCP servers on Windows leave filesystem I/O available to the rest of Codex. ( #59726 ) Documentation The app-server reference covers listing model providers, creating custom gateways, and updating gateway, Bedrock, and GCP settings. ( #58845 , #58876 ) Chores Codex warns when features.multi_agent is explicitly configured and points to agents.enabled for disabling subagent tools. ( #59479 ) Contributors can run Bazel CI jobs locally without BuildBuddy credentials. ( #59055 ) Changelog Full Changelog: rust-v0.167.0...rust-v0.168.0 #58766 Distinguish update handoffs in TUI startup telemetry @etraut-openai #58767 Validate /fork before consuming the composer draft @etraut-openai #58829 Accept agent follow-ups through native turn input delivery @won-openai #58845 Add model provider discovery to the app server @alexsong-oai #58876 Add model provider configuration writes to the app-server @alexsong-oai #58877 Handle steers accepted during the final transcript flush @charliemarsh-oai #58886 Preserve timestamp ties when paginating threads @jif-oai #58890 Add a feature-gated account check for CLI thread resume @jif-oai #58894 Support model catalog overrides for plugin guidance @goodman-oai #58899 Add native patch support to direct Guardian review @swastik-oai #58903 Support permission requests in direct Guardian review @swastik-oai #58904 Add a standalone HTTP MCP server for the agent message board @jif-oai #58908 Package the message board MCP connection as a plugin @jif-oai #58909 Add an in-memory launcher for the message-board MCP server @jif-oai #58918 Scope local history discovery to the current ChatGPT account @jif-oai #58927 Fix live stream reflow at the allocated conversation width @fcoury-oai #58931 Support direct Guardian review of patches invoked through exec_command @swastik-oai #58933 Release message-board state before HTTP shutdown returns @jif-oai #58935 Defer Guardian context trimming in elastic preparation @ioanbudea-OAI #58936 Extract model-provider unit tests into separate files @ioanbudea-OAI #58937 Verify queued network approval wakeups before polling again @seanh-oai #58938 Skip attribution for direct MCP tool calls @victor-openai #58939 Refine additional-context byte histogram buckets @akira-oai #58940 Retire the daemon_auto_start feature flag @etraut-openai #58945 Fix model selection after provider setup @etraut-openai #58946 Preserve Guardian sender context for cloud deliveries with orbit IDs @felixxia-oai #58950 Recover WebSocket transport after transient HTTP fallback @charliemarsh-oai #58953 Support caller-owned sideband channels for realtime attachments @jiahao-oai #58954 Add a thread-store builder with host cleanup support @felixxia-oai #58955 Delete Guardian evidence boards when permanently deleting threads @felixxia-oai #58956 Allow volatile World State sections to refresh after compaction @rhan-oai #58957 Cache marketplace name mismatches during automatic upgrades @charliemarsh-oai #58959 Recover inherited history from alternate rollout copies @charliemarsh-oai #58960 Prefer indexed rollout paths when resolving ancestors @charliemarsh-oai #58962 Preserve Guardian budget policy through review recovery @ioanbudea-OAI #58963 Add host-owned turn admission to the agent runtime @rhan-oai #58964 Stabilize and enable client tool output retention by default @jif-oai #58966 Move protocol permissions tests into a separate file @viyatb-oai #58969 Avoid unnecessary rendering during TUI history loading and insertion @etraut-openai #58970 Keep automatic thread title saves off the TUI event loop @etraut-openai #58971 Fix Escape handling in memory reset confirmation @imac-oai #58973 Add opt-in MCP discovery for in-memory agent message boards @jif-oai #58974 Bind final-message output before running sandboxed tools @viyatb-oai #58975 Add usage accounting for host-owned agent runtimes @rhan-oai #58978 Enable the segment heap on Windows CI runners @anp-oai #58980 Record turn critical path metrics and trace fields @bkotsopoulos #58983 Extend and bound exec-server session recovery @richardopenai #58984 Allow hosts to restrict a thread's root-only capabilities @rhan-oai #58986 Move agent message-board backend construction into the extension @jif-oai #58988 Respect delivery boundaries for injected agent messages @won-openai #58989 Keep HTTP fallback active for the rest of the session @charliemarsh-oai #58990 Preserve modified Ctrl+C keys in active TUI views @imac-oai #58992 Add opt-in side conversation panes to the TUI @fcoury-oai #58996 Deliver environment hook decisions while output reads are queued @andrewgu-oai #58998 Preserve steering when returning to a long-running turn @tamird #59000 Allow hosted child threads to inherit a root session ID @rhan-oai #59001 Test connection events against active environment selections @anp-oai #59003 Preserve Guardian review framing under elastic context limits @ioanbudea-OAI #59007 Add host cycling and saved defaults for new TUI conversations @bc-openai #59009 Centralize filesystem permission resolution for sandbox enforcement @viyatb-oai #59011 Add optional total token limits to elastic section configuration @ioanbudea-OAI #59015 Make SQLite schema migrations safe for concurrent startup @dkovalenko-oai #59016 Make observed thread metadata writes atomic and retryable @dkovalenko-oai #59018 Add WebSocket connection metrics with reauthentication labels @bromano-oai #59020 Preserve sandbox context in prepared MCP calls @sayan-oai #59021 Allow concurrent readers of the installation ID @dkovalenko-oai #59025 Remove strict third-party tool deferral in Code Mode Only @rishab-openai #59028 Use prepared MCP owner permissions in Guardian reviews @sayan-oai #59033 Add web search provider metadata and configuration @yitaoh-oai #59034 Add model Search discovery to MCP bindings @yitaoh-oai #59036 Resolve model-selected search providers with policy-aware fallback @yitaoh-oai #59041 Expose assistant content token counts in completion notifications @aojiao-oai #59043 Tie executor attachments to environment selection lifetimes @anp-oai #59047 Decode live transcript updates in the cloud client @bc-openai #59055 Run Bazel CI locally without BuildBuddy credentials @dkovalenko-oai #59057 Tailor MCP doctor remediation to detected problems @etraut-openai #59058 Classify daemon auto-start failures in TUI telemetry @etraut-openai #59066 Add typed item lifecycle events to the cloud client @bc-openai #59068 Enable Bedrock onboarding through the local daemon @etraut-openai #59071 Enforce strict third-party tool deferral in Code Mode Only @rishab-openai #59073 Add optional animated GIF output to image generation @Gan-Tu #59075 Add paginated history reads to the cloud client @bc-openai #59076 Clarify argument meanings in marketplace and guardian tests @fcoury-oai #59082 Make native startup libraries available to Windows voice-host tests @fcoury-oai #59107 Add opt-in reconsideration of Guardian denials @jif-oai #59111 Normalize saved chat settings after model catalog refreshes @dpatel-oai #59115 Preserve worker permissions across sibling-triggered reloads @jif-oai #59118 Preserve Guardian denials when reconsideration times out @jif-oai #59120 Allow dangerous-command review when sandbox approvals are disabled @jif-oai #59124 Remove a redundant permission profile clone in exec policy tests @jif-oai #59125 Add context to Guardian test setup failures @jif-oai #59130 Add a shortcut to hide the focused side conversation pane @fcoury-oai #59131 Clarify test failures and annotate a backend registration invariant @oh-openai #59136 Parse Guardian review responses once @felixxia-oai #59139 Route message-board notifications through agent mailboxes @jif-oai #59154 Expose thread APIs for message board access @jif-oai #59159 Move Guardian unit tests into their owning crates @felixxia-oai #59161 Clarify token-count and screen-ownership arguments in tests @jif-oai #59162 Move agent message board host integration to app-server @jif-oai #59167 Move agent message board cleanup into the app server @jif-oai #59177 Wire shared runtime authentication through threads and API clients @cooper-oai #59192 Resolve saved Daybreak preferences against advertised model programs @jamy-OAI #59201 Add cloud client message submission and turn interruption @bc-openai #59208 Add shortcuts to focus the main composer and side conversation @fcoury-oai #59217 Use the public managed-features constructor in the guardian config test @dylan-hurd-oai #59219 Use Bazel's zstd library for zstd-sys @cayoub-oai #59225 Revalidate Guardian denials when parent authorization changes @felixxia-oai #59227 Preserve installer stderr when releasing the install lock @etraut-openai #59228 Handle budget_reached as a terminal session budget error @yuning-oai #59231 Fix test fixtures for Bazel sandboxes and Windows voice runtimes @dkovalenko-oai #59232 Suppress macOS warnings in the V8 libc++ Bazel build @dkovalenko-oai #59233 Use resolved filesystem permissions in Windows sandbox policies @viyatb-oai #59234 Enable uploaded audio with durable rejection recovery @hung-oai #59237 Budget retained file audio during remote compaction @hung-oai #59238 Register the Guardian additional-context feature flag @akira-oai #59239 Honor Guardian's additional-context setting for tool outputs @akira-oai #59240 Mark deny-path parent directories created by the Windows MXC launcher @iceweasel-oai #59242 Set seven-day garbage collection ages for Bazel caches @anp-oai #59245 Expand per-turn critical path capture and split inference timing @taohong339 #59250 Expand Windows deny-read globs without invoking ripgrep @iceweasel-oai #59251 Track automatic review overhead in critical-path durations @taohong339 #59253 Clarify TUI reconnect status for HTTP 429 stream errors @etraut-openai #59254 Add stdin bearer authentication for exec-server registration @apanasenko-oai #59255 Bind reusable backend clients to runtime authentication @cooper-oai #59256 Add OSC 777 notifications and improve approval notification text @etraut-openai #59257 Preserve prompt contrast when terminal colors are unavailable @etraut-openai #59258 Refactor sandbox request preparation by backend @viyatb-oai #59260 Report auto-review overhead in turn critical-path analytics @taohong339 #59263 Normalize loading bullets in the safety recourse snapshot test @dkovalenko-oai #59268",
-      "sourceExcerpt": "New Features Browse model providers under Sessions → Model providers and choose the default for new chats. ( #59541 , #59722 ) Enable features.tui_workspace to view a side conversation beside the main chat. Drag the divider to resize the panes or press leader z to zoom the focused pane. ( #58992 , #59527 , #59595 ) Attach recordings when using an audio-capable model. Codex skips confirmed rejected recordings on later turns and uses clip duration to keep more short recordings ",
-      "details": {
-        "schemaVersion": 1,
-        "mode": "rule",
-        "inputHash": "e28a11ac45da724014b8",
-        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
-        "change": "主な話題：モデル対応、エージェントの作業・設定。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
-        "before": "旧版の具体的な挙動は取得した本文だけでは確認できません。比較結果は未確認です。",
-        "after": "「Codex CLI Release: 0.168.0」で案内された範囲が対象です。機能・提供条件は下の公式出典で照合してください。",
-        "workflow": "このサイトの更新スクリプトを複製し、1件のデータ追加と差分レビューを依頼する。対象は「Codex CLI Release: 0.168.0」。この更新が必要な操作に影響するかを切り分けるための提案です。",
-        "steps": [
-          "現在の製品名・バージョン・ログイン方法を控え、公開データを使うテスト用フォルダを用意する。",
-          "このサイトの更新スクリプトを複製し、1件のデータ追加と差分レビューを依頼する。同じ入力・同じ依頼を保存する。",
-          "公式ノートの対象バージョンに切り替え、同じ依頼を再実行する。成功可否・手直し回数・出力差分を記録する。"
-        ],
-        "commands": [],
-        "benefit": "この作業で再現した場合に限り、やり直しや手動確認が減る可能性があります。速度・品質の改善率は測定していません。",
-        "environment": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
-        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
-        "community": {
-          "status": "none",
-          "checkedAt": "2026-11-16T01:35:16Z",
-          "searches": [
-            {
-              "platform": "GitHub",
-              "status": "not_applicable",
-              "reason": "対象リポジトリまたは正確な版が未特定"
-            },
-            {
-              "platform": "X",
-              "status": "unavailable",
-              "reason": "X API未設定。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
-            },
-            {
-              "platform": "Reddit",
-              "status": "not_searched",
-              "reason": "Actionsには承認済みのReddit API接続がありません。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
-            }
-          ],
-          "sources": []
-        }
-      }
-    },
-    {
-      "id": "rss:f19cddd04797ae7d9e",
-      "date": "2026-11-13",
-      "product": "Google 公式ブログ",
-      "category": "モデル・エージェント",
-      "title": "Google Search gets a major upgrade with Gemini 4 Hydrogen",
-      "score": 4,
-      "summary": "主な話題：モデル対応。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
-      "why": "AIエージェント・画像生成・開発・制作への応用が考えられますが、環境とプランで利用可否が異なります。",
-      "try": "公式ページで利用プランと提供地域を確認し、現在の作業から小さな検証タスクを一つ選んでください。",
-      "availability": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
-      "sourceUrl": "https://blog.google/products-and-platforms/products/search/gemini-4-hydrogen-search-upgrade/",
-      "sourceName": "Google 公式ブログ RSS",
-      "status": "自動収集",
-      "reviewed": false,
-      "channel": "stable",
-      "tags": [
-        "日本語暫定分類",
-        "Google 公式ブログ",
-        "自動収集"
-      ],
-      "auto": true,
-      "sourceText": "We are bringing Gemini 4 Hydrogen to Google Search globally to provide you with more helpful, visual, and intuitive responses.",
-      "sourceExcerpt": "We are bringing Gemini 4 Hydrogen to Google Search globally to provide you with more helpful, visual, and intuitive responses.",
-      "details": {
-        "schemaVersion": 1,
-        "mode": "rule",
-        "inputHash": "229cc3b707863b119daa",
-        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
-        "change": "主な話題：モデル対応。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
-        "before": "旧版の具体的な挙動は取得した本文だけでは確認できません。比較結果は未確認です。",
-        "after": "「Google Search gets a major upgrade with Gemini 4 Hydrogen」で案内された範囲が対象です。機能・提供条件は下の公式出典で照合してください。",
-        "workflow": "公開記事3件からSNS投稿の下書きと出典表を作り、事実と提案が混ざらないか確かめる。対象は「Google Search gets a major upgrade with Gemini 4 Hydrogen」。この更新が必要な操作に影響するかを切り分けるための提案です。",
-        "steps": [
-          "現在の製品名・バージョン・ログイン方法を控え、公開データを使うテスト用フォルダを用意する。",
-          "公開記事3件からSNS投稿の下書きと出典表を作り、事実と提案が混ざらないか確かめる。同じ入力・同じ依頼を保存する。",
-          "公式ノートの対象バージョンに切り替え、同じ依頼を再実行する。成功可否・手直し回数・出力差分を記録する。"
-        ],
-        "commands": [],
-        "benefit": "この作業で再現した場合に限り、やり直しや手動確認が減る可能性があります。速度・品質の改善率は測定していません。",
-        "environment": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
-        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
-        "community": {
-          "status": "none",
-          "checkedAt": "2026-11-16T01:35:16Z",
-          "searches": [
-            {
-              "platform": "GitHub",
-              "status": "not_applicable",
-              "reason": "対象リポジトリまたは正確な版が未特定"
-            },
-            {
-              "platform": "X",
-              "status": "unavailable",
-              "reason": "X API未設定。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
-            },
-            {
-              "platform": "Reddit",
-              "status": "not_searched",
-              "reason": "Actionsには承認済みのReddit API接続がありません。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
-            }
-          ],
-          "sources": []
-        }
-      }
-    },
-    {
-      "id": "rss:dc9088dd5da06760aa",
-      "date": "2026-11-13",
-      "product": "Google 公式ブログ",
-      "category": "モデル・エージェント",
-      "title": "Get quick answers from Gemini on any website.",
-      "score": 4,
-      "summary": "主な話題：モデル対応。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
-      "why": "AIエージェント・画像生成・開発・制作への応用が考えられますが、環境とプランで利用可否が異なります。",
-      "try": "公式ページで利用プランと提供地域を確認し、現在の作業から小さな検証タスクを一つ選んでください。",
-      "availability": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
-      "sourceUrl": "https://blog.google/innovation-and-ai/products/gemini-app/research-with-gemini-in-chrome/",
-      "sourceName": "Google 公式ブログ RSS",
-      "status": "自動収集",
-      "reviewed": false,
-      "channel": "stable",
-      "tags": [
-        "日本語暫定分類",
-        "Google 公式ブログ",
-        "自動収集"
-      ],
-      "auto": true,
-      "sourceText": "Get quick answers with Gemini in Chrome. Summarize articles, compare products, and explain complex topics directly in your side panel. Try it now.",
-      "sourceExcerpt": "Get quick answers with Gemini in Chrome. Summarize articles, compare products, and explain complex topics directly in your side panel. Try it now.",
-      "details": {
-        "schemaVersion": 1,
-        "mode": "rule",
-        "inputHash": "5b842e9d1573fdea5e79",
-        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
-        "change": "主な話題：モデル対応。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
-        "before": "旧版の具体的な挙動は取得した本文だけでは確認できません。比較結果は未確認です。",
-        "after": "「Get quick answers from Gemini on any website.」で案内された範囲が対象です。機能・提供条件は下の公式出典で照合してください。",
-        "workflow": "公開記事3件からSNS投稿の下書きと出典表を作り、事実と提案が混ざらないか確かめる。対象は「Get quick answers from Gemini on any website.」。この更新が必要な操作に影響するかを切り分けるための提案です。",
-        "steps": [
-          "現在の製品名・バージョン・ログイン方法を控え、公開データを使うテスト用フォルダを用意する。",
-          "公開記事3件からSNS投稿の下書きと出典表を作り、事実と提案が混ざらないか確かめる。同じ入力・同じ依頼を保存する。",
-          "公式ノートの対象バージョンに切り替え、同じ依頼を再実行する。成功可否・手直し回数・出力差分を記録する。"
-        ],
-        "commands": [],
-        "benefit": "この作業で再現した場合に限り、やり直しや手動確認が減る可能性があります。速度・品質の改善率は測定していません。",
-        "environment": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
-        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
-        "community": {
-          "status": "none",
-          "checkedAt": "2026-11-16T01:35:16Z",
-          "searches": [
-            {
-              "platform": "GitHub",
-              "status": "not_applicable",
-              "reason": "対象リポジトリまたは正確な版が未特定"
-            },
-            {
-              "platform": "X",
-              "status": "unavailable",
-              "reason": "X API未設定。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
-            },
-            {
-              "platform": "Reddit",
-              "status": "not_searched",
-              "reason": "Actionsには承認済みのReddit API接続がありません。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
-            }
-          ],
-          "sources": []
-        }
-      }
-    },
-    {
-      "id": "watch:2b435fc27016340ef0",
-      "date": "2026-11-13",
-      "product": "Anthropic ニュース",
-      "category": "連携・自動化",
-      "title": "公式ページに変更を検知：Anthropic ニュース",
-      "score": 2,
-      "summary": "公開ページの本文が前回取得時と変わりました。新しいリリースとは限りません。内容の確認が必要です。",
-      "why": "普段使っているツールに変更があった可能性があります。ただし内容は未確認なので導入判断は保留してください。",
-      "try": "リンク先で新着日付と変更点を確認してください。重要な場合は手動で編集済みの情報に更新します。",
-      "availability": "更新検知のみ。新機能やプラン対応は確認できていません。",
-      "sourceUrl": "https://www.anthropic.com/news",
-      "sourceName": "公式ページ監視",
-      "status": "要確認",
-      "reviewed": false,
-      "channel": "stable",
-      "tags": [
-        "要確認",
-        "変更監視"
-      ],
-      "auto": true,
-      "sourceText": "公開ページの本文が前回取得時と変わりました。新しいリリースとは限りません。内容の確認が必要です。",
-      "details": {
-        "schemaVersion": 1,
-        "mode": "rule",
-        "inputHash": "c81d9b32114558bd95b3",
-        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
-        "change": "公式ページの本文ハッシュが変化しました。リリースを確認したものではありません。",
-        "before": "以前の本文ハッシュを保存していました。",
-        "after": "本文の差分内容・公開日・新機能は未確認です。",
-        "workflow": "Antigravity等の公式Changelogを開き、記載された日付とバージョンを確認する。リリースが確認できるまでは導入判断を保留します。",
-        "steps": [
-          "公式出典の最新日付とバージョンを読む。",
-          "新機能・不具合修正・レイアウト変更のどれかを見分け、リリース本文があれば編集済み情報を追加する。"
-        ],
-        "commands": [],
-        "benefit": "ページの変更を見落としにくくします。新機能が使えることの証明にはなりません。",
-        "environment": "更新検知のみ。新機能やプラン対応は確認できていません。",
-        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
-        "community": {
-          "status": "not_searched",
-          "checkedAt": null,
-          "searches": [],
-          "sources": []
-        }
-      }
-    },
-    {
-      "id": "watch:26216a465bbfd3ee02",
-      "date": "2026-11-13",
-      "product": "Antigravity 公式 Changelog",
-      "category": "連携・自動化",
-      "title": "公式ページに変更を検知：Antigravity 公式 Changelog",
-      "score": 2,
-      "summary": "公開ページの本文が前回取得時と変わりました。新しいリリースとは限りません。内容の確認が必要です。",
-      "why": "普段使っているツールに変更があった可能性があります。ただし内容は未確認なので導入判断は保留してください。",
-      "try": "リンク先で新着日付と変更点を確認してください。重要な場合は手動で編集済みの情報に更新します。",
-      "availability": "更新検知のみ。新機能やプラン対応は確認できていません。",
-      "sourceUrl": "https://antigravity.google/docs/changelog",
-      "sourceName": "公式ページ監視",
-      "status": "要確認",
-      "reviewed": false,
-      "channel": "stable",
-      "tags": [
-        "要確認",
-        "変更監視"
-      ],
-      "auto": true,
-      "sourceText": "公開ページの本文が前回取得時と変わりました。新しいリリースとは限りません。内容の確認が必要です。",
-      "details": {
-        "schemaVersion": 1,
-        "mode": "rule",
-        "inputHash": "2dcba4d2e9d8a0b06bc9",
-        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
-        "change": "公式ページの本文ハッシュが変化しました。リリースを確認したものではありません。",
-        "before": "以前の本文ハッシュを保存していました。",
-        "after": "本文の差分内容・公開日・新機能は未確認です。",
-        "workflow": "Antigravity等の公式Changelogを開き、記載された日付とバージョンを確認する。リリースが確認できるまでは導入判断を保留します。",
-        "steps": [
-          "公式出典の最新日付とバージョンを読む。",
-          "新機能・不具合修正・レイアウト変更のどれかを見分け、リリース本文があれば編集済み情報を追加する。"
-        ],
-        "commands": [],
-        "benefit": "ページの変更を見落としにくくします。新機能が使えることの証明にはなりません。",
-        "environment": "更新検知のみ。新機能やプラン対応は確認できていません。",
-        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
-        "community": {
-          "status": "not_searched",
-          "checkedAt": null,
-          "searches": [],
-          "sources": []
-        }
-      }
-    },
-    {
-      "id": "watch:7ef3078574dd35520d",
-      "date": "2026-11-13",
-      "product": "OpenBot Changelog",
-      "category": "連携・自動化",
-      "title": "公式ページに変更を検知：OpenBot Changelog",
-      "score": 2,
-      "summary": "公開ページの本文が前回取得時と変わりました。新しいリリースとは限りません。内容の確認が必要です。",
-      "why": "普段使っているツールに変更があった可能性があります。ただし内容は未確認なので導入判断は保留してください。",
-      "try": "リンク先で新着日付と変更点を確認してください。重要な場合は手動で編集済みの情報に更新します。",
-      "availability": "更新検知のみ。新機能やプラン対応は確認できていません。",
-      "sourceUrl": "https://openbot.run/changelog",
-      "sourceName": "公式ページ監視",
-      "status": "要確認",
-      "reviewed": false,
-      "channel": "stable",
-      "tags": [
-        "要確認",
-        "変更監視"
-      ],
-      "auto": true,
-      "sourceText": "公開ページの本文が前回取得時と変わりました。新しいリリースとは限りません。内容の確認が必要です。",
-      "details": {
-        "schemaVersion": 1,
-        "mode": "rule",
-        "inputHash": "d72398978ccc3c3e9576",
-        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
-        "change": "公式ページの本文ハッシュが変化しました。リリースを確認したものではありません。",
-        "before": "以前の本文ハッシュを保存していました。",
-        "after": "本文の差分内容・公開日・新機能は未確認です。",
-        "workflow": "Antigravity等の公式Changelogを開き、記載された日付とバージョンを確認する。リリースが確認できるまでは導入判断を保留します。",
-        "steps": [
-          "公式出典の最新日付とバージョンを読む。",
-          "新機能・不具合修正・レイアウト変更のどれかを見分け、リリース本文があれば編集済み情報を追加する。"
-        ],
-        "commands": [],
-        "benefit": "ページの変更を見落としにくくします。新機能が使えることの証明にはなりません。",
-        "environment": "更新検知のみ。新機能やプラン対応は確認できていません。",
-        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
-        "community": {
-          "status": "not_searched",
-          "checkedAt": null,
-          "searches": [],
-          "sources": []
-        }
-      }
-    },
-    {
-      "id": "gh:openai/codex:rust-v0.167.2",
-      "date": "2026-11-12",
-      "product": "Codex",
-      "category": "開発・CLI",
-      "title": "Codex rust-v0.167.2：公式リリース",
-      "score": 5,
-      "summary": "主な話題：エージェントの作業・設定。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
-      "why": "現在使っているコーディングエージェントの操作性・信頼性に関わる更新です。MCPやCLIと組み合わせた作業への影響を確認できます。",
-      "try": "更新版のCLIを検証環境で試し、既存のスキル・設定・MCP接続に影響がないか確認してください。",
-      "availability": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
-      "sourceUrl": "https://github.com/openai/codex/releases/tag/rust-v0.167.2",
-      "sourceName": "GitHub Releases",
-      "status": "自動収集",
-      "reviewed": false,
-      "channel": "stable",
-      "tags": [
-        "日本語暫定分類",
-        "Codex",
-        "自動収集"
-      ],
-      "auto": true,
-      "sourceText": "## New Features\n\n- Codex now sends tool updates incrementally by default on Google Cloud Vertex AI. To opt out, set `incremental_tools_legacy_gcp = false` under `[features]` in `config.toml`. ([#60617](https://github.com/openai/codex/pull/60617), [#60848](https://github.com/openai/codex/pull/60848))\n\n## Changelog\n\nFull Changelog: https://github.com/openai/codex/compare/rust-v0.167.1...rust-v0.167.2\n\n\n\n",
-      "sourceExcerpt": "Codex now sends tool updates incrementally by default on Google Cloud Vertex AI. To opt out, set incremental_tools_legacy_gcp = false under [features] in config.toml. (#60617, #60848)",
-      "details": {
-        "schemaVersion": 1,
-        "mode": "rule",
-        "inputHash": "d54d6bc19d3944c56dcc",
-        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
-        "change": "主な話題：エージェントの作業・設定。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
-        "before": "旧版の具体的な挙動は取得した本文だけでは確認できません。比較結果は未確認です。",
-        "after": "「Codex rust-v0.167.2：公式リリース」で案内された範囲が対象です。機能・提供条件は下の公式出典で照合してください。",
-        "workflow": "このサイトの更新スクリプトを複製し、1件のデータ追加と差分レビューを依頼する。対象は「Codex rust-v0.167.2：公式リリース」。この更新が必要な操作に影響するかを切り分けるための提案です。",
-        "steps": [
-          "現在の製品名・バージョン・ログイン方法を控え、公開データを使うテスト用フォルダを用意する。",
-          "このサイトの更新スクリプトを複製し、1件のデータ追加と差分レビューを依頼する。同じ入力・同じ依頼を保存する。",
-          "公式ノートの対象バージョンに切り替え、同じ依頼を再実行する。成功可否・手直し回数・出力差分を記録する。"
-        ],
-        "commands": [],
-        "benefit": "この作業で再現した場合に限り、やり直しや手動確認が減る可能性があります。速度・品質の改善率は測定していません。",
-        "environment": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
-        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
-        "community": {
-          "status": "candidates",
-          "checkedAt": "2026-11-12T02:41:39Z",
-          "searches": [
-            {
-              "platform": "GitHub",
-              "query": "repo:openai/codex is:issue \"0.167.2\"",
-              "status": "found"
-            },
-            {
-              "platform": "X",
-              "status": "unavailable",
-              "reason": "X API未設定。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
-            },
-            {
-              "platform": "Reddit",
-              "status": "not_searched",
-              "reason": "Actionsには承認済みのReddit API接続がありません。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
-            }
-          ],
-          "sources": [
-            {
-              "url": "https://github.com/openai/codex/issues/60975",
-              "title": "Suspected false positive blocks DSP/OSD debugging",
-              "publishedAt": "2026-11-12T02:31:50Z",
-              "platform": "GitHub",
-              "kind": "user_report",
-              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
-              "summary": "利用者の投稿（原文タイトル）：Suspected false positive blocks DSP/OSD debugging",
-              "excerpt": "### What version of Codex CLI is running? codex-cli 0.167.2 ### What subscription do you have? ChatGPT Pro (Pro 100) ### Which model were you using? gpt-6.1-sol, reasoning effort: xhigh ### What platform is your computer? Linux 6.5.0-35-gen",
-              "verified": false
-            },
-            {
-              "url": "https://github.com/openai/codex/issues/60970",
-              "title": "GPT-6.1 Sol rejected with ChatGPT Pro sign-in across CLI 0.163.0–0.167.2; live model catalog excludes Sol",
-              "publishedAt": "2026-11-12T01:59:13Z",
-              "platform": "GitHub",
-              "kind": "user_report",
-              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
-              "summary": "利用者の投稿（原文タイトル）：GPT-6.1 Sol rejected with ChatGPT Pro sign-in across CLI 0.163.0–0.167.2; live model catalog excludes Sol",
-              "excerpt": "### What version of Codex CLI is running? 0.163.0 - 0.166.0 - 0.167.1 - 0.167.2 ### What subscription do you have? pro ### Which model were you using? _No response_ ### What platform is your computer? _No response_ ### What terminal emulato",
-              "verified": false
-            },
-            {
-              "url": "https://github.com/openai/codex/issues/60963",
-              "title": "Abnormally high weekly limit consumption",
-              "publishedAt": "2026-11-12T01:33:31Z",
-              "platform": "GitHub",
-              "kind": "user_report",
-              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
-              "summary": "利用者の投稿（原文タイトル）：Abnormally high weekly limit consumption",
-              "excerpt": "### What version of Codex CLI is running? codex-cli 0.167.1 ### What subscription do you have? ChatGPT Pro 100 ### Which model were you using? gpt-6-astra ### What platform is your computer? Linux 7.0.0-42-generic x86_64 unknown ### What te",
-              "verified": false
-            }
-          ]
-        }
-      },
-      "sourcePublishedAt": "2026-11-11T22:44:46Z"
     },
     {
       "id": "claude-2-1-314",
