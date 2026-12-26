@@ -1,7 +1,395 @@
 {
-  "generatedAt": "2026-12-25T02:11:09Z",
+  "generatedAt": "2026-12-26T02:02:02Z",
   "note": "公式ソースを毎日確認。自動取得・機械評価と編集済み情報は明確に区別しています。プラン/利用条件は必ず出典を確認してください。",
   "items": [
+    {
+      "id": "gh:modelcontextprotocol/servers:v2.10.0",
+      "date": "2026-12-26",
+      "product": "MCP Servers",
+      "category": "連携・自動化",
+      "title": "MCP Servers v2.10.0：公式リリース",
+      "score": 5,
+      "summary": "主な話題：安全性・権限管理、不具合修正、モデル対応。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
+      "why": "MacとWindowsのAIエージェントに作業を委任する際の安全性に関わるため、優先して確認する価値があります。",
+      "try": "検証用リポジトリで現在の設定をバックアップし、権限・サンドボックス動作を更新前後で比較してください。",
+      "availability": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
+      "sourceUrl": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.10.0",
+      "sourceName": "GitHub Releases",
+      "status": "自動収集",
+      "reviewed": false,
+      "channel": "stable",
+      "tags": [
+        "日本語暫定分類",
+        "MCP Servers",
+        "自動収集"
+      ],
+      "auto": true,
+      "sourceText": "## Packages\r\n\r\n| Package | Version | Registry | In this release |\r\n| --- | --- | --- | --- |\r\n| `@modelcontextprotocol/server-everything` | `2.5.1` | npm | **published** |\r\n| `@modelcontextprotocol/server-filesystem` | `2.6.0` | npm | **published** |\r\n| `@modelcontextprotocol/server-memory` | `2.2.4` | npm | unchanged |\r\n| `@modelcontextprotocol/server-sequential-thinking` | `2.2.2` | npm | unchanged |\r\n| `mcp-server-fetch` | `2026.12.25` | PyPI | **published** |\r\n| `mcp-server-git` | `2026.12.25` | PyPI | **published** |\r\n| `mcp-server-time` | `2026.12.25` | PyPI | **published** |\r\n\r\nRelease ledger: [v2/chore/6025-release-v2.10.0](https://claude.ai/artifact/Rh4qdsupZQbB3FSko4w5X2)\r\n\r\n## Security fixes\r\n\r\nv2.10.0 fixes one vulnerability in `mcp-server-git`. Upgrade `mcp-server-git` to 2026.12.25.\r\n\r\n| Package | Affected | Fixed in |\r\n| --- | --- | --- |\r\n| `mcp-server-git` | through 2026.12.18 | 2026.12.25 |\r\n\r\n### `mcp-server-git` 2026.12.25\r\n\r\n* **Error messages no longer return a credential in a remote's URL.** `git_remote` redacted the URLs it returned, but an error from any other tool, or from a prompt, passed Git's own message through as written. When a partial clone failed to fetch a missing object, that message could quote the remote's URL with a token in its username, query or fragment, and the token reached the model. Every error message is now redacted as `git_remote`'s output is. After a URL with a query or a fragment, the rest of the message is withheld too, so some errors no longer show Git's reason ([GHSA-wmqp-mjqx-wrvr](https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-wmqp-mjqx-wrvr))\r\n\r\n## @modelcontextprotocol/server-everything 2.5.1\r\n\r\n### What's Changed\r\n\r\n* fix(everything): bind a 2025-era HTTP session to the principal that initialized it by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/5999\r\n* chore(deps): upgrade the MCP TypeScript SDK to 2.6.0 by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6009\r\n* chore(deps): upgrade TypeScript to 7 across the TypeScript workspaces by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6007\r\n* chore: version packages by @github-actions[bot] in https://github.com/modelcontextprotocol/servers/pull/6003\r\n* Release v2.10.0: merge v2/main into main by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6032\r\n\r\n## @modelcontextprotocol/server-filesystem 2.6.0\r\n\r\n### What's Changed\r\n\r\n* fix(filesystem): bound whole-file text reads at 4 MiB by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6006\r\n* feat(filesystem): add --compact-tree for compact directory_tree JSON by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/5995\r\n* fix(filesystem): stop edit_file multiplying indentation when an edit mixes tabs and spaces by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/5998\r\n* fix(filesystem): refuse a move_file source that is itself a symlink by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/5997\r\n* fix(filesystem): refuse an empty oldText in edit_file by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/5996\r\n* fix(filesystem): work under Node's permission model by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6000\r\n* chore(deps): upgrade TypeScript to 7 across the TypeScript workspaces by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6007\r\n* chore: version packages by @github-actions[bot] in https://github.com/modelcontextprotocol/servers/pull/6003\r\n* Release v2.10.0: merge v2/main into main by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6032\r\n\r\n## mcp-server-fetch 2026.12.25\r\n\r\n### What's Changed\r\n\r\n* chore(python): upgrade the MCP Python SDK to 2.4.0 and raise the floor to 3.11 by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6008\r\n* chore(python): upgrade the MCP Python SDK to 2.4.1 by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6029\r\n* chore: stamp Python CalVer versions for 2026.12.25 by @github-actions[bot] in https://github.com/modelcontextprotocol/servers/pull/6031\r\n* Release v2.10.0: merge v2/main into main by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6032\r\n\r\n## mcp-server-git 2026.12.25\r\n\r\n### What's Changed\r\n\r\n* fix(git): git_checkout never takes the name as a path by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6005\r\n* fix(git): end a merge, cherry-pick or revert in progress in git_reset by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6002\r\n* fix(git): refuse branch names git refuses in git_create_branch by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6001\r\n* chore(python): upgrade the MCP Python SDK to 2.4.0 and raise the floor to 3.11 by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6008\r\n* test(git): the string \"null\" reaches base_branch, contains and not_contains by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6004\r\n* fix(git): GHSA-wmqp-mjqx-wrvr by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6027\r\n* chore(python): upgrade the MCP Python SDK to 2.4.1 by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6029\r\n* chore: stamp Python CalVer versions for 2026.12.25 by @github-actions[bot] in https://github.com/modelcontextprotocol/servers/pull/6031\r\n* fix(git): GHSA-wmqp-mjqx-wrvr by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6033\r\n* Release v2.10.0: merge v2/main into main by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6032\r\n\r\n## mcp-server-time 2026.12.25\r\n\r\n### What's Changed\r\n\r\n* chore(python): upgrade the MCP Python SDK to 2.4.0 and raise the floor to 3.11 by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6008\r\n* chore(python): upgrade the MCP Python SDK to 2.4.1 by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6029\r\n* chore: stamp Python CalVer versions for 2026.12.25 by @github-actions[bot] in https://github.com/modelcontextprotocol/servers/pull/6031\r\n* Release v2.10.0: merge v2/main into main by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6032\r\n\r\n## Repository\r\n\r\n### What's Changed\r\n\r\n* chore(deps): upgrade the MCP TypeScript SDK Node.js adapter to 2.1.3 by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6010\r\n* ci(interface-diff): post PR comments with mcp-server-diff's comment action by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6028\r\n* chore(deps): override hono to ^4.13.26 (GHSA-fchq-xxfc-3c5m) by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6030\r\n\r\n**Full Changelog**: https://github.com/modelcontextprotocol/servers/compare/v2.9.0...v2.10.0\r\n\r\n## Known issue\r\n\r\n**`mcp-server-git` and `mcp-server-time` now need Python 3.11 or later** (#5989), because the MCP Python SDK 2.4 supports no older version. On Python 3.10, `pip` keeps installing the previous versions, which do not have this release's fixes. Upgrade Python, or run the server with `uvx`, which can fetch a suitable Python itself.\r\n\r\n## Thanks for helping us improve\r\n\r\nThis release addresses issues and vulnerabilities reported by these community members. Thank you for taking the time to report them:\r\n\r\n* @MicroMilo (#5972, #5973, #5974, #5975, #5976)\r\n* @a-aron (#5990)\r\n* @jaguar41k (#5970)\r\n* @MrNirmata (#5968)\r\n* @SamMorrowDrums (#6015)\r\n* @vali-mohammadi (#5977)\r\n* @wirsbf (GHSA-wmqp-mjqx-wrvr)\r\n",
+      "sourceExcerpt": "fix(everything): bind a 2025-era HTTP session to the principal that initialized it by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/5999 / fix(filesystem): work under Node's permission model by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6000",
+      "details": {
+        "schemaVersion": 1,
+        "mode": "rule",
+        "inputHash": "c9461fc47a83309a318c",
+        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
+        "change": "主な話題：安全性・権限管理、不具合修正、モデル対応。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
+        "before": "旧版の具体的な挙動は取得した本文だけでは確認できません。比較結果は未確認です。",
+        "after": "「MCP Servers v2.10.0：公式リリース」で案内された範囲が対象です。機能・提供条件は下の公式出典で照合してください。",
+        "workflow": "空の検証フォルダで、許可した操作と確認・拒否されるべき操作を一つずつ実行し、ダイアログと実行結果を比較する。対象は「MCP Servers v2.10.0：公式リリース」。この更新が必要な操作に影響するかを切り分けるための提案です。",
+        "steps": [
+          "現在の製品名・バージョン・ログイン方法を控え、公開データを使うテスト用フォルダを用意する。",
+          "空の検証フォルダで、許可した操作と確認・拒否されるべき操作を一つずつ実行し、ダイアログと実行結果を比較する。同じ入力・同じ依頼を保存する。",
+          "公式ノートの対象バージョンに切り替え、同じ依頼を再実行する。成功可否・手直し回数・出力差分を記録する。"
+        ],
+        "commands": [],
+        "benefit": "この作業で再現した場合に限り、やり直しや手動確認が減る可能性があります。速度・品質の改善率は測定していません。",
+        "environment": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
+        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
+        "community": {
+          "status": "none",
+          "checkedAt": "2026-12-26T02:02:01Z",
+          "searches": [
+            {
+              "platform": "GitHub",
+              "query": "repo:modelcontextprotocol/servers is:issue \"2.10.0\"",
+              "status": "not_found"
+            },
+            {
+              "platform": "X",
+              "status": "unavailable",
+              "reason": "X API未設定。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
+            },
+            {
+              "platform": "Reddit",
+              "status": "not_searched",
+              "reason": "Actionsには承認済みのReddit API接続がありません。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
+            }
+          ],
+          "sources": []
+        }
+      },
+      "sourcePublishedAt": "2026-12-25T23:44:00Z"
+    },
+    {
+      "id": "gh:nightly-labs/openbot:v0.96.5",
+      "date": "2026-12-26",
+      "product": "OpenBot",
+      "category": "連携・自動化",
+      "title": "OpenBot v0.96.5：公式リリース",
+      "score": 5,
+      "summary": "主な話題：モデル対応、エージェントの作業・設定。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
+      "why": "WindowsのAI専用PCでOpenBotとCodex/Claude/Geminiを動かす構成に影響する可能性が高い更新です。",
+      "try": "必ず重要な作業フォルダをバックアップし、公式ノートで更新手順と互換性を確認してください。",
+      "availability": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
+      "sourceUrl": "https://github.com/openbot-hub/openbot/releases/tag/v0.96.5",
+      "sourceName": "GitHub Releases",
+      "status": "自動収集",
+      "reviewed": false,
+      "channel": "stable",
+      "tags": [
+        "日本語暫定分類",
+        "OpenBot",
+        "自動収集"
+      ],
+      "auto": true,
+      "sourceText": "## What's Changed\n* Tell an agent when an app is not on for it by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/35171\n* Show a plain message when Cursor answers with a NonRetriableError by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/35159\n* Keep the AppImage when a Linux update cannot install by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/35195\n* Give the reason when Computer Use on a shared computer fails by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/35933\n* Continue a Pi task when a full chat leaves no room for a reply by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40375\n* Show the backup switch reason in the chat note by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/34366\n* Read the later answer to a dictated message aloud by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/35880\n* Make the bot name in the Telegram connect message a live mention by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/35924\n* Tell agents that their messages to teammates show as a closed row by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/35935\n* Tell agents to list memories for a requested cleanup by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/35948\n* Route channel messages on a member's model when the lead uses Muse by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40374\n* Transcribe Google Meet calls that play through audio elements by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40378\n* build(nix): install OpenBot 0.96.4 by @github-actions[bot] in https://github.com/openbot-hub/openbot/pull/40396\n* Close a workflow question when its step ends by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40382\n* Give Slack trigger files to the workflow agent step by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/35986\n* Let local scripts send texts of up to 100,000 characters by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40395\n* Wait for the reply of a background OpenCode turn after a step by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/35913\n* Ask where T3 Code runs when a second T3 Code account is added by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/36013\n* Repair a damaged copy of an attached file before the agent gets it by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/36299\n* Keep the key of the encrypted database copies in the production settings by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/40416\n* Keep the AppImage libraries out of the commands that agents run by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40411\n* End a Codex turn that never reports its start by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40420\n* Stop a stalled exit on Windows after 10 s by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/36060\n* Refuse a shared table UPDATE or DELETE with no WHERE clause by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40424\n* Leave a sleeping linked server out of new Gemini chats by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40426\n* Install the update when the browser data cannot be saved by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40422\n* Rewrite the agentic AI guide and retitle the errors guide by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/40428\n* Start a waiting message when the hold on its model ends by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40408\n* Keep the text of a quiet turn out of chat apps by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/36102\n* Let the review of a large pull request run for 75 minutes by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/40414\n* Tell an agent that its message to a busy teammate is saved by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40432\n* Stop the Copilot path card for an agent's own folders in Workspace only by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40435\n* Fill a saved login on pages that mask the password by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40444\n* Let an agent keep its own channel result in the channel by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40445\n* Start Gemini again by itself after a short network failure by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/36215\n* Tell agents that a chat app post cannot alert a channel by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40446\n* Open a Gemini chat again when it starts without OpenBot's tools by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40452\n* Keep an idle chat still while a run or activity group is open by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/37051\n* Tell agents that a Dashboard text card needs output by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40398\n* Say when a mail server cannot search instead of \"No mail matches\" by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40419\n* Clear the failed face when an agent moves off a model that hit its usage limit by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/35907\n* Show tool steps that run at the same time by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/36462\n* Stop giving agents the wrong controls for native windows on Linux by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40477\n* Keep the ticks when a to-do list is copied from a message by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40418\n* Move an agent off a Google account that Google disabled by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40459\n* Stop a Codex turn that the chat does not show by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40504\n* Keep OpenBot in the Gear Lever list after it starts by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40485\n* Run Proactivity checks of Gemini Orchestrator agents on Gemini 4 Neon by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40494\n* Stop the agent dock blinking when OpenBot gets focus on macOS by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40514\n* Say what to check when Chrome still does not connect by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40509\n* Label WhatsApp messages that arrive without their content by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40530\n* Tell agents that a browser element ref needs its revision by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40560\n* Let Workflow chat continue when its account is signed out by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40480\n* Give MCP access a public HTTPS address on every signed-in server by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40532\n* Start routines and Claude agents one at a time and skip finished channel tasks by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40498\n* Start GPT live voice directly at ChatGPT when openai_base_url is a gateway by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40570\n* Keep an agent's model when a transfer comes before the provider sign-in by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40520\n* Show why OpenCode Go refused a message by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40537\n* Run OpenBot tools without a card for a Mistral agent at Ask first by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40512\n* Try an unfinished Proactivity review of the primary agent again by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40488\n* Let a custom agent usage read end before the idle stop by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40600\n* Keep the last Gemini answer after background commands end by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40591\n* Keep an agent on the API key account that the user chose by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40605\n* Stop needless status checks after a Gemini session reload by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40612\n* Let a page save its sign-in before its browser tab closes by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40610\n* Delete an agent at once when its folder is still in use by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40572\n* Say why a provider download could not be installed on Linux and macOS by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40557\n* Keep a server's browser page responding on a slow connection by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40634\n* Do not ask for emoji reactions where they do not show by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40621\n* Count equal steps of one agent reply once in the loop guard by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40646\n* Give reminder requests to routines, not to Proactivity by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40593\n* Show when a workflow step failed again after Retry by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40627\n* Ignore blank optional filters when agents read Outlook mail and calendar by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40650\n* Show the open steps of a reply above it by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40549\n* Tell an agent why it cannot archive a thread by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40664\n* Show GitHub Copilot as not installed when only VS Code's launcher exists by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40668\n* Record the model of the latest turn in side threads and routines by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40659\n* Tell the finish check which model the agent used by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40665\n* Tell the agent how to open a GNOME menu that a click cannot reach by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40631\n* Show a joined-server download in the folder only when it is complete by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40670\n* Show an error when a provider sign-in link does not open by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40648\n* Tell people where to approve a site in their own Chrome by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40651\n* Stop repeated status replies while a routine of the agent waits by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40684\n* Tell the agent what the user changed on the credit approval card by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40688\n* Limit how long a start waits for the Gemini folder copy by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/40681\n* Save the end of a turn again when the first save fails by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40676\n* Wait before a Gemini session with no models opens again by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40707\n* Send WhatsApp posts to the number form that has the account by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40678\n* Ship Computer Use driver 0.84.1 so Chrome actions are fast on Windows by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40687\n* Say when Read aloud waits for the voice by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40700\n* release: prepare v0.96.5 by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/40713\n\n\n**Full Changelog**: https://github.com/openbot-hub/openbot/compare/v0.96.4...v0.96.5",
+      "sourceExcerpt": "Clear the failed face when an agent moves off a model that hit its usage limit by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/35907 / Stop giving agents the wrong controls for native windows on Linux by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40477",
+      "details": {
+        "schemaVersion": 1,
+        "mode": "rule",
+        "inputHash": "4bdd8a7ec3203de86f3b",
+        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
+        "change": "主な話題：モデル対応、エージェントの作業・設定。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
+        "before": "旧版の具体的な挙動は取得した本文だけでは確認できません。比較結果は未確認です。",
+        "after": "「OpenBot v0.96.5：公式リリース」で案内された範囲が対象です。機能・提供条件は下の公式出典で照合してください。",
+        "workflow": "AI作業用PCのテストフォルダで、画像素材一覧の作成からSNS投稿下書きの保存までを依頼する。対象は「OpenBot v0.96.5：公式リリース」。この更新が必要な操作に影響するかを切り分けるための提案です。",
+        "steps": [
+          "現在の製品名・バージョン・ログイン方法を控え、公開データを使うテスト用フォルダを用意する。",
+          "AI作業用PCのテストフォルダで、画像素材一覧の作成からSNS投稿下書きの保存までを依頼する。同じ入力・同じ依頼を保存する。",
+          "公式ノートの対象バージョンに切り替え、同じ依頼を再実行する。成功可否・手直し回数・出力差分を記録する。"
+        ],
+        "commands": [],
+        "benefit": "この作業で再現した場合に限り、やり直しや手動確認が減る可能性があります。速度・品質の改善率は測定していません。",
+        "environment": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
+        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
+        "community": {
+          "status": "none",
+          "checkedAt": "2026-12-26T02:02:01Z",
+          "searches": [
+            {
+              "platform": "GitHub",
+              "query": "repo:nightly-labs/openbot is:issue \"0.96.5\"",
+              "status": "unavailable",
+              "reason": "HTTPError"
+            },
+            {
+              "platform": "X",
+              "status": "unavailable",
+              "reason": "X API未設定。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
+            },
+            {
+              "platform": "Reddit",
+              "status": "not_searched",
+              "reason": "Actionsには承認済みのReddit API接続がありません。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
+            }
+          ],
+          "sources": []
+        }
+      },
+      "sourcePublishedAt": "2026-12-25T16:51:13Z"
+    },
+    {
+      "id": "gh:stablyai/orca:v1.4.323",
+      "date": "2026-12-26",
+      "product": "Orca",
+      "category": "連携・自動化",
+      "title": "Orca v1.4.323：公式リリース",
+      "score": 5,
+      "summary": "主な話題：モデル対応、エージェントの作業・設定。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
+      "why": "AIエージェント・画像生成・開発・制作への応用が考えられますが、環境とプランで利用可否が異なります。",
+      "try": "公式ページで利用プランと提供地域を確認し、現在の作業から小さな検証タスクを一つ選んでください。",
+      "availability": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
+      "sourceUrl": "https://github.com/stablyai/orca/releases/tag/v1.4.323",
+      "sourceName": "GitHub Releases",
+      "status": "自動収集",
+      "reviewed": false,
+      "channel": "stable",
+      "tags": [
+        "日本語暫定分類",
+        "Orca",
+        "自動収集"
+      ],
+      "auto": true,
+      "sourceText": "## Pinned bots, clearer “Needs You” badges, Claude subagent tracking\n\nPin your favorite bots, see which ones need you and track Claude subagents in ultramode. Codex chats with large images scroll more smoothly, and remote terminals open faster when the server is busy.\n\n> 💡 **Tip** — Press **⌘⇧T** on Mac or **Ctrl+Shift+T** on Windows and Linux to reopen a closed chat.\n>\n> **Missing Claude Opus 5.6?** Run `claude update` in a terminal.\n\n### New in this release\n\n#### Bots and Activity\n\n- **Pin your favorites.** Choose **Pin** from a bot, group chat or folder menu in the main window, then drag to reorder your pins.\n- **See who needs you.** Orange badges count pending requests in Bots. Click a folder’s number to review a request without expanding it.\n- **Organize new bots.** Create a bot directly inside a folder.\n- **Catch up in Unreads.** Newest notifications appear first. The one you’re reading stays visible, and the count drops unless you still need to act.\n\n#### Claude and chat\n\n- **Drill down into subagents in Claude Chat.** Open a subagent to see its instructions, steps and answer. In ultramode, track each subagent’s progress as it works.\n- **Keep the question in view.** When you’re writing a long answer in chat, expand the question to reread it without losing your place.\n- **Search collapsed messages.** Find expands the part of the conversation that contains the next match.\n\n#### Performance\n\n- **Smoother scrolling in Codex chats.** Large screenshots now load in the background so you can keep scrolling.\n- **Faster remote terminals.** When you switch workspaces, the terminal can open without waiting for slow Git operations to finish.\n\n#### GitHub and workspaces\n\n- **Review large pull requests.** See line counts and leave comments on any file in the list.\n- **Clone from GitHub.** Paste a repository’s page URL to clone it.\n- **Workspace removal.** Before you delete a Git workspace, Orca checks for edits to tracked files that Git can leave out of its status report.\n- **WSL.** Worktrees outside the project folder stay visible on the WSL host after a move.\n\n#### Mobile and emulators\n\n- **Send commands from your phone.** The default terminal toolbar includes **Enter**. This arrives over the air when you update Orca on your computer.\n- **Pin favorites on your phone.** Press and hold a bot, group chat or folder on Home to pin it on that phone. This requires a mobile app update.\n- **Try files in an emulator.** Drop files onto the emulator pane. In iOS Simulator, use **Keyboard** to show or hide the software keyboard.\n\n**Coming up** — We’re simplifying the interface for starting a quick thread.\n\n### Other fixes\n\n- **Remote browsing.** Find text on a browser tab streamed from a supported headless server.\n- **Agent hooks.** User hooks run again in Codex saved accounts and Antigravity API/business chats, and Claude hooks no longer block Cursor tools on Windows.\n\n### Recent releases\n\n**[v1.4.322](https://github.com/stablyai/orca/releases/tag/v1.4.322)**\n\n- Drag tabs, bots and workspaces between compatible Orca windows.\n- Reopen a closed chat with **⌘⇧T** on Mac or **Ctrl+Shift+T** on Windows and Linux.\n- Choose Muse Code for chats and bots.\n\n**[v1.4.321](https://github.com/stablyai/orca/releases/tag/v1.4.321)**\n\n- Close several bot side chats with one command.\n- Reopen a side chat with its history intact.\n- See each worker’s agent logo in the sidebar.\n\n## What's Changed\n\n### Bots, pins & Activity\n\nPin frequent conversations and review requests from the sidebar or Activity.\n\n- Show pending requests on Bots sidebar rows @AmethystLiang #81922\n- Keep the selected notification visible under Unreads @AmethystLiang #82135\n- Parse full-width colon after fact dates @jimmyallinai #81923\n- Hold a question's unanswered notice while another bot works on it @nwparker #82218\n- Update eligibility checks for bot sharing @nwparker #81974\n- Keep setup dialog and access picker actions reachable in short windows @oreo234 #81895\n- Read automations once per bot item list view @nwparker #82001\n- Ask before adding a Discord server that connected while setup was closed @nwparker #81958\n- Create bots directly in a folder @AmethystLiang #81909\n- Remove toast when pinning items in the Bots sidebar @orca-remote-automation[bot] #81950\n- Point bots and the CLI to --environment for remote repo list and worktree ps @liehaoli #81886\n- Recheck bot pins before saving a delayed folder drop @AmethystLiang #81799\n- Keep Unreads in reverse chronological order @AmethystLiang 71b4457\n- Show a group's newest posts when a reply notification is clicked @AmethystLiang #81768\n- Open the current Home Chat from an item whose Home Chat was replaced @colin66611 #77031\n- Skip Claude memory scans when settings opt in @nwparker #81797\n- Hide read bot questions from Unreads after dismissal @AmethystLiang #81737\n- Stop long inherited tool names from overlapping in narrow panels @nwparker #81757\n- Keep a viewer on the Home Chat when it is replaced @impinethanku #81493\n- Keep Claude bots to Orca's memory unless Claude's own is in use @zhoujie0420 #72280\n- Skip empty handover expansions when worker reports settle @nwparker #81686\n- Pin bots, group chats and folders in the main sidebar @AmethystLiang #81647\n- Keep the inbox toolbar readable in a narrow sidebar @AmethystLiang #80080\n- Carry open handoffs and questions to a new Home Chat @nwparker #81506\n- Remember a group's Everywhere choice in Items and show it @nwparker #81456\n- Group main-process bot files into feature folders @nwparker #81271\n- Say when an app's sign-in server is on a private address @nwparker #81495\n- Remove read agent replies from Unreads @AmethystLiang #81444\n- Show an open question in the chat again after a restart @RickyYii #79803\n- Stop a narrow item page from scrolling sideways @Jinwoo-H #81318\n- Let a chat carry on with an item it is doing itself @nwparker #81442\n- Build continued answers without rescanning every earlier turn @nwparker #81447\n- Give the bell a distinct working mark @P-r-e-m-i-u-m #53339\n- Always show tooltip on Unreads toolbar toggle @orca-remote-automation[bot] #81390\n- Show a skeleton while an item's Activity loads @brennanb2025 #81304\n- Stop restoring a stale inbox row after its chat closes @AmethystLiang #81298\n- Restore repeatable --ask and --recommended in built-in rules @brennanb2025 #81234\n- Keep mentions inside longer code fences from waking bots @MARKST-47 #81201\n- Scale header status dropdown icons to 12px with unified stroke @orca-remote-automation[bot] #81245\n- Refuse a tool sign-in up front on a computer with no system keyring @sibrash4 #48190\n- Refuse bot deletion from agent callers @nwparker #81191\n- Keep the bot drop cue visible after a clipped folder @AmethystLiang #74914\n- Save new group seat permissions once per roster update @nwparker #75764\n- Tell the chat when a question has to be answered in Orca @RickyYii #79815\n- Drop a bot item's comment queue once it is empty @nwparker #79048\n- Read group seats once, and only when a bot follows the permission default @nwparker #75763\n- Recheck a ready bot offer's agent when the card is looked at again @nwparker #80733\n- Split the folder dialog, tool editor and quick reply rows @nwparker #81068\n- Put back every line a memory Forget took out on Undo @nwparker #81023\n- Load the orchestration database before the first group call on a fresh host @nwparker #81007\n- Route owner=@​Name to the named bot in group chats @nwparker #81045\n- Say where the owner post goes when several chat apps are paired @nwparker #80988\n- Say when the skill index leaves out skills used by name @nwparker #80951\n- Keep a Codex turn visible after Orca and its terminals are killed @nwparker #80968\n- Keep the running plan step visible in Lark and Telegram @nwparker #80913\n- Ignore mentions in indented code in group chats @MARKST-47 #78710\n- Show older phones a sentence when a shared bot link fails to open @nwparker #80860\n- Stop reading the Orca profile from disk on every bot item write @nwparker #80863\n- Stop clipping the caret in the New bot Watches, Does and Reports fields @belastrittmatter #80810\n- Count reads of files with non-English names as reads @socaseinpoint #80791\n- Ignore group mentions inside double-backtick code spans @MARKST-47 #78687\n- Refuse posts from look-around runs in the connector RPC guards @LinkDashSaber #78662\n- Close a settled side chat that was loaded after a restart @tang-ontheway #80595\n- Add a use case for coordinating a feature across repos @r1cardoPereira #80635\n- Keep focus on the next surviving item in a long Items list @nwparker #80681\n- Open item links to agents outside the group, and show the item at once @nwparker #80680\n- Tell screen readers when Backspace selects Replying to @nwparker #80682\n- Keep Discord setup's reopen tracking to fresh servers and early invites @nwparker #80676\n- Cap avatar keys kept for older paired hosts @nwparker #80673\n- Keep item links when the first item is written during the first number read @nwparker #80649\n- Name the item when an agent's item link has no words @nwparker #80648\n- Tell Home Chat about work handed over after an unread notice @nwparker #80273\n- Follow a tool server's 307 or 308 on its own origin @nwparker #80417\n- Keep a teammate's own bot handoff theirs @nwparker #80251\n- Keep a Codex bot's agent for the first message after a restart @nwparker #80193\n- Follow shared hosts without rerendering unrelated tabs @nwparker #80191\n- Retell context a withdrawn send or an imported compaction lost @nwparker #80114\n- Group renderer bot files into feature folders @nwparker #80154\n- Only the Home Chat changes a bot's default model and effort @neutronai-code #79226\n- Send a rename and rule changes again after a chat is compacted @nwparker #80105\n- Check only the asked share when resolving a shared bot's host @nwparker #80141\n- Keep new memory facts that only share a date, source or wording with a removed one @xiaoyuCR7 #78102\n- Match saved homes to loaded folders in one pass @nwparker #80094\n- Run a bot automation's precheck with the bot's identity @baotran01 #73339\n\n### Chat & workflows\n\nFollow workflow phases, inspect individual agents and answer questions in chat.\n\n- Record how long chats and workspaces take to open @brennanb2025 #81401\n- Do not measure a chat visual while its frame is 0px wide @nwparker #82105\n- Stop wrapping the space between list items while words fade in @nwparker #82138\n- Match pending sends from the last known message @nwparker #82121\n- Make worker mail badges say only what is known about the worker @nwparker #81942\n- Reuse completed turn times as replies arrive @nwparker #82093\n- Stop parsing previews twice when they have no images @nwparker #82062\n- Add responsive question context overlay for long answers @orca-remote-automation[bot] #81772\n- Draw Mermaid blocks whose label has capitals @AmethystLiang #81885\n- Show a background command from its launching tool call when the exact read has none @Jackzigen #81843\n- Hand off the conversation, not a metadata or compressed file @RickyYii #81581\n- Highlight sent desktop bot mentions with accessible accent tokens @orca-remote-automation[bot] #81754\n- Restyle chat question card @orca-remote-automation[bot] #81846\n- Put primary Annotate before Copy in chat image gallery @orca-remote-automation[bot] #81839\n- Stop reading a switch held by background tasks as working @nwparker #81848\n- Pause clipped Worker Dock elapsed subscriptions @nwparker #81836\n- Skip unchanged Claude replay ownership checks @nwparker #81820\n- Share macOS account discovery off the main thread @AmethystLiang #81818\n- Keep finished subagents and workflows reachable as \"N done\" @nwparker #81794\n- Group workflow agents once per progress projection @nwparker #81807\n- Subscribe to the pane fields the conversation displays @nwparker #81767\n- Load models for project folders whose name ends in a space @bbingz #81629\n- Put the message permission prompt on one line @AmethystLiang #81753\n- Open rail search at the reader positio",
+      "sourceExcerpt": "Reject Windows branch prefixes with a trailing dot in any segment @0718lol #80586 / Agent hooks.** User hooks run again in Codex saved accounts and Antigravity API/business chats, and Claude hooks no longer block Cursor tools on Windows.",
+      "details": {
+        "schemaVersion": 1,
+        "mode": "rule",
+        "inputHash": "e5a5f7fa053aa1d2fe8f",
+        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
+        "change": "主な話題：モデル対応、エージェントの作業・設定。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
+        "before": "旧版の具体的な挙動は取得した本文だけでは確認できません。比較結果は未確認です。",
+        "after": "「Orca v1.4.323：公式リリース」で案内された範囲が対象です。機能・提供条件は下の公式出典で照合してください。",
+        "workflow": "公開記事3件からSNS投稿の下書きと出典表を作り、事実と提案が混ざらないか確かめる。対象は「Orca v1.4.323：公式リリース」。この更新が必要な操作に影響するかを切り分けるための提案です。",
+        "steps": [
+          "現在の製品名・バージョン・ログイン方法を控え、公開データを使うテスト用フォルダを用意する。",
+          "公開記事3件からSNS投稿の下書きと出典表を作り、事実と提案が混ざらないか確かめる。同じ入力・同じ依頼を保存する。",
+          "公式ノートの対象バージョンに切り替え、同じ依頼を再実行する。成功可否・手直し回数・出力差分を記録する。"
+        ],
+        "commands": [],
+        "benefit": "この作業で再現した場合に限り、やり直しや手動確認が減る可能性があります。速度・品質の改善率は測定していません。",
+        "environment": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
+        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
+        "community": {
+          "status": "candidates",
+          "checkedAt": "2026-12-26T02:02:01Z",
+          "searches": [
+            {
+              "platform": "GitHub",
+              "query": "repo:stablyai/orca is:issue \"1.4.323\"",
+              "status": "found"
+            },
+            {
+              "platform": "X",
+              "status": "unavailable",
+              "reason": "X API未設定。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
+            },
+            {
+              "platform": "Reddit",
+              "status": "not_searched",
+              "reason": "Actionsには承認済みのReddit API接続がありません。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://github.com/stablyai/orca/issues/83376",
+              "title": "[Bug]: Orchestration mail is still typed into a Claude Code question when a narrow pane wraps its footer",
+              "publishedAt": "2026-12-26T01:28:29Z",
+              "platform": "GitHub",
+              "kind": "user_report",
+              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
+              "summary": "利用者の投稿（原文タイトル）：[Bug]: Orchestration mail is still typed into a Claude Code question when a narrow pane wraps its footer",
+              "excerpt": "### Where were you using Orca? Mobile app ### Operating system iOS ### Remote host operating system macOS ### Orca version v1.4.322 ### Details **Short summary** On a phone-width pane, an orchestration notice is typed into the free-text row",
+              "verified": false
+            },
+            {
+              "url": "https://github.com/stablyai/orca/issues/83349",
+              "title": "[Bug]: Windows auto-update from elevated to non-elevated leaves kept-relay chats stuck on agent_kept_running_unreachable",
+              "publishedAt": "2026-12-26T01:12:39Z",
+              "platform": "GitHub",
+              "kind": "user_report",
+              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
+              "summary": "利用者の投稿（原文タイトル）：[Bug]: Windows auto-update from elevated to non-elevated leaves kept-relay chats stuck on agent_kept_running_unreachable",
+              "excerpt": "### Where were you using Orca? Desktop only ### Operating system Windows ### Orca version v1.4.323 (auto-updated from v1.4.322) ### Details **Short summary:** On Windows, when Orca runs as Administrator before an auto-update and relaunches ",
+              "verified": false
+            },
+            {
+              "url": "https://github.com/stablyai/orca/issues/83296",
+              "title": "Codex \"Viewed image\" thumbnail shows \"Preview unavailable\" for SMB mapped drives and UNC paths on Windows",
+              "publishedAt": "2026-12-26T00:38:49Z",
+              "platform": "GitHub",
+              "kind": "user_report",
+              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
+              "summary": "利用者の投稿（原文タイトル）：Codex \"Viewed image\" thumbnail shows \"Preview unavailable\" for SMB mapped drives and UNC paths on Windows",
+              "excerpt": "**Environment** - OS: Windows - Orca version: 1.4.323 - Agent: Codex (structured chat) **Bug Description** When Codex calls `view_image` on an image stored on a Windows SMB mapped network drive (e.g., `Z:\\...`) or an SMB UNC path (e.g., `\\\\",
+              "verified": false
+            },
+            {
+              "url": "https://github.com/stablyai/orca/issues/82896",
+              "title": "[Bug]: Mobile Sessions > Workspaces ignores the desktop's manual project order, and projects can't be reordered on the phone",
+              "publishedAt": "2026-12-25T19:26:21Z",
+              "platform": "GitHub",
+              "kind": "user_report",
+              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
+              "summary": "利用者の投稿（原文タイトル）：[Bug]: Mobile Sessions > Workspaces ignores the desktop's manual project order, and projects can't be reordered on the phone",
+              "excerpt": "### Where were you using Orca? Mobile app ### Operating system iOS ### Remote host operating system Linux ### Orca version mac 1.4.323, ios 0.0.82, server 1.4.323 ### Details The new Sessions > Workspaces view on iOS doesn't follow my manua",
+              "verified": false
+            }
+          ]
+        }
+      },
+      "sourcePublishedAt": "2026-12-25T17:04:15Z"
+    },
+    {
+      "id": "watch:e4b1ccebad49a326c3",
+      "date": "2026-12-26",
+      "product": "Anthropic ニュース",
+      "category": "連携・自動化",
+      "title": "公式ページに変更を検知：Anthropic ニュース",
+      "score": 2,
+      "summary": "公開ページの本文が前回取得時と変わりました。新しいリリースとは限りません。内容の確認が必要です。",
+      "why": "普段使っているツールに変更があった可能性があります。ただし内容は未確認なので導入判断は保留してください。",
+      "try": "リンク先で新着日付と変更点を確認してください。重要な場合は手動で編集済みの情報に更新します。",
+      "availability": "更新検知のみ。新機能やプラン対応は確認できていません。",
+      "sourceUrl": "https://www.anthropic.com/news",
+      "sourceName": "公式ページ監視",
+      "status": "要確認",
+      "reviewed": false,
+      "channel": "stable",
+      "tags": [
+        "要確認",
+        "変更監視"
+      ],
+      "auto": true,
+      "sourceText": "公開ページの本文が前回取得時と変わりました。新しいリリースとは限りません。内容の確認が必要です。",
+      "details": {
+        "schemaVersion": 1,
+        "mode": "rule",
+        "inputHash": "c81d9b32114558bd95b3",
+        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
+        "change": "公式ページの本文ハッシュが変化しました。リリースを確認したものではありません。",
+        "before": "以前の本文ハッシュを保存していました。",
+        "after": "本文の差分内容・公開日・新機能は未確認です。",
+        "workflow": "Antigravity等の公式Changelogを開き、記載された日付とバージョンを確認する。リリースが確認できるまでは導入判断を保留します。",
+        "steps": [
+          "公式出典の最新日付とバージョンを読む。",
+          "新機能・不具合修正・レイアウト変更のどれかを見分け、リリース本文があれば編集済み情報を追加する。"
+        ],
+        "commands": [],
+        "benefit": "ページの変更を見落としにくくします。新機能が使えることの証明にはなりません。",
+        "environment": "更新検知のみ。新機能やプラン対応は確認できていません。",
+        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
+        "community": {
+          "status": "not_searched",
+          "checkedAt": null,
+          "searches": [],
+          "sources": []
+        }
+      }
+    },
+    {
+      "id": "watch:4958a785a668598b5f",
+      "date": "2026-12-26",
+      "product": "Antigravity 公式 Changelog",
+      "category": "連携・自動化",
+      "title": "公式ページに変更を検知：Antigravity 公式 Changelog",
+      "score": 2,
+      "summary": "公開ページの本文が前回取得時と変わりました。新しいリリースとは限りません。内容の確認が必要です。",
+      "why": "普段使っているツールに変更があった可能性があります。ただし内容は未確認なので導入判断は保留してください。",
+      "try": "リンク先で新着日付と変更点を確認してください。重要な場合は手動で編集済みの情報に更新します。",
+      "availability": "更新検知のみ。新機能やプラン対応は確認できていません。",
+      "sourceUrl": "https://antigravity.google/docs/changelog",
+      "sourceName": "公式ページ監視",
+      "status": "要確認",
+      "reviewed": false,
+      "channel": "stable",
+      "tags": [
+        "要確認",
+        "変更監視"
+      ],
+      "auto": true,
+      "sourceText": "公開ページの本文が前回取得時と変わりました。新しいリリースとは限りません。内容の確認が必要です。",
+      "details": {
+        "schemaVersion": 1,
+        "mode": "rule",
+        "inputHash": "2dcba4d2e9d8a0b06bc9",
+        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
+        "change": "公式ページの本文ハッシュが変化しました。リリースを確認したものではありません。",
+        "before": "以前の本文ハッシュを保存していました。",
+        "after": "本文の差分内容・公開日・新機能は未確認です。",
+        "workflow": "Antigravity等の公式Changelogを開き、記載された日付とバージョンを確認する。リリースが確認できるまでは導入判断を保留します。",
+        "steps": [
+          "公式出典の最新日付とバージョンを読む。",
+          "新機能・不具合修正・レイアウト変更のどれかを見分け、リリース本文があれば編集済み情報を追加する。"
+        ],
+        "commands": [],
+        "benefit": "ページの変更を見落としにくくします。新機能が使えることの証明にはなりません。",
+        "environment": "更新検知のみ。新機能やプラン対応は確認できていません。",
+        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
+        "community": {
+          "status": "not_searched",
+          "checkedAt": null,
+          "searches": [],
+          "sources": []
+        }
+      }
+    },
+    {
+      "id": "watch:80086067e72c84897f",
+      "date": "2026-12-26",
+      "product": "OpenBot Changelog",
+      "category": "連携・自動化",
+      "title": "公式ページに変更を検知：OpenBot Changelog",
+      "score": 2,
+      "summary": "公開ページの本文が前回取得時と変わりました。新しいリリースとは限りません。内容の確認が必要です。",
+      "why": "普段使っているツールに変更があった可能性があります。ただし内容は未確認なので導入判断は保留してください。",
+      "try": "リンク先で新着日付と変更点を確認してください。重要な場合は手動で編集済みの情報に更新します。",
+      "availability": "更新検知のみ。新機能やプラン対応は確認できていません。",
+      "sourceUrl": "https://openbot.run/changelog",
+      "sourceName": "公式ページ監視",
+      "status": "要確認",
+      "reviewed": false,
+      "channel": "stable",
+      "tags": [
+        "要確認",
+        "変更監視"
+      ],
+      "auto": true,
+      "sourceText": "公開ページの本文が前回取得時と変わりました。新しいリリースとは限りません。内容の確認が必要です。",
+      "details": {
+        "schemaVersion": 1,
+        "mode": "rule",
+        "inputHash": "d72398978ccc3c3e9576",
+        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
+        "change": "公式ページの本文ハッシュが変化しました。リリースを確認したものではありません。",
+        "before": "以前の本文ハッシュを保存していました。",
+        "after": "本文の差分内容・公開日・新機能は未確認です。",
+        "workflow": "Antigravity等の公式Changelogを開き、記載された日付とバージョンを確認する。リリースが確認できるまでは導入判断を保留します。",
+        "steps": [
+          "公式出典の最新日付とバージョンを読む。",
+          "新機能・不具合修正・レイアウト変更のどれかを見分け、リリース本文があれば編集済み情報を追加する。"
+        ],
+        "commands": [],
+        "benefit": "ページの変更を見落としにくくします。新機能が使えることの証明にはなりません。",
+        "environment": "更新検知のみ。新機能やプラン対応は確認できていません。",
+        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
+        "community": {
+          "status": "not_searched",
+          "checkedAt": null,
+          "searches": [],
+          "sources": []
+        }
+      }
+    },
     {
       "id": "gh:nightly-labs/openbot:v0.96.3",
       "date": "2026-12-25",
@@ -305,6 +693,74 @@
         }
       },
       "sourcePublishedAt": "2026-12-24T20:49:16Z"
+    },
+    {
+      "id": "gh:nightly-labs/openbot:v0.96.4",
+      "date": "2026-12-25",
+      "product": "OpenBot",
+      "category": "連携・自動化",
+      "title": "OpenBot v0.96.4：公式リリース",
+      "score": 5,
+      "summary": "主な話題：エージェントの作業・設定。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
+      "why": "WindowsのAI専用PCでOpenBotとCodex/Claude/Geminiを動かす構成に影響する可能性が高い更新です。",
+      "try": "必ず重要な作業フォルダをバックアップし、公式ノートで更新手順と互換性を確認してください。",
+      "availability": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
+      "sourceUrl": "https://github.com/openbot-hub/openbot/releases/tag/v0.96.4",
+      "sourceName": "GitHub Releases",
+      "status": "自動収集",
+      "reviewed": false,
+      "channel": "stable",
+      "tags": [
+        "日本語暫定分類",
+        "OpenBot",
+        "自動収集"
+      ],
+      "auto": true,
+      "sourceText": "## What's Changed\n* Make the tests and CI faster by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/39960\n* Stop Gemini chats from waiting for an MCP server that never answers by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40044\n* Use your own chat color for your bubbles in an agent chat by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40023\n* Check Not installed providers again when OpenBot gets focus by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/31563\n* Say what to do when Codex live voice does not start in time by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/31500\n* Show the provider's reason when a long refusal does not fit in the chat by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/39970\n* Show Working when an agent works on a message at its usage limit by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/31669\n* Tell the agent that a Mac press with AX error -25204 or -25205 may have worked by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/31667\n* Let Gemini run commands when the Windows user folder contains \"!\" by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40055\n* Say in openbot status that the owner removed the server by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40051\n* Keep Claude background subagents when an agent goes back after a usage limit by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/31534\n* Tell the agent that a Windows click was sent when its popup is not confirmed by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40053\n* Keep the profile effort of Claude agents when the user's Claude Code settings set an effort by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/32918\n* Do not count computer sleep as Pi silence by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40073\n* Finish the hidden restart notice when the server reconnects by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/31595\n* Show the Claude API address of an account and point its billing error to another account by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/31715\n* Name no example language in the live voice instructions by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40060\n* Say that a chat-app answer was not posted, not that the request failed by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33164\n* Show the password card when an agent does not name a saved login by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33276\n* Save backup model usage under the backup model after a failover by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33337\n* Show agents that a task still works when they read its history by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40095\n* Stop sign-in pages from opening the Windows passkey window by themselves by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40088\n* Reuse identical imported skills and rename different copies by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/31601\n* Show a routine run as failed when a linked agent failed by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40072\n* Keep the email setup fields when you leave the Email page by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33290\n* Show the Connect step while the web app connects again by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33336\n* Show a plain message when OpenCode Go closes the connection by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33426\n* Refuse a workflow step failure report that says nothing failed by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33460\n* Let a stopped site activation clear after 90 seconds by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33458\n* Settle a routine run that a busy database refused by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40119\n* Show the real efforts of OpenCode models when OpenCode answers slowly by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/32978\n* Ask before the web app trusts a changed server identity by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33390\n* Start a new session when a custom agent refuses its old one as history-only by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33398\n* Refuse answer fields on a manual workflow trigger by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33549\n* Send the reasoning effort per request to custom Azure endpoints on OpenCode by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33514\n* Give the full picture from a right-click on a chat picture in the web app by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40121\n* End a quiet routine run when its no-update call is text by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40124\n* Read saved Codex chats one at a time after ChatGPT starts again by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40127\n* Show an estimated context size for OpenCode 1 chats with an unknown window by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40087\n* Say why OpenBot refused a feedback comment by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40115\n* Name each MCP app in the \"MCP server not started\" alert by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33550\n* Open safe file types outside the workspace with Open file externally by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33588\n* Stop adding skipped runs to routines of archived channels by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/36057\n* Keep notifications off Retry in the reconnect bar by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40128\n* Send a channel result to the agent that sent the work first by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33509\n* Drop the stored data of an unfinished MCP sign-in by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33544\n* Name the process limit when a browser page cannot start by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33658\n* Let an agent make a WhatsApp place read only after the owner approves by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33656\n* Let agents type in X11 apps that hold the keyboard by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40146\n* Explain a missing or bad npm certificate file when a Marketplace app connects by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33652\n* Tell Muse agents to load hidden OpenBot tools by name by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33688\n* Say which efforts a Pi custom model needs when its endpoint refuses by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40144\n* Tell the agent when another window covers the Mac window it activated by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40159\n* Move a pooled agent to the next account when its account has no credits by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33655\n* Show plain text for a 403 with no readable reason at the live voice start by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33675\n* Tell the agent why a card did not show when the disk is full by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33722\n* Say that Kimi needs Git for Windows when it does not start by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40145\n* Drop a next-message suggestion in a script that the chat does not use by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33691\n* Show a clear error when Linux refuses a provider's program file by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33698\n* Name the repository mismatch in the GitHub output error by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33710\n* Read the HTML part of an email when its text part is a stub by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33676\n* Start a new line at a <br> tag in a chat table cell by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40160\n* Update an open Marketplace when an agent changes an MCP app by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33646\n* Draw a new screen area when a drag starts inside the selection by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33703\n* Do not count channel work from agents as a person's message for a turn slot by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40175\n* Count the agents that the server made in the web import result by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33766\n* Read the MCP sign-in states again after a connection test by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33787\n* Skip umask in the shell progress label by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33806\n* Explain that an agent cannot turn a folder skill on or off by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/8192\n* Say why the mail server refused an email send by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33697\n* Show a plain message when a model service refuses a Pi request by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33728\n* Say when a skill revision does not reach the agent's own folder by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33777\n* Start a new Codex session when the saved rollout is empty on resume by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33797\n* Tell the agent how to use a Mac control that an app wrongly reports as disabled by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40174\n* Keep dotted times and abbreviations whole in read aloud by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40218\n* Do not mark Codex skills as not available when the Codex home has them by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33819\n* Name a published server version in the 0.91 What's New notice by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33894\n* Hide tool-only OpenRouter models and explain a refused chat summary by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33761\n* Show a Cursor reply as the answer when a step after it never finishes by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33820\n* Stop the trace bar shimmer when reduced motion is on by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33906\n* Keep the frame rate of hidden browser tabs that an agent turn uses by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40233\n* Refuse background passkey creation at once in the OpenBot browser by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40236\n* Download provider tools through the computer's proxy settings by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/8123\n* Show why your message waits on a joined server by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40209\n* Keep the cursor after the space when macOS corrects a word by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/7984\n* Show the speeds of the agent's own account in the speed menu by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40210\n* Show the language tip in the voice conversation by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33844\n* Keep the words that a Codex live voice call did not send by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40167\n* Explain why Workspace only blocks Qoder from saving a session by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/34501\n* Stop multiline typing in xterm.js terminals on shared Chrome tabs by @Sniezka1927 in https://github.com/openbot-hub/o",
+      "sourceExcerpt": "Tell the agent that a Windows click was sent when its popup is not confirmed by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/40053 / Start a new session when a custom agent refuses its old one as history-only by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/33398",
+      "details": {
+        "schemaVersion": 1,
+        "mode": "rule",
+        "inputHash": "8956a7654f760415460d",
+        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
+        "change": "主な話題：エージェントの作業・設定。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
+        "before": "旧版の具体的な挙動は取得した本文だけでは確認できません。比較結果は未確認です。",
+        "after": "「OpenBot v0.96.4：公式リリース」で案内された範囲が対象です。機能・提供条件は下の公式出典で照合してください。",
+        "workflow": "検証用リポジトリで作業を中断・再開し、作業フォルダと直前の依頼が保持されるかを確認する。対象は「OpenBot v0.96.4：公式リリース」。この更新が必要な操作に影響するかを切り分けるための提案です。",
+        "steps": [
+          "現在の製品名・バージョン・ログイン方法を控え、公開データを使うテスト用フォルダを用意する。",
+          "検証用リポジトリで作業を中断・再開し、作業フォルダと直前の依頼が保持されるかを確認する。同じ入力・同じ依頼を保存する。",
+          "公式ノートの対象バージョンに切り替え、同じ依頼を再実行する。成功可否・手直し回数・出力差分を記録する。"
+        ],
+        "commands": [],
+        "benefit": "この作業で再現した場合に限り、やり直しや手動確認が減る可能性があります。速度・品質の改善率は測定していません。",
+        "environment": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
+        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
+        "community": {
+          "status": "none",
+          "checkedAt": "2026-12-26T02:02:02Z",
+          "searches": [
+            {
+              "platform": "GitHub",
+              "query": "repo:nightly-labs/openbot is:issue \"0.96.4\"",
+              "status": "unavailable",
+              "reason": "HTTPError"
+            },
+            {
+              "platform": "X",
+              "status": "unavailable",
+              "reason": "X API未設定。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
+            },
+            {
+              "platform": "Reddit",
+              "status": "not_searched",
+              "reason": "Actionsには承認済みのReddit API接続がありません。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
+            }
+          ],
+          "sources": []
+        }
+      },
+      "sourcePublishedAt": "2026-12-25T09:37:51Z"
     },
     {
       "id": "watch:42bd38dec0e2436246",
@@ -1626,9 +2082,25 @@
         "environment": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
         "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
         "community": {
-          "status": "not_searched",
-          "checkedAt": null,
-          "searches": [],
+          "status": "none",
+          "checkedAt": "2026-12-26T02:02:02Z",
+          "searches": [
+            {
+              "platform": "GitHub",
+              "status": "not_applicable",
+              "reason": "対象リポジトリまたは正確な版が未特定"
+            },
+            {
+              "platform": "X",
+              "status": "unavailable",
+              "reason": "X API未設定。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
+            },
+            {
+              "platform": "Reddit",
+              "status": "not_searched",
+              "reason": "Actionsには承認済みのReddit API接続がありません。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
+            }
+          ],
           "sources": []
         }
       }
@@ -20667,592 +21139,6 @@
         }
       },
       "sourcePublishedAt": "2026-11-21T17:57:28Z"
-    },
-    {
-      "id": "watch:50feed58c95671a1dd",
-      "date": "2026-11-22",
-      "product": "Anthropic ニュース",
-      "category": "連携・自動化",
-      "title": "公式ページに変更を検知：Anthropic ニュース",
-      "score": 2,
-      "summary": "公開ページの本文が前回取得時と変わりました。新しいリリースとは限りません。内容の確認が必要です。",
-      "why": "普段使っているツールに変更があった可能性があります。ただし内容は未確認なので導入判断は保留してください。",
-      "try": "リンク先で新着日付と変更点を確認してください。重要な場合は手動で編集済みの情報に更新します。",
-      "availability": "更新検知のみ。新機能やプラン対応は確認できていません。",
-      "sourceUrl": "https://www.anthropic.com/news",
-      "sourceName": "公式ページ監視",
-      "status": "要確認",
-      "reviewed": false,
-      "channel": "stable",
-      "tags": [
-        "要確認",
-        "変更監視"
-      ],
-      "auto": true,
-      "sourceText": "公開ページの本文が前回取得時と変わりました。新しいリリースとは限りません。内容の確認が必要です。",
-      "details": {
-        "schemaVersion": 1,
-        "mode": "rule",
-        "inputHash": "c81d9b32114558bd95b3",
-        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
-        "change": "公式ページの本文ハッシュが変化しました。リリースを確認したものではありません。",
-        "before": "以前の本文ハッシュを保存していました。",
-        "after": "本文の差分内容・公開日・新機能は未確認です。",
-        "workflow": "Antigravity等の公式Changelogを開き、記載された日付とバージョンを確認する。リリースが確認できるまでは導入判断を保留します。",
-        "steps": [
-          "公式出典の最新日付とバージョンを読む。",
-          "新機能・不具合修正・レイアウト変更のどれかを見分け、リリース本文があれば編集済み情報を追加する。"
-        ],
-        "commands": [],
-        "benefit": "ページの変更を見落としにくくします。新機能が使えることの証明にはなりません。",
-        "environment": "更新検知のみ。新機能やプラン対応は確認できていません。",
-        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
-        "community": {
-          "status": "not_searched",
-          "checkedAt": null,
-          "searches": [],
-          "sources": []
-        }
-      }
-    },
-    {
-      "id": "watch:128972d2cc9dc2a973",
-      "date": "2026-11-22",
-      "product": "OpenBot Changelog",
-      "category": "連携・自動化",
-      "title": "公式ページに変更を検知：OpenBot Changelog",
-      "score": 2,
-      "summary": "公開ページの本文が前回取得時と変わりました。新しいリリースとは限りません。内容の確認が必要です。",
-      "why": "普段使っているツールに変更があった可能性があります。ただし内容は未確認なので導入判断は保留してください。",
-      "try": "リンク先で新着日付と変更点を確認してください。重要な場合は手動で編集済みの情報に更新します。",
-      "availability": "更新検知のみ。新機能やプラン対応は確認できていません。",
-      "sourceUrl": "https://openbot.run/changelog",
-      "sourceName": "公式ページ監視",
-      "status": "要確認",
-      "reviewed": false,
-      "channel": "stable",
-      "tags": [
-        "要確認",
-        "変更監視"
-      ],
-      "auto": true,
-      "sourceText": "公開ページの本文が前回取得時と変わりました。新しいリリースとは限りません。内容の確認が必要です。",
-      "details": {
-        "schemaVersion": 1,
-        "mode": "rule",
-        "inputHash": "d72398978ccc3c3e9576",
-        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
-        "change": "公式ページの本文ハッシュが変化しました。リリースを確認したものではありません。",
-        "before": "以前の本文ハッシュを保存していました。",
-        "after": "本文の差分内容・公開日・新機能は未確認です。",
-        "workflow": "Antigravity等の公式Changelogを開き、記載された日付とバージョンを確認する。リリースが確認できるまでは導入判断を保留します。",
-        "steps": [
-          "公式出典の最新日付とバージョンを読む。",
-          "新機能・不具合修正・レイアウト変更のどれかを見分け、リリース本文があれば編集済み情報を追加する。"
-        ],
-        "commands": [],
-        "benefit": "ページの変更を見落としにくくします。新機能が使えることの証明にはなりません。",
-        "environment": "更新検知のみ。新機能やプラン対応は確認できていません。",
-        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
-        "community": {
-          "status": "not_searched",
-          "checkedAt": null,
-          "searches": [],
-          "sources": []
-        }
-      }
-    },
-    {
-      "id": "gh:anthropics/claude-code:v2.1.330",
-      "date": "2026-11-21",
-      "product": "Claude Code",
-      "category": "開発・CLI",
-      "title": "Claude Code v2.1.330：公式リリース",
-      "score": 5,
-      "summary": "主な話題：不具合修正、モデル対応、MCP・外部連携。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
-      "why": "現在使っているコーディングエージェントの操作性・信頼性に関わる更新です。MCPやCLIと組み合わせた作業への影響を確認できます。",
-      "try": "更新版のCLIを検証環境で試し、既存のスキル・設定・MCP接続に影響がないか確認してください。",
-      "availability": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
-      "sourceUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.330",
-      "sourceName": "GitHub Releases",
-      "status": "自動収集",
-      "reviewed": false,
-      "channel": "stable",
-      "tags": [
-        "日本語暫定分類",
-        "Claude Code",
-        "自動収集"
-      ],
-      "auto": true,
-      "sourceText": "## What's changed\n\n- Added sign-in to organizations managed in Anthropic's Enterprise Admin Console: after `claude auth login`, Claude Code applies the organization's settings and uses its cloud provider or gateway\n- Added easel, a built-in mod that draws charts when asked and under MCP metrics results, on Pro, Max and, where available, Team and Enterprise on macOS and Linux; turn automatic charts off in `/config`\n- Added `CLAUDE_CODE_FULL_SIGN_IN_LINK=1` to print the full sign-in link, if the short one shows an error or a script reads values from it\n- Self-hosted runner: Added `--start-dir` / `SELF_HOSTED_RUNNER_START_DIR` to have Claude start its work in a folder of a repository, while settings and hooks load as without it\n- Added a notice in cloud and self-hosted runner sessions when a plugin marketplace can't be fetched because its repository isn't one of the session's\n- Self-hosted runner: Added a notice when Anthropic-managed git refuses a plugin's own repository, naming the plugin and what to do\n- Added `commandPrinted` to `claude plugin install --json` results, true when the plugin's install command wrote to stderr, and `commandFailed` when it exited with an error, was killed or timed out\n- Added `claude_code_self_hosted_runner_order_to_registered_seconds` to the self-hosted runner's `/metrics`: seconds from work order issued to registration accepted, on orchestrator-spawned runners\n- Added `claude_code_self_hosted_runner_order_to_first_session_seconds` to the self-hosted runner's `/metrics`: seconds from work order to first session handed over, on runners started for a session\n- Fixed Claude Code freezing for up to several minutes right after compacting a very long conversation\n- Fixed WebFetch freezing the session for minutes on some pages, and returning an empty result for some others\n- Fixed `ExitWorktree` and the worktree exit dialog deleting a worktree that another running Claude Code session was working in\n- Fixed changes to user settings being lost when several Claude Code processes saved them at the same time\n- Fixed `--continue` and `--resume` opening an empty session or failing when the last saved message had a missing or invalid timestamp\n- Fixed the first prompt after a sleep of two minutes or more waiting three minutes on a connection that had died, on Linux and WSL\n- Fixed turns failing with \"JSON schema is invalid\", and session files growing by many megabytes, when many MCP tools have an input schema that the API refuses\n- Linux: Fixed Bash commands waiting seconds and showing no file diff for the rest of a session in slow repositories with large ignored folders such as `node_modules`\n- Windows: Fixed Bash commands running slower for the rest of a session after Git Bash took 10 to 60 seconds to start, on machines with no custom start-up files\n- Fixed `/rewind` sometimes restoring an older version of a file when two queued prompts, or stacked skills, ran together right after a turn that changed it\n- Fixed text and images added when approving a permission prompt being dropped when the approved command or tool then failed\n- Fixed MCP resources from claude.ai connectors and plugin servers not being attached when @-mentioned in the terminal's prompt box\n- Fixed an MCP server that subagents declare being shut down when one of them finished, while other subagents or the session were still using it\n- Fixed Claude in Chrome staying \"not connected\" after a brief connection problem, even though Chrome was open and signed in\n- Fixed terminal sessions on Amazon Bedrock (Mantle) started with no model selected ignoring a pinned Opus model, and still calling an unavailable default model after announcing a fallback\n- Fixed the rest of what you were typing being lost when a plan arrived in fullscreen mode\n- Fixed claude.ai connectors with different names being dropped when they share a server URL (anthropics/claude-code#101856)\n- Fixed plugins going missing from the installed list when several `claude plugin` commands ran at the same time\n- Fixed task dependencies and metadata being lost when several task updates ran at the same time\n- Fixed incomplete backups of `~/.claude.json` being kept, and displacing good ones, when the disk was full\n- Fixed a long pause in Code Mode after code that read hundreds of files in projects with path-scoped rules or Read deny rules\n- Fixed the built-in chart tool failing when Claude called it in Code Mode\n- Fixed Code Mode ignoring an MCP tool's request to end the turn from a script in auto and bypass permissions modes\n- Fixed Code Mode in auto mode dropping earlier thinking and rewriting the prompt cache when a mod added a note after a script loaded a skill\n- Fixed Code Mode not restoring a file that a script had read after Esc and `/compact`\n- Fixed `/context` undercounting system tools in Code Mode before Claude's first reply\n- Fixed a stopped background subagent sometimes not staying stopped\n- Fixed Claude still waiting for a background agent that was stopped just as it finished, in sessions run by an app or the SDK\n- Fixed background sessions sometimes waking in their previous permission mode after approving a plan\n- Remote Control: Fixed the note about background agents ended by a Stop from a phone or the web showing in the terminal as if you had typed it\n- Remote Control: Fixed the mobile apps hiding the Diff and pull request buttons, or showing a stopped session as working, after turning it on mid-conversation\n- Fixed environment variables written by a SessionStart hook being lost with `claude -p --continue`\n- Fixed `claude -p` exiting 0 with no message when its output went to a file on a full disk: it now prints an error and exits 1, though a full NFS export may go unnoticed\n- Fixed the system prompt keeping the earlier model's instructions when the model was changed after `/context` but before the first message\n- Fixed Claude sometimes replying to its commit attribution reminder and ending the turn early after the model changed mid-turn; it can still happen where managed settings set the PR attribution line\n- Fixed Esc not ending an LSP tool call that was waiting for a slow or stuck language server\n- Fixed LSP tool calls and diagnostics failing when several calls or edits arrived while a language server was still starting\n- Fixed `/mcp` listing plugin servers as built-in: they now stand under \"Plugin MCPs\", `--mcp-config` and built-in servers under \"Other MCPs\", and a server's page names its plugin\n- Fixed an \"MCP server blocked by enterprise policy: easel\" warning showing at every start when an MCP allowlist or denylist excludes the built-in chart tool, which stays blocked\n- Fixed `/stats` counting new activity in UTC days instead of your local time zone\n- Fixed `/ultrareview` failing or reviewing the wrong code after the shell moved into another repository: it now stops and names both folders\n- Fixed Grep reporting no matches when the pattern held a line break without multiline mode; it now reports the rejected pattern\n- Fixed Jupyter notebooks saved with a byte order mark being reported as invalid JSON by the Read and NotebookEdit tools\n- Fixed link reference definitions being dropped from CLAUDE.md and memory files that contain an HTML comment\n- Fixed running Monitors keeping the earlier conversation in memory until they end\n- Fixed some Claude Desktop sessions on third-party providers, other than scheduled tasks, ending a turn with \"Prompt is too long\" when a PDF larger than the context window followed a long conversation\n- Fixed the choice between two user or project agent files declaring the same name depending on the order the file search listed them\n- Fixed `claude daemon logs` never exiting inside a git repository when there is no log file\n- Fixed markdown hiding a character or two after bold or italic text when a backslash came before an emoji later in the paragraph\n- Fixed Edit refusing some valid hook commands in Claude settings files\n- Fixed `Read` with a page range showing both halves of a scanned two-page spread on each of its pages\n- Fixed line breaks and class stereotypes missing from Mermaid diagrams in HTML artifacts\n- Fixed the Project instructions picker in `/config` showing only one of its four choices in a 24-row fullscreen window\n- Fixed a subagent's own subagents and forks running on the plan-mode model in plan mode under `opusplan` or `haiku`\n- Fixed WebFetch page summaries ignoring the `/effort` level when a gateway refuses the small fast model\n- Fixed `claude -p` on Google Cloud's Agent Platform ignoring `--settings '{\"fastMode\":true}'` when the model comes from `ANTHROPIC_MODEL` or a settings file; such runs now bill at the fast mode price\n- Fixed startup under `forceLoginOrgUUID` being refused after one temporary server error or dropped connection\n- Fixed `claude mcp remove` giving no way forward for a claude.ai connector: it now says to turn it off in /mcp or remove it on claude.ai\n- Fixed the /mcp \"Connect on claude.ai\" check saying \"not connected\" when claude.ai has a connector at the server's URL without its query\n- Fixed `/install-github-app` and `/design-login` showing a generic failure for an account on hold instead of the on-hold notice and appeal link\n- Fixed a running MCP task being reported as stopped when you move a session to the background; the background session can now follow the task, but not if its server uses stdio or sets headers\n- Fixed self-hosted runners ignoring a session until they exited, after its failure report was lost or the session was given back to the same runner\n- Fixed self-hosted sessions losing the prompt cache and earlier thinking when the list of repositories a restart couldn't prepare changed\n- Self-hosted runner: Fixed tool calls behind a permission prompt vanishing with no result when a new runner took over the prompt, in sessions with telemetry off\n- Fixed resumed self-hosted runner sessions starting without their pushed work in large repositories when `--push-outcome-on-release` is set\n- Fixed self-hosted runner sessions being shown as working when Claude Code hangs at every start and `--startup-timeout-min` is from 2 to about 6\n- Fixed `pkill -f` in self-hosted runner sessions on Linux ending its own shell with exit code 144, or the runner (needs a `pkill` with `--ignore-ancestors`)\n- Fixed scheduled tasks on self-hosted runners having no tool to notify their owner when telemetry is off or a third-party provider is used\n- Self-hosted runner: Fixed one slow `spawn-runner` hook keeping the orchestrator from claiming sessions for its free slots; it now polls every 4 to 6 seconds while a slot is free\n- Self-hosted runner: Fixed a 403, such as an IP allowlist's, logged as a bad secret or token: most such lines now lead with the server's reason, so update log alerts that match the old words\n- Fixed self-hosted runners' warn mode for repository settings stopping at the first finding of most kinds: it now goes on, up to 50 for a session, and says if it stops early\n- Self-hosted runner: Fixed runners that start on a full disk taking sessions and failing them; they now wait for room and exit 1 after a minute with no session, unless started from a work order\n- Self-hosted runner: Fixed a failed start suggesting a retry when the runner's machine had no git credentials; the error now says whom to ask and what to do if the repository is wrong\n- Fixed the self-hosted runner's `last_poll_age_seconds` reading 0 while the runner had never polled successfully\n- Fixed the notice about a skipped scheduled task that names no organization: it now says to start Claude Code with `--resume`, because `/resume` inside a running session doesn't run the task\n- Fixed `claude plugin validate` wrongly warning that a mod's `AbovePrompt` or `AbovePromptList` hook never runs in VS Code\n- Fixed `/design-sync` deleting a file it had just uploaded when Claude Design stored that file under a changed name\n- Reverted 2.1.329's removal of the automatic retry when `max_tokens` exceeds a mod",
-      "sourceExcerpt": "Fixed an MCP server that subagents declare being shut down when one of them finished, while other subagents or the session were still using it / Changed skills that Claude runs with a model setting, other than context: fork skills, to leave subagents, forks, compaction and /recap on the session's model",
-      "details": {
-        "schemaVersion": 1,
-        "mode": "rule",
-        "inputHash": "dc4e34134e9eb4c6fd30",
-        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
-        "change": "主な話題：不具合修正、モデル対応、MCP・外部連携。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
-        "before": "旧版の具体的な挙動は取得した本文だけでは確認できません。比較結果は未確認です。",
-        "after": "「Claude Code v2.1.330：公式リリース」で案内された範囲が対象です。機能・提供条件は下の公式出典で照合してください。",
-        "workflow": "読み取り専用のテスト用コネクターを一つ接続し、最初のターンと再接続後に同じツールが使えるかを確認する。対象は「Claude Code v2.1.330：公式リリース」。この更新が必要な操作に影響するかを切り分けるための提案です。",
-        "steps": [
-          "現在の製品名・バージョン・ログイン方法を控え、公開データを使うテスト用フォルダを用意する。",
-          "読み取り専用のテスト用コネクターを一つ接続し、最初のターンと再接続後に同じツールが使えるかを確認する。同じ入力・同じ依頼を保存する。",
-          "公式ノートの対象バージョンに切り替え、同じ依頼を再実行する。成功可否・手直し回数・出力差分を記録する。"
-        ],
-        "commands": [],
-        "benefit": "この作業で再現した場合に限り、やり直しや手動確認が減る可能性があります。速度・品質の改善率は測定していません。",
-        "environment": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
-        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
-        "community": {
-          "status": "candidates",
-          "checkedAt": "2026-11-21T02:59:06Z",
-          "searches": [
-            {
-              "platform": "GitHub",
-              "query": "repo:anthropics/claude-code is:issue \"2.1.330\"",
-              "status": "found"
-            },
-            {
-              "platform": "X",
-              "status": "unavailable",
-              "reason": "X API未設定。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
-            },
-            {
-              "platform": "Reddit",
-              "status": "not_searched",
-              "reason": "Actionsには承認済みのReddit API接続がありません。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
-            }
-          ],
-          "sources": [
-            {
-              "url": "https://github.com/anthropics/claude-code/issues/111473",
-              "title": "[BUG] Artifact comment auto-replies run without the session's context; the session is told only after the reply is posted",
-              "publishedAt": "2026-11-21T01:33:18Z",
-              "platform": "GitHub",
-              "kind": "user_report",
-              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
-              "summary": "利用者の投稿（原文タイトル）：[BUG] Artifact comment auto-replies run without the session's context; the session is told only after the reply is posted",
-              "excerpt": "### Preflight Checklist - [x] I have searched [existing issues](https://github.com/anthropics/claude-code/issues?q=is%3Aissue%20state%3Aopen%20label%3Abug) and this hasn't been reported yet - [x] This is a single bug report (please file sep",
-              "verified": false
-            },
-            {
-              "url": "https://github.com/anthropics/claude-code/issues/111472",
-              "title": "[BUG] Stop doesn't stop: artifact-auto-react notification starts a new turn right after Stop",
-              "publishedAt": "2026-11-21T01:11:09Z",
-              "platform": "GitHub",
-              "kind": "user_report",
-              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
-              "summary": "利用者の投稿（原文タイトル）：[BUG] Stop doesn't stop: artifact-auto-react notification starts a new turn right after Stop",
-              "excerpt": "### Preflight Checklist - [x] I have searched [existing issues](https://github.com/anthropics/claude-code/issues?q=is%3Aissue%20state%3Aopen%20label%3Abug) and this hasn't been reported yet - [x] This is a single bug report (please file sep",
-              "verified": false
-            },
-            {
-              "url": "https://github.com/anthropics/claude-code/issues/111468",
-              "title": "[BUG] [Windows] kd.exe launched by Claude Code floods a pipe with ~2M writes/sec; kernel nonpaged pool grows ~1 GB/s until the system freezes",
-              "publishedAt": "2026-11-21T00:43:43Z",
-              "platform": "GitHub",
-              "kind": "user_report",
-              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
-              "summary": "利用者の投稿（原文タイトル）：[BUG] [Windows] kd.exe launched by Claude Code floods a pipe with ~2M writes/sec; kernel nonpaged pool grows ~1 GB/s until the system freezes",
-              "excerpt": "### Preflight Checklist - [x] I have searched [existing issues](https://github.com/anthropics/claude-code/issues?q=is%3Aissue%20state%3Aopen%20label%3Abug) and this hasn't been reported yet - [x] This is a single bug report (please file sep",
-              "verified": false
-            },
-            {
-              "url": "https://github.com/anthropics/claude-code/issues/111467",
-              "title": "[BUG] /status shows the cached oauthAccount identity, not the account in use (re-file of #79222, still present on 2.1.330)",
-              "publishedAt": "2026-11-21T00:41:45Z",
-              "platform": "GitHub",
-              "kind": "user_report",
-              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
-              "summary": "利用者の投稿（原文タイトル）：[BUG] /status shows the cached oauthAccount identity, not the account in use (re-file of #79222, still present on 2.1.330)",
-              "excerpt": "### Preflight Checklist - [x] I have searched [existing issues](https://github.com/anthropics/claude-code/issues?q=is%3Aissue%20state%3Aopen%20label%3Abug) and this hasn't been reported yet - [x] This is a single bug report (please file sep",
-              "verified": false
-            }
-          ]
-        }
-      },
-      "sourcePublishedAt": "2026-11-20T22:32:56Z"
-    },
-    {
-      "id": "gh:nightly-labs/openbot:v0.75.0",
-      "date": "2026-11-21",
-      "product": "OpenBot",
-      "category": "連携・自動化",
-      "title": "OpenBot v0.75.0：公式リリース",
-      "score": 5,
-      "summary": "主な話題：モデル対応、エージェントの作業・設定。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
-      "why": "WindowsのAI専用PCでOpenBotとCodex/Claude/Geminiを動かす構成に影響する可能性が高い更新です。",
-      "try": "必ず重要な作業フォルダをバックアップし、公式ノートで更新手順と互換性を確認してください。",
-      "availability": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
-      "sourceUrl": "https://github.com/nightly-labs/openbot/releases/tag/v0.75.0",
-      "sourceName": "GitHub Releases",
-      "status": "自動収集",
-      "reviewed": false,
-      "channel": "stable",
-      "tags": [
-        "日本語暫定分類",
-        "OpenBot",
-        "自動収集"
-      ],
-      "auto": true,
-      "sourceText": "## What's Changed\n* Refuse an unknown trigger event in edit_workflow by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/12892\n* Price GPT-6.2 Sol in agent usage by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/12913\n* release: prepare the mobile app v1.4.12 by @nrb-dev in https://github.com/nightly-labs/openbot/pull/12915\n* Save memory changes that a background subagent makes after the turn ends by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/12911\n* Send the Signal home on system_remote_connect by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/12919\n* Stop busy servers from running out of memory and freezing by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/12929\n* Show the agent's model on a workflow agent step by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/12930\n* End an ACP session start that the agent never answers by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/12935\n* Show the media node prompt panel only on hover by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/12933\n* Say why an MCP server did not start when it is down or cannot be reached by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/12937\n* Keep an ended turn from staying active after a late steer by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/12936\n* Show a workflow step's new result after you pick an older one by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/12940\n* Start a workflow loop at its leftmost entry on the canvas by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/12944\n* Save streamed text without a scan of the whole chat by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/12949\n* Copy reference connections when duplicating a canvas image node by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/12938\n* Show connected pictures on an Agent step and tell the agent to use them by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/12945\n* Show an empty state after a workflow delete by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/12953\n* Let workflow model steps read image inputs by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/12951\n* Add a media composer and Higgsfield settings to workflow steps by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/12954\n* Plan 012: archive ended pool servers in B2; prove export and import on a pool machine by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/12789\n* Fix the iOS release build and the Google Play feature check by @nrb-dev in https://github.com/nightly-labs/openbot/pull/12967\n* Keep the own git login for repositories without the GitHub app by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/12974\n* Close question notifications that ended while the app was offline by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/12979\n* Plan 012 item 2: D1 table and Worker secrets for pool server archives by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/12912\n* Give the run time of a schedule trigger to the next workflow steps by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/12985\n* End a stale chat turn that holds the agent's queue by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/12994\n* Detach open questions while a provider update or restart waits by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/12997\n* Keep Telegram chat history after a restart by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13003\n* Keep a message that is sent while an idle provider briefly reports no sign-in by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13014\n* Move an agent to its backup model when its model is gone (HTTP 410) by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13019\n* Archive a replaced Codex session again when another app held it by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13016\n* Add Run from this step to the workflow canvas step menu by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/13021\n* Plan 012 items 3, 5, 6: archive ended pool servers in B2 by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/12928\n* Hide the Codex missing source rollout error at start by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13035\n* Keep a backup model until the usage limit resets when a usage read has no data by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13037\n* Keep the steps of a quiet routine run with no text by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13034\n* Restore open file tabs after a restart by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13044\n* Stop the live voice from saying it hands requests to the agent by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13053\n* Delete the throwaway ACP session of a background task by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13058\n* Do not continue a turn that started a task by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13064\n* Keep and show the settings of each workflow step by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/13029\n* Tell the requesting agent to send a request again after a temporary failure by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13068\n* Show the openbot.run pages in all app languages by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/13070\n* Tell the user when the GitHub tools do not start for an agent by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13075\n* Continue a Gemini turn after a refused sign-in token, also after work by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13086\n* Finish an agent delete that a quit or reload stopped by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13088\n* Load web page cards a few at a time by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13095\n* Release a held teammate answer after a turn that started before it by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/13101\n* Give a chat app mention only its own file, not earlier ones again by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13113\n* Find a Bitwarden CLI that nvm installed on a Mac or Linux by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13123\n* Remove a ChatGPT safety-blocked turn so the chat can continue by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13129\n* Run each Hermes session in its own process before Hermes 0.22.1 by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13150\n* Keep skill ids readable when a short saved password is part of them by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13151\n* Keep a teammate's internal result out of a WhatsApp, Slack, Telegram or Discord chat by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13155\n* Stop reading retired ACP sessions again at each start by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13156\n* End a ChatGPT turn quietly when a teammate sends the same result again by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13159\n* Show a notice when a Claude turn ends with no answer by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13168\n* Price GPT-6.2 Astra in agent usage by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13172\n* Remove the false dictation shortcut from the agent settings search by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13230\n* Say which step frees an agent folder that another program holds by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13231\n* Keep an animated GIF moving when an agent sets its picture by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13234\n* Keep a WhatsApp message that first arrives undecryptable by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13246\n* Make the Claude model and usage checks obey the Claude setup switch by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13247\n* Keep vowel, tone and accent marks in attachment names by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13255\n* Read Vietnamese replies aloud without repeated words by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13259\n* Run a routine again after the clock is corrected at startup by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13273\n* Keep channel unread counts between channel list reads by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13276\n* Run hidden Gemini MCP tools in the server process of the session by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13278\n* Move to the next backup model when a dotted model name is unknown by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13279\n* Keep the agent dock position after a Windows restart by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13297\n* Show the error when a spent credit balance stops a turn by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13311\n* Mark the mobile app 1.4.12 available on iOS, and turn on its cloud servers and browser flags by @nrb-dev in https://github.com/nightly-labs/openbot/pull/13313\n* Mark the mobile app 1.4.12 available on Android, and turn on its cloud servers and browser flags by @nrb-dev in https://github.com/nightly-labs/openbot/pull/13319\n* Download missing provider CLIs on a hosted server and leave caches out of pool archives by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/13321\n* Let the mouse wheel scroll the agent list on iPad by @nrb-dev in https://github.com/nightly-labs/openbot/pull/13345\n* Let a Grok channel member post its answer without a tool search by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13346\n* Add utm_source=openbot to web links that a user opens from a chat by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13354\n* Let touch taps reach the Windows agent dock by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13364\n* Give invite discount on first payment only and pay yearly invite credit in 30-day parts by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/13360\n* Let the owner give a self-run server to another account by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/12845\n* Send a mobile message again after the app returns from the background by @nrb-dev in https://github.com/nightly-labs/openbot/pull/13373\n* Keep the model to go back to when the account pool moves a backup agent by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13374\n* Show MCP sign-in on the mobile app for custom servers by @nrb-dev in https://github.com/nightly-labs/openbot/pull/13377\n* Show each Antigravity model pool in the mobile plan limits by @nrb-dev in https://github.com/nightly-labs/openbot/pull/13384\n* Keep Claude's \"No response requested.\" line out of the chat by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13386\n* Go back to the chat under a page on Back by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/12253\n* Place each finished-work card next to the seat of its agent by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/12837\n* Start the stdio MCP servers of a Grok agent in OpenBot by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/13390\n* Open the dialer from phone numbers and tel: links in mobile chat by @nrb-dev in https://github.com/nightly-labs/openbot/pull/13399\n* Update bloub to 0.6.7 and remove its patch by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/13327\n* Send a chat window only the conversation events of its agent by",
-      "sourceExcerpt": "Show the agent's model on a workflow agent step by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/12930 / End an ACP session start that the agent never answers by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/12935",
-      "details": {
-        "schemaVersion": 1,
-        "mode": "rule",
-        "inputHash": "00f154035333ef321557",
-        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
-        "change": "主な話題：モデル対応、エージェントの作業・設定。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
-        "before": "旧版の具体的な挙動は取得した本文だけでは確認できません。比較結果は未確認です。",
-        "after": "「OpenBot v0.75.0：公式リリース」で案内された範囲が対象です。機能・提供条件は下の公式出典で照合してください。",
-        "workflow": "検証用リポジトリで作業を中断・再開し、作業フォルダと直前の依頼が保持されるかを確認する。対象は「OpenBot v0.75.0：公式リリース」。この更新が必要な操作に影響するかを切り分けるための提案です。",
-        "steps": [
-          "現在の製品名・バージョン・ログイン方法を控え、公開データを使うテスト用フォルダを用意する。",
-          "検証用リポジトリで作業を中断・再開し、作業フォルダと直前の依頼が保持されるかを確認する。同じ入力・同じ依頼を保存する。",
-          "公式ノートの対象バージョンに切り替え、同じ依頼を再実行する。成功可否・手直し回数・出力差分を記録する。"
-        ],
-        "commands": [],
-        "benefit": "この作業で再現した場合に限り、やり直しや手動確認が減る可能性があります。速度・品質の改善率は測定していません。",
-        "environment": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
-        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
-        "community": {
-          "status": "candidates",
-          "checkedAt": "2026-11-21T02:59:06Z",
-          "searches": [
-            {
-              "platform": "GitHub",
-              "query": "repo:nightly-labs/openbot is:issue \"0.75.0\"",
-              "status": "found"
-            },
-            {
-              "platform": "X",
-              "status": "unavailable",
-              "reason": "X API未設定。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
-            },
-            {
-              "platform": "Reddit",
-              "status": "not_searched",
-              "reason": "Actionsには承認済みのReddit API接続がありません。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
-            }
-          ],
-          "sources": [
-            {
-              "url": "https://github.com/nightly-labs/openbot/issues/13882",
-              "title": "[Bug]: Rotinas mudam de fuso sozinhas após reiniciar o PC",
-              "publishedAt": "2026-11-21T02:10:17Z",
-              "platform": "GitHub",
-              "kind": "user_report",
-              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
-              "summary": "利用者の投稿（原文タイトル）：[Bug]: Rotinas mudam de fuso sozinhas após reiniciar o PC",
-              "excerpt": "### Platform Windows ### Installation source Other ### OpenBot version 0.75.0 ### Operating system and hardware Windows 10.0.26200 (x64) ### Agent runs on Desktop app ### Providers Claude (Claude Code) ### Provider CLI version 2.1.330 ### M",
-              "verified": false
-            },
-            {
-              "url": "https://github.com/nightly-labs/openbot/issues/13891",
-              "title": "[Bug]: Channel routine skipped silently the next night",
-              "publishedAt": "2026-11-21T02:46:27Z",
-              "platform": "GitHub",
-              "kind": "user_report",
-              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
-              "summary": "利用者の投稿（原文タイトル）：[Bug]: Channel routine skipped silently the next night",
-              "excerpt": "### Platform Windows ### Installation source Other ### OpenBot version 0.75.0 ### Operating system and hardware Windows 10.0.26300 (x64) ### Agent runs on Desktop app ### Seen in Desktop app ### Providers Claude (Claude Code) ### Provider C",
-              "verified": false
-            },
-            {
-              "url": "https://github.com/nightly-labs/openbot/issues/13895",
-              "title": "[Bug]: Assistant replies appear duplicated",
-              "publishedAt": "2026-11-21T02:53:37Z",
-              "platform": "GitHub",
-              "kind": "user_report",
-              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
-              "summary": "利用者の投稿（原文タイトル）：[Bug]: Assistant replies appear duplicated",
-              "excerpt": "### Platform Linux ### Installation source Other ### OpenBot version 0.75.0 ### Operating system and hardware Linux 6.8.0-149-generic (x64) ### Agent runs on Server ### Providers ChatGPT (Codex CLI) ### Provider CLI version 0.171.0 ### Mode",
-              "verified": false
-            }
-          ]
-        }
-      },
-      "sourcePublishedAt": "2026-11-20T16:17:39Z"
-    },
-    {
-      "id": "gh:stablyai/orca:v1.4.267",
-      "date": "2026-11-21",
-      "product": "Orca",
-      "category": "連携・自動化",
-      "title": "Orca v1.4.267：公式リリース",
-      "score": 5,
-      "summary": "主な話題：エージェントの作業・設定、性能・安定性。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
-      "why": "AIエージェント・画像生成・開発・制作への応用が考えられますが、環境とプランで利用可否が異なります。",
-      "try": "公式ページで利用プランと提供地域を確認し、現在の作業から小さな検証タスクを一つ選んでください。",
-      "availability": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
-      "sourceUrl": "https://github.com/stablyai/orca/releases/tag/v1.4.267",
-      "sourceName": "GitHub Releases",
-      "status": "自動収集",
-      "reviewed": false,
-      "channel": "stable",
-      "tags": [
-        "日本語暫定分類",
-        "Orca",
-        "自動収集"
-      ],
-      "auto": true,
-      "sourceText": "A quick patch on [1.4.266](https://github.com/stablyai/orca/releases/tag/v1.4.266) with stability and UI improvements.\n\n## What's new in 1.4.267\n\n- 🛠️ **Steadier status bar:** Stability improvements. by @brennanb2025 in https://github.com/stablyai/orca/pull/44647\n- 💬 **Smoother chat:** Finished turns now settle cleanly. by @AmethystLiang in https://github.com/stablyai/orca/pull/45817\n- 🤖 **Cleaner Bots card:** The sidebar intro card is simpler and fits any width. by @AmethystLiang in https://github.com/stablyai/orca/pull/45442\n\n## Introducing Orca Bots (Beta) <img src=\"https://raw.githubusercontent.com/stablyai/orca/main/src/shared/bot-mascots/A1.webp\" alt=\"Orca\" width=\"36\" height=\"36\" valign=\"middle\" />\n\nOrca Bots work like first-class teammates: every managed agent session gets its tools and identity, bots can share on the owner's behalf, they follow Slack threads and Gmail triggers more reliably, and connecting them is clearer and safer.\n\n- <img src=\"https://raw.githubusercontent.com/stablyai/orca/main/src/shared/bot-mascots/A1.webp\" alt=\"Orca\" width=\"28\" height=\"28\" valign=\"middle\" /> **Every bot session gets its tools and identity:** Managed agent sessions are no longer limited to Claude and Codex; each one starts with the tools and identity it needs.\n- 🔗 **Bots can share, just like the owner:** Agent CLI callers can use Sharing the same way the owner does.\n- 💬 **Slack threads show what a bot is doing:** A thread now reflects what its turn is working on, and long answers arrive whole instead of cut up.\n- 📬 **Gmail triggers match the real sender:** Triggers match the sender's actual address, not a display name that can differ.\n- 🛡️ **Clearer access warnings:** The access confirm dialog now spells out what you are allowing before you connect a bot.\n\n\nEverything else in 1.4.266 is unchanged. See the [1.4.266 release notes](https://github.com/stablyai/orca/releases/tag/v1.4.266) for the full list.\n\n**Full Changelog**: https://github.com/stablyai/orca/compare/v1.4.266...v1.4.267\n\n",
-      "sourceExcerpt": "Orca Bots work like first-class teammates: every managed agent session gets its tools and identity, bots can share on the owner's behalf, they follow Slack threads and Gmail triggers more reliably, and connecting them is clearer and safer. / <img src=\"https://raw.githubusercontent.com/stablyai/orca/main/src/shared/bot-mascots/A1.webp\" alt=\"Orca\" width=\"28\" height=\"28\" valign=\"middle\" /> **Every bot session gets its tools and identity:**",
-      "details": {
-        "schemaVersion": 1,
-        "mode": "rule",
-        "inputHash": "c3edcf103d3a947f045e",
-        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
-        "change": "主な話題：エージェントの作業・設定、性能・安定性。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
-        "before": "旧版の具体的な挙動は取得した本文だけでは確認できません。比較結果は未確認です。",
-        "after": "「Orca v1.4.267：公式リリース」で案内された範囲が対象です。機能・提供条件は下の公式出典で照合してください。",
-        "workflow": "検証用リポジトリで作業を中断・再開し、作業フォルダと直前の依頼が保持されるかを確認する。対象は「Orca v1.4.267：公式リリース」。この更新が必要な操作に影響するかを切り分けるための提案です。",
-        "steps": [
-          "現在の製品名・バージョン・ログイン方法を控え、公開データを使うテスト用フォルダを用意する。",
-          "検証用リポジトリで作業を中断・再開し、作業フォルダと直前の依頼が保持されるかを確認する。同じ入力・同じ依頼を保存する。",
-          "公式ノートの対象バージョンに切り替え、同じ依頼を再実行する。成功可否・手直し回数・出力差分を記録する。"
-        ],
-        "commands": [],
-        "benefit": "この作業で再現した場合に限り、やり直しや手動確認が減る可能性があります。速度・品質の改善率は測定していません。",
-        "environment": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
-        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
-        "community": {
-          "status": "candidates",
-          "checkedAt": "2026-11-21T02:59:07Z",
-          "searches": [
-            {
-              "platform": "GitHub",
-              "query": "repo:stablyai/orca is:issue \"1.4.267\"",
-              "status": "found"
-            },
-            {
-              "platform": "X",
-              "status": "unavailable",
-              "reason": "X API未設定。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
-            },
-            {
-              "platform": "Reddit",
-              "status": "not_searched",
-              "reason": "Actionsには承認済みのReddit API接続がありません。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
-            }
-          ],
-          "sources": [
-            {
-              "url": "https://github.com/stablyai/orca/issues/46100",
-              "title": "Chat (structured) sessions should survive app restarts and updates, like terminal sessions",
-              "publishedAt": "2026-11-21T02:33:50Z",
-              "platform": "GitHub",
-              "kind": "user_report",
-              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
-              "summary": "利用者の投稿（原文タイトル）：Chat (structured) sessions should survive app restarts and updates, like terminal sessions",
-              "excerpt": "**Today (1.4.267, macOS 27.0.1):** an app update or restart ends every chat (structured) agent session, bots and chat workers alike. Each one is relaunched later with `--resume`. Terminal agents keep running untouched. **Seen on one Mac:** ",
-              "verified": false
-            },
-            {
-              "url": "https://github.com/stablyai/orca/issues/46096",
-              "title": "Bot group room: bot-creation cards offered from a room never appear, and a send to the bot's Home chat comes back to the room",
-              "publishedAt": "2026-11-21T02:19:54Z",
-              "platform": "GitHub",
-              "kind": "user_report",
-              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
-              "summary": "利用者の投稿（原文タイトル）：Bot group room: bot-creation cards offered from a room never appear, and a send to the bot's Home chat comes back to the room",
-              "excerpt": "**Version:** Orca 1.4.267, macOS 27.0.1. Bots in a bot group room. ### 1. Bot-creation cards offered from a group room never appear 1. In a group room, bot A ran `orca bot create --offer --name \"<New Bot>\" ...` three times (about 03:30, 03:",
-              "verified": false
-            },
-            {
-              "url": "https://github.com/stablyai/orca/issues/46082",
-              "title": "Bot group room: a pasted image's path is parsed as an @mention, so Send is disabled (\"Correct mention\")",
-              "publishedAt": "2026-11-21T02:02:05Z",
-              "platform": "GitHub",
-              "kind": "user_report",
-              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
-              "summary": "利用者の投稿（原文タイトル）：Bot group room: a pasted image's path is parsed as an @mention, so Send is disabled (\"Correct mention\")",
-              "excerpt": "**Version:** Orca 1.4.266, macOS 27.0.1. Nothing in the 1.4.267 notes touches it. **Steps** 1. In a bot group room, type `@<bot name> `. 2. Paste an image. The composer inserts `@\"/Users/<me>/Library/Application Support/orca/agent-session-a",
-              "verified": false
-            },
-            {
-              "url": "https://github.com/stablyai/orca/issues/46090",
-              "title": "[Bug]: Duplicate Codex configuration warning in native chat",
-              "publishedAt": "2026-11-21T02:11:30Z",
-              "platform": "GitHub",
-              "kind": "user_report",
-              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
-              "summary": "利用者の投稿（原文タイトル）：[Bug]: Duplicate Codex configuration warning in native chat",
-              "excerpt": "### Where were you using Orca? Desktop only ### Operating system macOS 27.2.1 ### Orca version 1.4.267 ### Details Orca's native chat shows two identical yellow warning cards before the first response in a new Codex-powered bot conversation",
-              "verified": false
-            }
-          ]
-        }
-      },
-      "sourcePublishedAt": "2026-11-20T21:31:37Z"
-    },
-    {
-      "id": "gh:stablyai/orca:v1.4.268",
-      "date": "2026-11-21",
-      "product": "Orca",
-      "category": "連携・自動化",
-      "title": "Orca v1.4.268：公式リリース",
-      "score": 5,
-      "summary": "主な話題：不具合修正、モデル対応、エージェントの作業・設定。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
-      "why": "AIエージェント・画像生成・開発・制作への応用が考えられますが、環境とプランで利用可否が異なります。",
-      "try": "公式ページで利用プランと提供地域を確認し、現在の作業から小さな検証タスクを一つ選んでください。",
-      "availability": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
-      "sourceUrl": "https://github.com/stablyai/orca/releases/tag/v1.4.268",
-      "sourceName": "GitHub Releases",
-      "status": "自動収集",
-      "reviewed": false,
-      "channel": "stable",
-      "tags": [
-        "日本語暫定分類",
-        "Orca",
-        "自動収集"
-      ],
-      "auto": true,
-      "sourceText": "We shipped more than one release today. Check out [1.4.267](https://github.com/stablyai/orca/releases/tag/v1.4.267) and [1.4.266](https://github.com/stablyai/orca/releases/tag/v1.4.266) too.\n\n## Bots on more agents, richer Slack & a faster Orca ✨\n\nBots can now run on Cursor, GitHub Copilot and Hermes, Slack gets scheduling and canvases, and Orca does less work in the background so it feels quicker.\n\n- 🤖 **Run bots on more agents:** Bots can run on Cursor, GitHub Copilot and Hermes, and OpenCode 2.x bots get their standing instructions. New bots get an identity card, and Soul & Memory have redesigned editors.\n- 🖼️ **Send images and files:** Attach images and files in bot chats, group chats and item comments, including to a bot on a paired computer. Images on a Slack request reach the agent as images.\n- 💬 **More from Slack:** `orca slack post --at` schedules a post for later, and new `pin`, `canvas`, `list` and `scheduled` commands cover pins, canvases and lists. Connecting Slack takes the copied token without extra clicks, and mentions read as names.\n- ⚡ **A lighter, smoother Orca:** Animations run smoothly again instead of about once a second, spinners and pulses draw fewer frames, credential reads move off the main thread, and automatic heap profiles are gone. Orca also suggests cleaning up workspaces when the disk is almost full.\n- 🧭 **More reliable workers and chats:** Chats cut by a crash or restart can continue, a worker's final report wakes the agent that started it, and worker names in chat open the worker. Chat also gets Antigravity, Claude, Codex and Droid fixes.\n- 🌐 **Annotate pages on remote hosts:** Browser annotations now work on remote hosts too.\n\n## About Orca Bots (Beta) <img src=\"https://raw.githubusercontent.com/stablyai/orca/main/src/shared/bot-mascots/A1.webp\" alt=\"Orca\" width=\"36\" height=\"36\" valign=\"middle\" />\n\nOrca Bots work like first-class teammates: every managed agent session gets its tools and identity, bots can share on the owner's behalf, they follow Slack threads and Gmail triggers more reliably, and connecting them is clearer and safer.\n\n- <img src=\"https://raw.githubusercontent.com/stablyai/orca/main/src/shared/bot-mascots/A1.webp\" alt=\"Orca\" width=\"28\" height=\"28\" valign=\"middle\" /> **Every bot session gets its tools and identity:** Managed agent sessions are no longer limited to Claude and Codex; each one starts with the tools and identity it needs.\n- 🔗 **Bots can share, just like the owner:** Agent CLI callers can use Sharing the same way the owner does.\n- 💬 **Slack threads show what a bot is doing:** A thread now reflects what its turn is working on, and long answers arrive whole instead of cut up.\n- 📬 **Gmail triggers match the real sender:** Triggers match the sender's actual address, not a display name that can differ.\n- 🛡️ **Clearer access warnings:** The access confirm dialog now spells out what you are allowing before you connect a bot.\n\n## Coming soon\n\n- Antigravity bug fixes\n- More connectors\n- Easier moving of bots between different machines\n- More performance improvements\n- Fix bots stall issues under heavy task load\n- Improved PR review workflow\n- More plugin API\n- Sidebar UX improvements\n\n---\n\n## What's Changed\n\n### 🤖 Bots, connectors & access\n\n*Bots can run on Cursor, GitHub Copilot and Hermes, get redesigned Soul & Memory editors and a new-bot identity card, and take images and files in chats and item comments. Slack gains scheduled posts, pins, canvases and a smoother setup, and paired servers get clearer sign-in.*\n\n* Generate an avatar with an installed image-capable agent by @brennanb2025 in https://github.com/stablyai/orca/pull/44361\n* History sharing on Linux without perl takes Codex's lock coordination through flock(1) by @brennanb2025 in https://github.com/stablyai/orca/pull/45028\n* Only mark a chat turn local when its journal proves Orca began it by @brennanb2025 in https://github.com/stablyai/orca/pull/45040\n* Keep other computers' bots visible in the new-group picker by @AmethystLiang in https://github.com/stablyai/orca/pull/45122\n* Ask in a normal comment with quick replies, keeping the comment box by @Jinwoo-H in https://github.com/stablyai/orca/pull/45139\n* Show the full hovercard on collapsed Bots avatars by @nwparker in https://github.com/stablyai/orca/pull/45141\n* Route a paired server's groups back to that server by @AmethystLiang in https://github.com/stablyai/orca/pull/45146\n* Slack mentions read as names in titles, earlier messages and notifications by @nwparker in https://github.com/stablyai/orca/pull/45156\n* New bot: identity card with a large identity box by @AmethystLiang in https://github.com/stablyai/orca/pull/45181\n* Attach files to item comments from a managed agent by @Jinwoo-H in https://github.com/stablyai/orca/pull/45189\n* Send files with mail about a managed agent's item, including to a paired computer by @Jinwoo-H in https://github.com/stablyai/orca/pull/45194\n* Let bots run on Cursor by @nwparker in https://github.com/stablyai/orca/pull/45197\n* Redesign Soul & Memory editors and restore settings scroll position by @nwparker in https://github.com/stablyai/orca/pull/45204\n* Copy: clearer avatar description placeholder by @brennanb2025 in https://github.com/stablyai/orca/pull/45206\n* Connect Slack takes the copied token without a paste or extra click by @nwparker in https://github.com/stablyai/orca/pull/45208\n* Install in a new bot's setup card, then carry on by itself by @nwparker in https://github.com/stablyai/orca/pull/45246\n* Let bots run on GitHub Copilot by @nwparker in https://github.com/stablyai/orca/pull/45259\n* Let bots run on Hermes by @nwparker in https://github.com/stablyai/orca/pull/45260\n* Give OpenCode 2.x bots their standing instructions by @nwparker in https://github.com/stablyai/orca/pull/45270\n* Ask with the @orca-bots GitHub mention handle by @Jinwoo-H in https://github.com/stablyai/orca/pull/45285\n* The Slack setup's done screen opens the app in Slack by @nwparker in https://github.com/stablyai/orca/pull/45319\n* Keep bots searchable with workspace filters by @AmethystLiang in https://github.com/stablyai/orca/pull/45322\n* Allow removing a Slack app that was created but never installed by @sibrash4 in https://github.com/stablyai/orca/pull/45356\n* Fix synchronous measurement updates in bot chat transcripts by @OrcaWin in https://github.com/stablyai/orca/pull/45376\n* Images on a Slack request reach the agent as images by @nwparker in https://github.com/stablyai/orca/pull/45381\n* Keep mail wake cards on the attempt that runs; settle dead ones by @nwparker in https://github.com/stablyai/orca/pull/45389\n* Orca slack post --at schedules a post for later by @nwparker in https://github.com/stablyai/orca/pull/45390\n* A signed-out server is told how to sign in by @nwparker in https://github.com/stablyai/orca/pull/45398\n* Translate the folded chat's waiting and running counts by @AmethystLiang in https://github.com/stablyai/orca/pull/45404\n* Put the new bot's name beside its picture; keep the import banner's x inside it by @AmethystLiang in https://github.com/stablyai/orca/pull/45406\n* Orca slack pin, canvas, list and scheduled by @nwparker in https://github.com/stablyai/orca/pull/45413\n* Wait a random 0-60 s before a re-hello a poll 409 asked for by @Jinwoo-H in https://github.com/stablyai/orca/pull/45414\n* Step through several questions and post the answers as one comment by @Jinwoo-H in https://github.com/stablyai/orca/pull/45472\n* Slack clipboard token needs a click; mail provenance and paired file limits by @OrcaWin in https://github.com/stablyai/orca/pull/45487\n* Re-authenticate a server that is still signed in by @innocarpe in https://github.com/stablyai/orca/pull/45488\n* Keep a chat-started server sign-in on the Connectors tab by @innocarpe in https://github.com/stablyai/orca/pull/45502\n* Support image attachments in bot group chats by @SDLSY in https://github.com/stablyai/orca/pull/45539\n* An answer sent to a conversation carries how long its turn ran by @nwparker in https://github.com/stablyai/orca/pull/45544\n* Load bot agent models from the bot's folder and host by @SDLSY in https://github.com/stablyai/orca/pull/45600\n* Allow folderless OpenCode and ACP model discovery for new bots by @NieZhuZhu in https://github.com/stablyai/orca/pull/45624\n* Connect and Sign in for a paired server's bot sign in that server by @AmoabaKelvin in https://github.com/stablyai/orca/pull/45727\n* Let a new bot on a paired host pick its model by @AmoabaKelvin in https://github.com/stablyai/orca/pull/45736\n* Show the Bots UI in Simplified Chinese by @AmoabaKelvin in https://github.com/stablyai/orca/pull/45750\n* Compact intro for a new bot's chat by @AmethystLiang in https://github.com/stablyai/orca/pull/45752\n* Remove obsolete bot header translations by @OrcaWin in https://github.com/stablyai/orca/pull/45767\n* Keep a bot's chat lines from hiding under the next bot in the sidebar by @AmethystLiang in https://github.com/stablyai/orca/pull/45768\n* Let New automation pick any bot, including a paired server's by @AmoabaKelvin in https://github.com/stablyai/orca/pull/45770\n* New bot from a template matches the blank dialog, with its parts as chips by @AmethystLiang in https://github.com/stablyai/orca/pull/45771\n* Report Slack as not connected when the bot's Slack app was never installed by @nwparker in https://github.com/stablyai/orca/pull/45813\n* Let managed agent item comment text use the box's full width by @Jinwoo-H in https://github.com/stablyai/orca/pull/45837\n* Remove Templates from the collapsed header by @AmethystLiang in https://github.com/stablyai/orca/pull/45864\n* Post held answers with the next comment, and mark them not sent until they are by @Jinwoo-H in https://github.com/stablyai/orca/pull/45871\n* Compact bot Settings rows and the Share action by @AmethystLiang in https://github.com/stablyai/orca/pull/45877\n* Show Home's floating bot as an avatar + name pill by @AmethystLiang in https://github.com/stablyai/orca/pull/45893\n* Each connector opens its own page from the Connectors list by @AmethystLiang in https://github.com/stablyai/orca/pull/45905\n* Make pending item questions easier to notice by @AmethystLiang in https://github.com/stablyai/orca/pull/45914\n* Name signed-out servers and wait for fresh connector state by @AmethystLiang in https://github.com/stablyai/orca/pull/45929\n* Keep Bots row previews clear of the side panel by @AmethystLiang in https://github.com/stablyai/orca/pull/45931\n* Read bot server names once per picker, and offer Update server instead of Retry for old servers by @AmoabaKelvin in https://github.com/stablyai/orca/pull/45944\n* Fix connector deep links when switching bots by @AmethystLiang in https://github.com/stablyai/orca/pull/45954\n\n### 💬 Native chat\n\n*Chat keeps Home first, tidies subagent and resume rows, and works better with Antigravity, Claude, Codex and Droid.*\n\n* Unify embedded card layout and actions by @AmethystLiang in https://github.com/stablyai/orca/pull/44245\n* Size the Home chat tab like its neighbors by @brennanb2025 in https://github.com/stablyai/orca/pull/44370\n* Detect a host's API key and gcloud login, and offer them in Chat by @nwparker in https://github.com/stablyai/orca/pull/44965\n* Keep a turn's subagents under one closed summary row by @brennanb2025 in https://github.com/stablyai/orca/pull/44991\n* Keep Approve once on Codex denials larger than 16 KB by @brennanb2025 in https://github.com/stablyai/orca/pull/45006\n* Dismiss completed chat resume reports by @AmethystLiang in https://github.com/stablyai/orca/pull/45086\n* Paste into a question's answer, not the hidden composer by @brennanb2025 in https://github.com/stablyai/orca/pull/45100\n* Let workspace cycling through the chat message box by @brennanb2025 in https://github.com/stablyai/orca/pull/45101\n* Show failed and cancelled Droid turns as failed/interrupted instead of finished by @nwparker in https://github.com/stablyai/orca/pull/45216\n* Keep a Codex rollout that a forked chat st",
-      "sourceExcerpt": "Phone source changes for deleting workspaces, browser favicons, unread bells and resumed sessions, plus emulator typing fixes. These require a corresponding mobile build. / 🧭 **More reliable workers and chats:** Chats cut by a crash or restart can continue, a worker's final report wakes the agent that started it, and worker names in chat open the worker. Chat also gets Antigravity, Claude, Codex and Droid fixes.",
-      "details": {
-        "schemaVersion": 1,
-        "mode": "rule",
-        "inputHash": "92d6165c5e35ca0c60d5",
-        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
-        "change": "主な話題：不具合修正、モデル対応、エージェントの作業・設定。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
-        "before": "旧版の具体的な挙動は取得した本文だけでは確認できません。比較結果は未確認です。",
-        "after": "「Orca v1.4.268：公式リリース」で案内された範囲が対象です。機能・提供条件は下の公式出典で照合してください。",
-        "workflow": "公開記事3件からSNS投稿の下書きと出典表を作り、事実と提案が混ざらないか確かめる。対象は「Orca v1.4.268：公式リリース」。この更新が必要な操作に影響するかを切り分けるための提案です。",
-        "steps": [
-          "現在の製品名・バージョン・ログイン方法を控え、公開データを使うテスト用フォルダを用意する。",
-          "公開記事3件からSNS投稿の下書きと出典表を作り、事実と提案が混ざらないか確かめる。同じ入力・同じ依頼を保存する。",
-          "公式ノートの対象バージョンに切り替え、同じ依頼を再実行する。成功可否・手直し回数・出力差分を記録する。"
-        ],
-        "commands": [],
-        "benefit": "この作業で再現した場合に限り、やり直しや手動確認が減る可能性があります。速度・品質の改善率は測定していません。",
-        "environment": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
-        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
-        "community": {
-          "status": "candidates",
-          "checkedAt": "2026-11-22T01:54:36Z",
-          "searches": [
-            {
-              "platform": "GitHub",
-              "query": "repo:stablyai/orca is:issue \"1.4.268\"",
-              "status": "found"
-            },
-            {
-              "platform": "X",
-              "status": "unavailable",
-              "reason": "X API未設定。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
-            },
-            {
-              "platform": "Reddit",
-              "status": "not_searched",
-              "reason": "Actionsには承認済みのReddit API接続がありません。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
-            }
-          ],
-          "sources": [
-            {
-              "url": "https://github.com/stablyai/orca/issues/46355",
-              "title": "[Bug]: Bot chat created with orchestration send --chat new is invisible in the UI and cannot be deleted",
-              "publishedAt": "2026-11-21T13:23:14Z",
-              "platform": "GitHub",
-              "kind": "user_report",
-              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
-              "summary": "利用者の投稿（原文タイトル）：[Bug]: Bot chat created with orchestration send --chat new is invisible in the UI and cannot be deleted",
-              "excerpt": "## What happens A bot chat created with `orca orchestration send --to bot:<name> --chat new` exists and works, but it does not appear anywhere in the UI. The bot's section in the sidebar still shows only its Home Chat. The chat also cannot ",
-              "verified": false
-            },
-            {
-              "url": "https://github.com/stablyai/orca/issues/46423",
-              "title": "[Bug]: Hermes bots cannot run core `orca bot` / `orca slack` / `orca bot reply` commands (and bypass bot Google permission checks) due to `sharedToolProcess` + gateway env loss",
-              "publishedAt": "2026-11-21T16:27:08Z",
-              "platform": "GitHub",
-              "kind": "user_report",
-              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
-              "summary": "利用者の投稿（原文タイトル）：[Bug]: Hermes bots cannot run core `orca bot` / `orca slack` / `orca bot reply` commands (and bypass bot Google permission checks) due to `sharedToolProcess` + gateway env loss",
-              "excerpt": "### Summary After #45260 enabled `hermes` in `BOT_AGENTS`, users can create and run Bots on Hermes, and Orca injects the full bot system preamble via `.hermes.md` instructing the bot to use `orca bot ...`, `orca slack ...`, `orca bot reply`",
-              "verified": false
-            },
-            {
-              "url": "https://github.com/stablyai/orca/issues/46523",
-              "title": "[Bug]: Pi session evicted mid-turn during auto-compaction; scheduled run ends as dispatch_failed",
-              "publishedAt": "2026-11-21T21:31:20Z",
-              "platform": "GitHub",
-              "kind": "user_report",
-              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
-              "summary": "利用者の投稿（原文タイトル）：[Bug]: Pi session evicted mid-turn during auto-compaction; scheduled run ends as dispatch_failed",
-              "excerpt": "## What happened A scheduled bot automation (provider `pi`, `runs in: new`, every 10 min) ends in `dispatch_failed` on about 1 in 4 runs (3 of 12 measured) with: ``` The agent couldn't finish this response: This operation was aborted. ``` I",
-              "verified": false
-            }
-          ]
-        }
-      },
-      "sourcePublishedAt": "2026-11-21T03:50:43Z"
-    },
-    {
-      "id": "rss:c3e6a3cdd21944210f",
-      "date": "2026-11-21",
-      "product": "Google 公式ブログ",
-      "category": "モデル・エージェント",
-      "title": "How Watch Duty is using Gemini to get wildfire alerts out faster",
-      "score": 4,
-      "summary": "主な話題：モデル対応。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
-      "why": "AIエージェント・画像生成・開発・制作への応用が考えられますが、環境とプランで利用可否が異なります。",
-      "try": "公式ページで利用プランと提供地域を確認し、現在の作業から小さな検証タスクを一つ選んでください。",
-      "availability": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
-      "sourceUrl": "https://blog.google/company-news/outreach-and-initiatives/google-org/watch-duty-gemini-tool/",
-      "sourceName": "Google 公式ブログ RSS",
-      "status": "自動収集",
-      "reviewed": false,
-      "channel": "stable",
-      "tags": [
-        "日本語暫定分類",
-        "Google 公式ブログ",
-        "自動収集"
-      ],
-      "auto": true,
-      "sourceText": "Watch Duty uses Gemini to turn noisy fire radio into text, spotting wildfire dispatches in under 30 seconds so alerts go out faster.",
-      "sourceExcerpt": "Watch Duty uses Gemini to turn noisy fire radio into text, spotting wildfire dispatches in under 30 seconds so alerts go out faster.",
-      "details": {
-        "schemaVersion": 1,
-        "mode": "rule",
-        "inputHash": "b465cd0bcd5335bc5351",
-        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
-        "change": "主な話題：モデル対応。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
-        "before": "旧版の具体的な挙動は取得した本文だけでは確認できません。比較結果は未確認です。",
-        "after": "「How Watch Duty is using Gemini to get wildfire alerts out faster」で案内された範囲が対象です。機能・提供条件は下の公式出典で照合してください。",
-        "workflow": "公開記事3件からSNS投稿の下書きと出典表を作り、事実と提案が混ざらないか確かめる。対象は「How Watch Duty is using Gemini to get wildfire alerts out faster」。この更新が必要な操作に影響するかを切り分けるための提案です。",
-        "steps": [
-          "現在の製品名・バージョン・ログイン方法を控え、公開データを使うテスト用フォルダを用意する。",
-          "公開記事3件からSNS投稿の下書きと出典表を作り、事実と提案が混ざらないか確かめる。同じ入力・同じ依頼を保存する。",
-          "公式ノートの対象バージョンに切り替え、同じ依頼を再実行する。成功可否・手直し回数・出力差分を記録する。"
-        ],
-        "commands": [],
-        "benefit": "この作業で再現した場合に限り、やり直しや手動確認が減る可能性があります。速度・品質の改善率は測定していません。",
-        "environment": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
-        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
-        "community": {
-          "status": "none",
-          "checkedAt": "2026-11-21T02:59:07Z",
-          "searches": [
-            {
-              "platform": "GitHub",
-              "status": "not_applicable",
-              "reason": "対象リポジトリまたは正確な版が未特定"
-            },
-            {
-              "platform": "X",
-              "status": "unavailable",
-              "reason": "X API未設定。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
-            },
-            {
-              "platform": "Reddit",
-              "status": "not_searched",
-              "reason": "Actionsには承認済みのReddit API接続がありません。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
-            }
-          ],
-          "sources": []
-        }
-      }
     },
     {
       "id": "claude-2-1-314",
