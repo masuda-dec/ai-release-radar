@@ -1,7 +1,315 @@
 {
-  "generatedAt": "2027-01-01T02:28:14Z",
+  "generatedAt": "2027-01-02T02:26:09Z",
   "note": "公式ソースを毎日確認。自動取得・機械評価と編集済み情報は明確に区別しています。プラン/利用条件は必ず出典を確認してください。",
   "items": [
+    {
+      "id": "gh:modelcontextprotocol/servers:v2.11.0",
+      "date": "2027-01-02",
+      "product": "MCP Servers",
+      "category": "連携・自動化",
+      "title": "MCP Servers v2.11.0：公式リリース",
+      "score": 5,
+      "summary": "主な話題：安全性・権限管理、不具合修正、MCP・外部連携。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
+      "why": "Blender MCPやAIツール連携の基盤に関わる可能性があります。利用中のサーバーへの影響確認が必要です。",
+      "try": "利用中のMCPサーバーと仕様バージョンを確認し、互換性・認証・安全性を検証してください。",
+      "availability": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
+      "sourceUrl": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.11.0",
+      "sourceName": "GitHub Releases",
+      "status": "自動収集",
+      "reviewed": false,
+      "channel": "stable",
+      "tags": [
+        "日本語暫定分類",
+        "MCP Servers",
+        "自動収集"
+      ],
+      "auto": true,
+      "sourceText": "## Packages\r\n\r\n| Package | Version | Registry | In this release |\r\n| --- | --- | --- | --- |\r\n| `@modelcontextprotocol/server-everything` | `2.5.1` | npm | unchanged |\r\n| `@modelcontextprotocol/server-filesystem` | `3.0.0` | npm | **published** |\r\n| `@modelcontextprotocol/server-memory` | `2.2.5` | npm | **published** |\r\n| `@modelcontextprotocol/server-sequential-thinking` | `2.2.2` | npm | unchanged |\r\n| `mcp-server-fetch` | `2027.1.1` | PyPI | **published** |\r\n| `mcp-server-git` | `2027.1.1` | PyPI | **published** |\r\n| `mcp-server-time` | `2026.12.25` | PyPI | unchanged |\r\n\r\nRelease ledger: [v2/chore/6080-release-v2.11.0](https://claude.ai/artifact/XcQYPgE5J4KsSpkVMNjM2W)\r\n\r\n## Security fixes\r\n\r\nv2.11.0 fixes one vulnerability in `mcp-server-git` and one in `mcp-server-fetch`. Upgrade both to 2027.1.1.\r\n\r\n| Package | Affected | Fixed in |\r\n| --- | --- | --- |\r\n| `mcp-server-git` | through 2026.12.25 | 2027.1.1 |\r\n| `mcp-server-fetch` | through 2026.12.25 | 2027.1.1 |\r\n\r\n### `mcp-server-git` 2027.1.1\r\n\r\n* **Error messages no longer return a credential in a remote-helper address that Git puts together itself.** This completes [GHSA-wmqp-mjqx-wrvr](https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-wmqp-mjqx-wrvr) from v2.10.0. An error from a failed fetch in a partial clone could still quote a token when an `insteadOf` rule built the remote's `http::…` address, or when the remote was defined in a `.git/remotes` or `.git/branches` file. The server now looks up every address a remote can resolve to, and withholds each one that could hold a credential ([GHSA-767g-jfjh-q6cm](https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-767g-jfjh-q6cm))\r\n\r\n### `mcp-server-fetch` 2027.1.1\r\n\r\n* **A Windows spelling of a path no longer gets past `robots.txt`.** A site on Windows can serve a disallowed page under another spelling, such as `/private./page` or `/private.txt::$DATA`, and the check did not recognize it. Trailing dots and spaces and the default NTFS stream suffix are now dropped before the rules are matched, and short names such as `/PRIVAT~1` are checked against the names they could stand for. Rules are also matched ignoring case, so `Disallow: /private` now refuses `/Private` too. The check can therefore refuse some pages that the rules allow. It applies only to fetches the model starts ([GHSA-787h-3pcj-2q7j](https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-787h-3pcj-2q7j))\r\n\r\n## @modelcontextprotocol/server-filesystem 3.0.0\r\n\r\n### Breaking changes\r\n\r\n* **Every tool refuses an argument it does not declare** (#6045). Such an argument used to be ignored, so `edit_file` with `dry_run: true` in place of `dryRun: true` really edited the file. A client that sends extra arguments must stop sending them.\r\n* **The server does not start with an option it does not know** (#6068). A mistyped `--readonly` used to be skipped with a warning, and the server started writable. To allow a directory whose name starts with a dash, give it after `--` or as a path, such as `./--name`.\r\n\r\n### What's Changed\r\n\r\n* docs(security): filesystem promises where it works, not what it costs by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6039\r\n* fix(filesystem): bound read_media_file and file resources by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6036\r\n* fix(filesystem): match an excludePatterns name with no '*' literally by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6057\r\n* fix(filesystem): match a search_files pattern starting with # or ! as a name by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6063\r\n* fix(filesystem)!: refuse an argument a tool does not declare by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6058\r\n* feat(filesystem): compute one line diff per edit_file call by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6055\r\n* fix(filesystem): refuse to start on an unknown option by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6069\r\n* chore(deps): require minimatch 11.0.25 or later (three advisories) by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6077\r\n* chore: version packages by @github-actions[bot] in https://github.com/modelcontextprotocol/servers/pull/6046\r\n* Release v2.11.0: merge v2/main into main by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6086\r\n\r\n## @modelcontextprotocol/server-memory 2.2.5\r\n\r\n### What's Changed\r\n\r\n* fix(memory): search_nodes matches sigma whatever its form by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6053\r\n* chore: version packages by @github-actions[bot] in https://github.com/modelcontextprotocol/servers/pull/6046\r\n* Release v2.11.0: merge v2/main into main by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6086\r\n\r\n## mcp-server-fetch 2027.1.1\r\n\r\n### What's Changed\r\n\r\n* fix(fetch): refuse a URL that is not http or https up front by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6054\r\n* chore(deps): monthly dependency refresh (January) by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6078\r\n* fix(fetch): GHSA-787h-3pcj-2q7j by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6082\r\n* chore: stamp Python CalVer versions for 2027.1.1 by @github-actions[bot] in https://github.com/modelcontextprotocol/servers/pull/6085\r\n* Release v2.11.0: merge v2/main into main by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6086\r\n\r\n## mcp-server-git 2027.1.1\r\n\r\n### What's Changed\r\n\r\n* fix(git): git_show shows a merge commit as a merge by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6059\r\n* fix(git): git_show names a submodule path and lists its directory by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6064\r\n* fix(git): commit from an index that holds a non-UTF-8 path by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6061\r\n* fix(git): git_log reads a plain date as the whole day by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6060\r\n* feat(git): limit git_diff to paths by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6062\r\n* fix(git): refuse refs/heads/<existing> in git_create_branch by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6056\r\n* chore(deps): monthly dependency refresh (January) by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6078\r\n* fix(git): GHSA-767g-jfjh-q6cm by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6084\r\n* chore: stamp Python CalVer versions for 2027.1.1 by @github-actions[bot] in https://github.com/modelcontextprotocol/servers/pull/6085\r\n* Release v2.11.0: merge v2/main into main by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6086\r\n\r\n## Repository\r\n\r\n### What's Changed\r\n\r\n* chore(skills): check for open advisory cards before a release by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6037\r\n* docs(skills): add the work-milestone skill by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6051\r\n* fix(gate): keep each image smoke run's image under a tag of its own by @cliffhall in https://github.com/modelcontextprotocol/servers/pull/6067\r\n\r\n**Full Changelog**: https://github.com/modelcontextprotocol/servers/compare/v2.10.0...v2.11.0\r\n\r\n## Thanks for helping us improve\r\n\r\nThis release addresses issues and vulnerabilities reported by these community members. Thank you for taking the time to report them:\r\n\r\n* @MicroMilo (#6012, #6013, #6014)\r\n* @jkosturko (#6045, #6068)\r\n* @Arnav66692 (#6011)\r\n* @ifen1 (#6023)\r\n* @inanna-malick (GHSA-767g-jfjh-q6cm)\r\n* @Joal0816 (#6022)\r\n* @raghav103 (#6026)\r\n* @Tenguu0 (GHSA-787h-3pcj-2q7j)\r\n* @tryu-ai (#6042)\r\n* @vivekyarra (#6041)\r\n* @weiks (#6068)\r\n* @Wilshercky (#6052)\r\n* @xiaoyuzhou21 (#6043)\r\n",
+      "sourceExcerpt": "v2.11.0 fixes one vulnerability in mcp-server-git and one in mcp-server-fetch. Upgrade both to 2027.1.1. / A Windows spelling of a path no longer gets past robots.txt.** A site on Windows can serve a disallowed page under another spelling, such as /private./page or /private.txt::$DATA, and the check did not recognize it. Trailing dots and spaces and the default NTFS stream suffix are now dropped before the rules are matched, and short n",
+      "details": {
+        "schemaVersion": 1,
+        "mode": "rule",
+        "inputHash": "7d4cf39123ce7cc271d3",
+        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
+        "change": "主な話題：安全性・権限管理、不具合修正、MCP・外部連携。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
+        "before": "旧版の具体的な挙動は取得した本文だけでは確認できません。比較結果は未確認です。",
+        "after": "「MCP Servers v2.11.0：公式リリース」で案内された範囲が対象です。機能・提供条件は下の公式出典で照合してください。",
+        "workflow": "読み取り専用のテスト用コネクターを一つ接続し、最初のターンと再接続後に同じツールが使えるかを確認する。対象は「MCP Servers v2.11.0：公式リリース」。この更新が必要な操作に影響するかを切り分けるための提案です。",
+        "steps": [
+          "現在の製品名・バージョン・ログイン方法を控え、公開データを使うテスト用フォルダを用意する。",
+          "読み取り専用のテスト用コネクターを一つ接続し、最初のターンと再接続後に同じツールが使えるかを確認する。同じ入力・同じ依頼を保存する。",
+          "公式ノートの対象バージョンに切り替え、同じ依頼を再実行する。成功可否・手直し回数・出力差分を記録する。"
+        ],
+        "commands": [],
+        "benefit": "この作業で再現した場合に限り、やり直しや手動確認が減る可能性があります。速度・品質の改善率は測定していません。",
+        "environment": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
+        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
+        "community": {
+          "status": "candidates",
+          "checkedAt": "2027-01-02T02:26:08Z",
+          "searches": [
+            {
+              "platform": "GitHub",
+              "query": "repo:modelcontextprotocol/servers is:issue \"2.11.0\"",
+              "status": "found"
+            },
+            {
+              "platform": "X",
+              "status": "unavailable",
+              "reason": "X API未設定。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
+            },
+            {
+              "platform": "Reddit",
+              "status": "not_searched",
+              "reason": "Actionsには承認済みのReddit API接続がありません。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
+            }
+          ],
+          "sources": [
+            {
+              "url": "https://github.com/modelcontextprotocol/servers/issues/5170",
+              "title": "client-smoke: drive the Inspector web UI with Playwright instead of calling it hand-only",
+              "publishedAt": "2026-10-19T03:44:49Z",
+              "platform": "GitHub",
+              "kind": "user_report",
+              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
+              "summary": "利用者の投稿（原文タイトル）：client-smoke: drive the Inspector web UI with Playwright instead of calling it hand-only",
+              "excerpt": "The `client-smoke` skill says the Inspector web UI is \"the hand-driven path. It needs a person at a browser; this repo configures no browser automation\". So an agent defers elicitation, sampling, URL-elicitation, progress and tasks checks t",
+              "verified": false
+            }
+          ]
+        }
+      },
+      "sourcePublishedAt": "2027-01-01T21:21:39Z"
+    },
+    {
+      "id": "gh:NousResearch/hermes-agent:v1.1.3",
+      "date": "2027-01-02",
+      "product": "Hermes Agent",
+      "category": "連携・自動化",
+      "title": "Hermes Agent v1.1.3：公式リリース",
+      "score": 5,
+      "summary": "主な話題：エージェントの作業・設定、画像・動画生成。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
+      "why": "AIエージェント・画像生成・開発・制作への応用が考えられますが、環境とプランで利用可否が異なります。",
+      "try": "公式ページで利用プランと提供地域を確認し、現在の作業から小さな検証タスクを一つ選んでください。",
+      "availability": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
+      "sourceUrl": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.3",
+      "sourceName": "GitHub Releases",
+      "status": "自動収集",
+      "reviewed": false,
+      "channel": "stable",
+      "tags": [
+        "日本語暫定分類",
+        "Hermes Agent",
+        "自動収集"
+      ],
+      "auto": true,
+      "sourceText": "# Hermes Agent v1.1.3\n\n**Release Date:** January 1, 2027\n\n> Patch release. This tag rolls up the 1,691 PRs merged since v1.1.2 into a stable release for every channel: the desktop apps (macOS .dmg/.zip, Windows installers, Linux AppImages), the Microsoft Store app, the CLI, Docker and Hermes Cloud. Full curated notes for this window ship with v1.2.0.\n\n<!-- HERMES_BUILDS_TABLE -->\n\n## Desktop downloads\n\n| Platform | Installer |\n|---|---|\n| macOS · Apple Silicon | [Download](https://hermes-assets.nousresearch.com/releases/tag/rc.1-v1.1.3/HermesBundled-1.1.3-mac-arm64.dmg) |\n| Windows · Universal | [Download](https://hermes-assets.nousresearch.com/releases/tag/rc.1-v1.1.3/HermesBundled-2027.17.3446.0-win.msixbundle) |\n| Windows · x64 | [Download](https://hermes-assets.nousresearch.com/releases/tag/rc.1-v1.1.3/HermesBundled-1.1.3-win-x64.msixbundle) |\n| Windows · ARM64 | [Download](https://hermes-assets.nousresearch.com/releases/tag/rc.1-v1.1.3/HermesBundled-1.1.3-win-arm64.msixbundle) |\n| Linux · x64 | [Download](https://hermes-assets.nousresearch.com/releases/tag/rc.1-v1.1.3/HermesBundled-1.1.3-linux-x86_64.AppImage) |\n| Linux · ARM64 | [Download](https://hermes-assets.nousresearch.com/releases/tag/rc.1-v1.1.3/HermesBundled-1.1.3-linux-arm64.AppImage) |\n\n<!-- /HERMES_BUILDS_TABLE -->\n\n## Highlights\n\n- **Add ready-made agents from the new Agents tab in the Marketplace.** Browse 13 agents, such as a study coach, an inbox manager or a game studio, and add one in a click. Each is your own separate copy with its own chats and settings. Routines arrive paused, your model key is copied only if you choose to, and updates show what changes first. ([#178486](https://github.com/NousResearch/hermes-agent/pull/178486))\n- **Speech-to-text now runs on your own computer by default.** The new engine, TinyASR, detects 75 languages and downloads only the model your language needs (about 35 MB). Setups that Hermes had pointed at the Nous subscription by itself move over too; a speech engine you picked yourself stays. ([#180057](https://github.com/NousResearch/hermes-agent/pull/180057), [#181372](https://github.com/NousResearch/hermes-agent/pull/181372))\n- **Create a routine by typing what should happen and when.** ([#180614](https://github.com/NousResearch/hermes-agent/pull/180614))\n- **Keep favorites, collections and saved searches in the Library.** ([#179949](https://github.com/NousResearch/hermes-agent/pull/179949))\n- **Sign in through popups and open new tabs in the in-app Browser.** ([#179692](https://github.com/NousResearch/hermes-agent/pull/179692))\n\n## About this release\n\nMeasured at commit `2973acab88a1`, the window since v1.1.2 contains **6,212 non-merge commits** across **8,577 changed files** (+579,095 / −110,029), **1,691 merged PRs** and **1,715 closed issues**.\n\nAlso in the window: a Mail page in Desktop and `/mail` in the CLI and TUI; dictation that fills the message bar with the waveform, Stop and Send; an Inbox that shows each routine once, with unread filtering and archive; a button to choose a model for one chat; math shown as symbols in the terminal; macOS updates that download only the changed parts; faster plugin installs; and voice notes that keep working after OpenAI shuts down whisper-1 in February.\n\n**Full curated release notes for this window ship with v1.2.0**, covering everything since v1.1.0, including highlights and contributor credits.\n\n**Known issue:** with the same chat open in two windows, a message sent from the other window can appear below your newer one for a moment, or its reply can show twice for a few seconds. It corrects itself and nothing is lost. Fixed for the next release. ([#181633](https://github.com/NousResearch/hermes-agent/pull/181633))\n\n## Updating\n\n- **CLI:** Run `hermes update` or re-run the installer.\n- **Docker / Hermes Cloud:** Pull `nousresearch/hermes-agent:stable` (or `:latest`) and recreate the container.\n- **Desktop:** Use the in-app updater or download a build above. Microsoft Store installs update through the Store.\n\n**Full Changelog:** [v1.1.2...v1.1.3](https://github.com/NousResearch/hermes-agent/compare/v1.1.2...v1.1.3)\n\n> [!NOTE]\n> Published with auto-waived test: `Full CI pipeline / Desktop core E2E / Desktop core E2E (Linux, 1/10)` (failed in [the release run](https://github.com/NousResearch/hermes-agent/actions/runs/53176948268); accepted at publish)\n> Published with auto-waived test: `Full CI pipeline / Desktop core E2E / Desktop core E2E (Linux, 3/10)` (failed in [the release run](https://github.com/NousResearch/hermes-agent/actions/runs/53176948268); accepted at publish)\n> Published with auto-waived test: `Full CI pipeline / Desktop core E2E / Desktop core E2E (Linux, 4/10)` (failed in [the release run](https://github.com/NousResearch/hermes-agent/actions/runs/53176948268); accepted at publish)\n> Published with auto-waived test: `Full CI pipeline / Desktop core E2E / Desktop core E2E (Linux, 6/10)` (failed in [the release run](https://github.com/NousResearch/hermes-agent/actions/runs/53176948268); accepted at publish)\n> Published with auto-waived test: `Full CI pipeline / Desktop core E2E / Desktop core E2E (Linux, 7/10)` (failed in [the release run](https://github.com/NousResearch/hermes-agent/actions/runs/53176948268); accepted at publish)\n> Published with auto-waived test: `Full CI pipeline / Desktop core E2E / Desktop core E2E (Linux, 8/10)` (failed in [the release run](https://github.com/NousResearch/hermes-agent/actions/runs/53176948268); accepted at publish)\n> Published with auto-waived test: `Full CI pipeline / Desktop core E2E / Desktop core E2E (Linux, 9/10)` (failed in [the release run](https://github.com/NousResearch/hermes-agent/actions/runs/53176948268); accepted at publish)\n> Published with auto-waived test: `Full CI pipeline / Python tests / e2e (2/5)` (failed in [the release run](https://github.com/NousResearch/hermes-agent/actions/runs/53176948268); accepted at publish)",
+      "sourceExcerpt": "> Patch release. This tag rolls up the 1,691 PRs merged since v1.1.2 into a stable release for every channel: the desktop apps (macOS .dmg/.zip, Windows installers, Linux AppImages), the Microsoft Store app, the CLI, Docker and Hermes Cloud. Full curated notes for this window ship with v1.2.0. / Add ready-made agents from the new Agents tab in the Marketplace.** Browse 13 agents, such as a study coach, an inbox manager or a game studio,",
+      "details": {
+        "schemaVersion": 1,
+        "mode": "rule",
+        "inputHash": "f348aa49f51df4aa84ad",
+        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
+        "change": "主な話題：エージェントの作業・設定、画像・動画生成。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
+        "before": "旧版の具体的な挙動は取得した本文だけでは確認できません。比較結果は未確認です。",
+        "after": "「Hermes Agent v1.1.3：公式リリース」で案内された範囲が対象です。機能・提供条件は下の公式出典で照合してください。",
+        "workflow": "公開記事3件からSNS投稿の下書きと出典表を作り、事実と提案が混ざらないか確かめる。対象は「Hermes Agent v1.1.3：公式リリース」。この更新が必要な操作に影響するかを切り分けるための提案です。",
+        "steps": [
+          "現在の製品名・バージョン・ログイン方法を控え、公開データを使うテスト用フォルダを用意する。",
+          "公開記事3件からSNS投稿の下書きと出典表を作り、事実と提案が混ざらないか確かめる。同じ入力・同じ依頼を保存する。",
+          "公式ノートの対象バージョンに切り替え、同じ依頼を再実行する。成功可否・手直し回数・出力差分を記録する。"
+        ],
+        "commands": [],
+        "benefit": "この作業で再現した場合に限り、やり直しや手動確認が減る可能性があります。速度・品質の改善率は測定していません。",
+        "environment": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
+        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
+        "community": {
+          "status": "none",
+          "checkedAt": "2027-01-02T02:26:08Z",
+          "searches": [
+            {
+              "platform": "GitHub",
+              "query": "repo:NousResearch/hermes-agent is:issue \"1.1.3\"",
+              "status": "not_found"
+            },
+            {
+              "platform": "X",
+              "status": "unavailable",
+              "reason": "X API未設定。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
+            },
+            {
+              "platform": "Reddit",
+              "status": "not_searched",
+              "reason": "Actionsには承認済みのReddit API接続がありません。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
+            }
+          ],
+          "sources": []
+        }
+      },
+      "sourcePublishedAt": "2027-01-01T19:26:41Z"
+    },
+    {
+      "id": "watch:6ac4f9745299c56280",
+      "date": "2027-01-02",
+      "product": "Anthropic ニュース",
+      "category": "連携・自動化",
+      "title": "公式ページに変更を検知：Anthropic ニュース",
+      "score": 2,
+      "summary": "公開ページの本文が前回取得時と変わりました。新しいリリースとは限りません。内容の確認が必要です。",
+      "why": "普段使っているツールに変更があった可能性があります。ただし内容は未確認なので導入判断は保留してください。",
+      "try": "リンク先で新着日付と変更点を確認してください。重要な場合は手動で編集済みの情報に更新します。",
+      "availability": "更新検知のみ。新機能やプラン対応は確認できていません。",
+      "sourceUrl": "https://www.anthropic.com/news",
+      "sourceName": "公式ページ監視",
+      "status": "要確認",
+      "reviewed": false,
+      "channel": "stable",
+      "tags": [
+        "要確認",
+        "変更監視"
+      ],
+      "auto": true,
+      "sourceText": "公開ページの本文が前回取得時と変わりました。新しいリリースとは限りません。内容の確認が必要です。",
+      "details": {
+        "schemaVersion": 1,
+        "mode": "rule",
+        "inputHash": "c81d9b32114558bd95b3",
+        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
+        "change": "公式ページの本文ハッシュが変化しました。リリースを確認したものではありません。",
+        "before": "以前の本文ハッシュを保存していました。",
+        "after": "本文の差分内容・公開日・新機能は未確認です。",
+        "workflow": "Antigravity等の公式Changelogを開き、記載された日付とバージョンを確認する。リリースが確認できるまでは導入判断を保留します。",
+        "steps": [
+          "公式出典の最新日付とバージョンを読む。",
+          "新機能・不具合修正・レイアウト変更のどれかを見分け、リリース本文があれば編集済み情報を追加する。"
+        ],
+        "commands": [],
+        "benefit": "ページの変更を見落としにくくします。新機能が使えることの証明にはなりません。",
+        "environment": "更新検知のみ。新機能やプラン対応は確認できていません。",
+        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
+        "community": {
+          "status": "not_searched",
+          "checkedAt": null,
+          "searches": [],
+          "sources": []
+        }
+      }
+    },
+    {
+      "id": "watch:3659b225cb3ef0a7e0",
+      "date": "2027-01-02",
+      "product": "OpenBot Changelog",
+      "category": "連携・自動化",
+      "title": "公式ページに変更を検知：OpenBot Changelog",
+      "score": 2,
+      "summary": "公開ページの本文が前回取得時と変わりました。新しいリリースとは限りません。内容の確認が必要です。",
+      "why": "普段使っているツールに変更があった可能性があります。ただし内容は未確認なので導入判断は保留してください。",
+      "try": "リンク先で新着日付と変更点を確認してください。重要な場合は手動で編集済みの情報に更新します。",
+      "availability": "更新検知のみ。新機能やプラン対応は確認できていません。",
+      "sourceUrl": "https://openbot.run/changelog",
+      "sourceName": "公式ページ監視",
+      "status": "要確認",
+      "reviewed": false,
+      "channel": "stable",
+      "tags": [
+        "要確認",
+        "変更監視"
+      ],
+      "auto": true,
+      "sourceText": "公開ページの本文が前回取得時と変わりました。新しいリリースとは限りません。内容の確認が必要です。",
+      "details": {
+        "schemaVersion": 1,
+        "mode": "rule",
+        "inputHash": "d72398978ccc3c3e9576",
+        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
+        "change": "公式ページの本文ハッシュが変化しました。リリースを確認したものではありません。",
+        "before": "以前の本文ハッシュを保存していました。",
+        "after": "本文の差分内容・公開日・新機能は未確認です。",
+        "workflow": "Antigravity等の公式Changelogを開き、記載された日付とバージョンを確認する。リリースが確認できるまでは導入判断を保留します。",
+        "steps": [
+          "公式出典の最新日付とバージョンを読む。",
+          "新機能・不具合修正・レイアウト変更のどれかを見分け、リリース本文があれば編集済み情報を追加する。"
+        ],
+        "commands": [],
+        "benefit": "ページの変更を見落としにくくします。新機能が使えることの証明にはなりません。",
+        "environment": "更新検知のみ。新機能やプラン対応は確認できていません。",
+        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
+        "community": {
+          "status": "not_searched",
+          "checkedAt": null,
+          "searches": [],
+          "sources": []
+        }
+      }
+    },
+    {
+      "id": "gh:nightly-labs/openbot:v0.99.0",
+      "date": "2027-01-01",
+      "product": "OpenBot",
+      "category": "連携・自動化",
+      "title": "OpenBot v0.99.0：公式リリース",
+      "score": 5,
+      "summary": "主な話題：モデル対応、エージェントの作業・設定。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
+      "why": "WindowsのAI専用PCでOpenBotとCodex/Claude/Geminiを動かす構成に影響する可能性が高い更新です。",
+      "try": "必ず重要な作業フォルダをバックアップし、公式ノートで更新手順と互換性を確認してください。",
+      "availability": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
+      "sourceUrl": "https://github.com/openbot-hub/openbot/releases/tag/v0.99.0",
+      "sourceName": "GitHub Releases",
+      "status": "自動収集",
+      "reviewed": false,
+      "channel": "stable",
+      "tags": [
+        "日本語暫定分類",
+        "OpenBot",
+        "自動収集"
+      ],
+      "auto": true,
+      "sourceText": "## What's Changed\n* Keep NO_REPLY out of the \"Working on it…\" message in chat apps by @wojciech-cichocki in https://github.com/openbot-hub/openbot/pull/46510\n* Show Remove for every WhatsApp group on Android by @nrb-dev in https://github.com/openbot-hub/openbot/pull/46511\n* Name each limit in full in the phone Plan limits by @nrb-dev in https://github.com/openbot-hub/openbot/pull/46470\n* Keep long names in phone chat pills on one line by @nrb-dev in https://github.com/openbot-hub/openbot/pull/46316\n* Mark the mobile app 1.4.20 available on iOS by @nrb-dev in https://github.com/openbot-hub/openbot/pull/46525\n* Show full buttons for button lines on phone Dashboard pages by @nrb-dev in https://github.com/openbot-hub/openbot/pull/46306\n* Always show the resize bar beside the chat list on wide phone screens by @nrb-dev in https://github.com/openbot-hub/openbot/pull/46152\n* Show a refused WhatsApp number as an error on the phone by @nrb-dev in https://github.com/openbot-hub/openbot/pull/46241\n* Keep the cursor place in an unsent message after a chat switch by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/46522\n* Ask before a queued message edit is discarded by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/46536\n* Stop a false provider error when a browser tab closes during any action by @wojciech-cichocki in https://github.com/openbot-hub/openbot/pull/46541\n* Send fewer counter calls and shorten the copy wait by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/46550\n* Keep the Chrome tab bar on top of a dialog that the site opens by @wojciech-cichocki in https://github.com/openbot-hub/openbot/pull/46532\n* Point to the message a teammate sent before a restart stopped it by @wojciech-cichocki in https://github.com/openbot-hub/openbot/pull/45614\n* Give all stacked bars the same round end by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/43217\n* Remove the \"Claude writes:\" label from Claude progress messages by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/39685\n* Keep the Cc and Bcc people in an email reply by default by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/46568\n* Keep HTML emails with blocked pictures readable on desktop and web by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/46575\n* Update the xardas pin: gentler comment on declined requests by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/46563\n* Update the xardas pin: ask for a reply on declined requests by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/46580\n* Test that an account deletion clears license seats and the organization by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/46583\n* Connect Computer Use again when a Codex chat loses it by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/46586\n* End a failed Gemini turn when a message joined it by @wojciech-cichocki in https://github.com/openbot-hub/openbot/pull/46547\n* Remove the email from server transfer offers when an account is deleted by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/46590\n* Expand model feature awareness and refine setting link cards by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/46591\n* Give each WhatsApp number its own page on the phone by @nrb-dev in https://github.com/openbot-hub/openbot/pull/46596\n* Add Pokka Mini and Pokka local reply voices on desktop by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/46585\n* Send the yes of a skill card as a reply to its question by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/46592\n* Mark the main chat tab when the main chat waits for you by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/46597\n* End the Mac screen saver before Computer Use acts by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/46599\n* Show connected apps first in the phone Marketplace by @nrb-dev in https://github.com/openbot-hub/openbot/pull/46614\n* Add the database schema of OpenBot 0.98.1 by @github-actions[bot] in https://github.com/openbot-hub/openbot/pull/46615\n* Update packages with high security advisories by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/46601\n* Try the iPhone microphone again when a voice shortcut starts by @nrb-dev in https://github.com/openbot-hub/openbot/pull/46574\n* Add threads to channels on the phone by @nrb-dev in https://github.com/openbot-hub/openbot/pull/46619\n* Show the start of a long new reply in an open phone chat by @nrb-dev in https://github.com/openbot-hub/openbot/pull/46542\n* Add Glow as an avatar style for agents by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/46225\n* Change the avatar style of all agents at once by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/46234\n* Scroll pushed Android sheet pages from the bottom of the screen by @nrb-dev in https://github.com/openbot-hub/openbot/pull/46624\n* Make the avatar of a new agent from its name by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/46606\n* Add a page about what belongs in OpenBot by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/46343\n* Let OpenCode agents call send_message and list_agents directly again by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/46629\n* Update the xardas pin: finer feature scores and fewer closed requests by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/46635\n* Keep the attached files of an unsent phone message by @nrb-dev in https://github.com/openbot-hub/openbot/pull/46519\n* Make WhatsApp Add group unavailable while the number is paused by @nrb-dev in https://github.com/openbot-hub/openbot/pull/46531\n* Add a space after each text that Wisper pastes by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/46646\n* Make notification settings simple and the same on each device by @nrb-dev in https://github.com/openbot-hub/openbot/pull/46652\n* Price GPT-5.4 mini in agent usage by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/46662\n* Run agents on another computer of the owner, over SSH or WebRTC by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/43451\n* Add Cohere Transcribe 2 Nano as a local speech model by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/46661\n* Show the limits of an added Claude account that uses a setup-token by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/46658\n* Improve voice model recommendations, upgrade prompts, and auto-update toggles by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/46656\n* Add Google Search Console to the Marketplace by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/46654\n* Open the iPhone keyboard again when the message box is stuck without it by @nrb-dev in https://github.com/openbot-hub/openbot/pull/46668\n* Choose the default voice model from the computer and preferred languages by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/46669\n* Let agents on a server browse through your computer with one switch by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/46672\n* Let OpenCode agents search the web when the chosen service has no key by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/46676\n* Add the Speed list to Glide by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/46681\n* Update the xardas pin: fewer repeated tokens in triage by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/46684\n* Show only the models of the account for a second Claude account by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/46671\n* Highlight a setting that an agent suggests with a soft dotted frame by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/46686\n* Add the notes of the mobile update 1.4.20.1 by @nrb-dev in https://github.com/openbot-hub/openbot/pull/46687\n* Offer Opus on a Claude Max plan when Claude leaves it out of its list by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/46690\n* Restore the missing records of a channel conversation by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/46701\n* Mark the setting that a notice or link opens with the soft dotted frame by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/46704\n* Do not send a Gemini live voice reply back as a request of the user by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/46703\n* Offer Download when a Mac cannot prepare an update twice by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/46722\n* Read Glide replies aloud with a voice on this computer by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/46715\n* Mark the place that an agent asks about or Glide shows with the soft dotted frame by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/46721\n* Add Czech to the apps and the public website by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/46700\n* Attach a file that is dropped on a page preview in a chat by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/43894\n* Keep the chat width when another chat opens beside the side panel by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/46731\n* Check the row again after a scroll before an agent clicks it by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/46729\n* Restore short, natural agent replies by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/46733\n* Update the referral article: invite code in the apps and the mobile path by @openbotgit[bot] in https://github.com/openbot-hub/openbot/pull/46709\n* Show the dotted frame on the message or card that you jump to by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/46744\n* Let the main chat continue a thread that the user opened by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/46748\n* Continue a Codex request after a restart when the agent wrote during its work by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/46739\n* Jump straight to an older date in a long agent chat by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/46749\n* Show the dotted frame when a chat, a Memory setting or a run opens by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/46756\n* Add explicit Daybreak selection for Codex agents by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/46751\n* Update the Terms & Conditions by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/46759\n* Find reminders and commitments in channels with Proactivity by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/46760\n* Group the two lines of a server menu row by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/46763\n* Fill the Google Meet camera with the face of the agent by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/46773\n* Give delegated models the connected apps of their agent by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/46772\n* Speak Gemini live voice with the pronunciation of the user's language by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/46785\n* Let chosen agents use a shared computer without a message from its owner by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/46777\n* Let agents use your own signed-in browser when you ask for it by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/46789\n* Let Claude Code save large app replies to a file again by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/46793\n* Restore a lost run permission of a routine check script by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/46801\n* Say which apps Glide cannot control by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/46807\n* Count updated servers in the release health check by @Sniezka1927 in https://github.com",
+      "sourceExcerpt": "Run agents on another computer of the owner, over SSH or WebRTC by @Sniezka1927 in https://github.com/openbot-hub/openbot/pull/43451 / Choose the default voice model from the computer and preferred languages by @NorbertBodziony in https://github.com/openbot-hub/openbot/pull/46669",
+      "details": {
+        "schemaVersion": 1,
+        "mode": "rule",
+        "inputHash": "acae8853ab5d19eb1322",
+        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
+        "change": "主な話題：モデル対応、エージェントの作業・設定。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
+        "before": "旧版の具体的な挙動は取得した本文だけでは確認できません。比較結果は未確認です。",
+        "after": "「OpenBot v0.99.0：公式リリース」で案内された範囲が対象です。機能・提供条件は下の公式出典で照合してください。",
+        "workflow": "AI作業用PCのテストフォルダで、画像素材一覧の作成からSNS投稿下書きの保存までを依頼する。対象は「OpenBot v0.99.0：公式リリース」。この更新が必要な操作に影響するかを切り分けるための提案です。",
+        "steps": [
+          "現在の製品名・バージョン・ログイン方法を控え、公開データを使うテスト用フォルダを用意する。",
+          "AI作業用PCのテストフォルダで、画像素材一覧の作成からSNS投稿下書きの保存までを依頼する。同じ入力・同じ依頼を保存する。",
+          "公式ノートの対象バージョンに切り替え、同じ依頼を再実行する。成功可否・手直し回数・出力差分を記録する。"
+        ],
+        "commands": [],
+        "benefit": "この作業で再現した場合に限り、やり直しや手動確認が減る可能性があります。速度・品質の改善率は測定していません。",
+        "environment": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
+        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
+        "community": {
+          "status": "none",
+          "checkedAt": "2027-01-02T02:26:08Z",
+          "searches": [
+            {
+              "platform": "GitHub",
+              "query": "repo:nightly-labs/openbot is:issue \"0.99.0\"",
+              "status": "unavailable",
+              "reason": "HTTPError"
+            },
+            {
+              "platform": "X",
+              "status": "unavailable",
+              "reason": "X API未設定。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
+            },
+            {
+              "platform": "Reddit",
+              "status": "not_searched",
+              "reason": "Actionsには承認済みのReddit API接続がありません。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
+            }
+          ],
+          "sources": []
+        }
+      },
+      "sourcePublishedAt": "2027-01-01T11:46:18Z"
+    },
     {
       "id": "watch:952998d0cc33a70d9a",
       "date": "2027-01-01",
@@ -1949,7 +2257,7 @@
         "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
         "community": {
           "status": "none",
-          "checkedAt": "2026-12-26T02:02:01Z",
+          "checkedAt": "2027-01-02T02:26:09Z",
           "searches": [
             {
               "platform": "GitHub",
@@ -2016,7 +2324,7 @@
         "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
         "community": {
           "status": "none",
-          "checkedAt": "2026-12-26T02:02:01Z",
+          "checkedAt": "2027-01-02T02:26:09Z",
           "searches": [
             {
               "platform": "GitHub",
@@ -20465,360 +20773,6 @@
         }
       },
       "sourcePublishedAt": "2026-11-26T10:47:17Z"
-    },
-    {
-      "id": "watch:a50733c2a54404f41c",
-      "date": "2026-11-26",
-      "product": "Anthropic ニュース",
-      "category": "連携・自動化",
-      "title": "公式ページに変更を検知：Anthropic ニュース",
-      "score": 2,
-      "summary": "公開ページの本文が前回取得時と変わりました。新しいリリースとは限りません。内容の確認が必要です。",
-      "why": "普段使っているツールに変更があった可能性があります。ただし内容は未確認なので導入判断は保留してください。",
-      "try": "リンク先で新着日付と変更点を確認してください。重要な場合は手動で編集済みの情報に更新します。",
-      "availability": "更新検知のみ。新機能やプラン対応は確認できていません。",
-      "sourceUrl": "https://www.anthropic.com/news",
-      "sourceName": "公式ページ監視",
-      "status": "要確認",
-      "reviewed": false,
-      "channel": "stable",
-      "tags": [
-        "要確認",
-        "変更監視"
-      ],
-      "auto": true,
-      "sourceText": "公開ページの本文が前回取得時と変わりました。新しいリリースとは限りません。内容の確認が必要です。",
-      "details": {
-        "schemaVersion": 1,
-        "mode": "rule",
-        "inputHash": "c81d9b32114558bd95b3",
-        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
-        "change": "公式ページの本文ハッシュが変化しました。リリースを確認したものではありません。",
-        "before": "以前の本文ハッシュを保存していました。",
-        "after": "本文の差分内容・公開日・新機能は未確認です。",
-        "workflow": "Antigravity等の公式Changelogを開き、記載された日付とバージョンを確認する。リリースが確認できるまでは導入判断を保留します。",
-        "steps": [
-          "公式出典の最新日付とバージョンを読む。",
-          "新機能・不具合修正・レイアウト変更のどれかを見分け、リリース本文があれば編集済み情報を追加する。"
-        ],
-        "commands": [],
-        "benefit": "ページの変更を見落としにくくします。新機能が使えることの証明にはなりません。",
-        "environment": "更新検知のみ。新機能やプラン対応は確認できていません。",
-        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
-        "community": {
-          "status": "not_searched",
-          "checkedAt": null,
-          "searches": [],
-          "sources": []
-        }
-      }
-    },
-    {
-      "id": "watch:4d5172041f79c5a0b5",
-      "date": "2026-11-26",
-      "product": "Antigravity 公式 Changelog",
-      "category": "連携・自動化",
-      "title": "公式ページに変更を検知：Antigravity 公式 Changelog",
-      "score": 2,
-      "summary": "公開ページの本文が前回取得時と変わりました。新しいリリースとは限りません。内容の確認が必要です。",
-      "why": "普段使っているツールに変更があった可能性があります。ただし内容は未確認なので導入判断は保留してください。",
-      "try": "リンク先で新着日付と変更点を確認してください。重要な場合は手動で編集済みの情報に更新します。",
-      "availability": "更新検知のみ。新機能やプラン対応は確認できていません。",
-      "sourceUrl": "https://antigravity.google/docs/changelog",
-      "sourceName": "公式ページ監視",
-      "status": "要確認",
-      "reviewed": false,
-      "channel": "stable",
-      "tags": [
-        "要確認",
-        "変更監視"
-      ],
-      "auto": true,
-      "sourceText": "公開ページの本文が前回取得時と変わりました。新しいリリースとは限りません。内容の確認が必要です。",
-      "details": {
-        "schemaVersion": 1,
-        "mode": "rule",
-        "inputHash": "2dcba4d2e9d8a0b06bc9",
-        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
-        "change": "公式ページの本文ハッシュが変化しました。リリースを確認したものではありません。",
-        "before": "以前の本文ハッシュを保存していました。",
-        "after": "本文の差分内容・公開日・新機能は未確認です。",
-        "workflow": "Antigravity等の公式Changelogを開き、記載された日付とバージョンを確認する。リリースが確認できるまでは導入判断を保留します。",
-        "steps": [
-          "公式出典の最新日付とバージョンを読む。",
-          "新機能・不具合修正・レイアウト変更のどれかを見分け、リリース本文があれば編集済み情報を追加する。"
-        ],
-        "commands": [],
-        "benefit": "ページの変更を見落としにくくします。新機能が使えることの証明にはなりません。",
-        "environment": "更新検知のみ。新機能やプラン対応は確認できていません。",
-        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
-        "community": {
-          "status": "not_searched",
-          "checkedAt": null,
-          "searches": [],
-          "sources": []
-        }
-      }
-    },
-    {
-      "id": "watch:c705f64b7129d77790",
-      "date": "2026-11-26",
-      "product": "OpenBot Changelog",
-      "category": "連携・自動化",
-      "title": "公式ページに変更を検知：OpenBot Changelog",
-      "score": 2,
-      "summary": "公開ページの本文が前回取得時と変わりました。新しいリリースとは限りません。内容の確認が必要です。",
-      "why": "普段使っているツールに変更があった可能性があります。ただし内容は未確認なので導入判断は保留してください。",
-      "try": "リンク先で新着日付と変更点を確認してください。重要な場合は手動で編集済みの情報に更新します。",
-      "availability": "更新検知のみ。新機能やプラン対応は確認できていません。",
-      "sourceUrl": "https://openbot.run/changelog",
-      "sourceName": "公式ページ監視",
-      "status": "要確認",
-      "reviewed": false,
-      "channel": "stable",
-      "tags": [
-        "要確認",
-        "変更監視"
-      ],
-      "auto": true,
-      "sourceText": "公開ページの本文が前回取得時と変わりました。新しいリリースとは限りません。内容の確認が必要です。",
-      "details": {
-        "schemaVersion": 1,
-        "mode": "rule",
-        "inputHash": "d72398978ccc3c3e9576",
-        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
-        "change": "公式ページの本文ハッシュが変化しました。リリースを確認したものではありません。",
-        "before": "以前の本文ハッシュを保存していました。",
-        "after": "本文の差分内容・公開日・新機能は未確認です。",
-        "workflow": "Antigravity等の公式Changelogを開き、記載された日付とバージョンを確認する。リリースが確認できるまでは導入判断を保留します。",
-        "steps": [
-          "公式出典の最新日付とバージョンを読む。",
-          "新機能・不具合修正・レイアウト変更のどれかを見分け、リリース本文があれば編集済み情報を追加する。"
-        ],
-        "commands": [],
-        "benefit": "ページの変更を見落としにくくします。新機能が使えることの証明にはなりません。",
-        "environment": "更新検知のみ。新機能やプラン対応は確認できていません。",
-        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
-        "community": {
-          "status": "not_searched",
-          "checkedAt": null,
-          "searches": [],
-          "sources": []
-        }
-      }
-    },
-    {
-      "id": "gh:anthropics/claude-code:v2.1.332",
-      "date": "2026-11-25",
-      "product": "Claude Code",
-      "category": "開発・CLI",
-      "title": "Claude Code v2.1.332：公式リリース",
-      "score": 5,
-      "summary": "主な話題：不具合修正、モデル対応、MCP・外部連携。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
-      "why": "現在使っているコーディングエージェントの操作性・信頼性に関わる更新です。MCPやCLIと組み合わせた作業への影響を確認できます。",
-      "try": "更新版のCLIを検証環境で試し、既存のスキル・設定・MCP接続に影響がないか確認してください。",
-      "availability": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
-      "sourceUrl": "https://github.com/anthropics/claude-code/releases/tag/v2.1.332",
-      "sourceName": "GitHub Releases",
-      "status": "自動収集",
-      "reviewed": false,
-      "channel": "stable",
-      "tags": [
-        "日本語暫定分類",
-        "Claude Code",
-        "自動収集"
-      ],
-      "auto": true,
-      "sourceText": "## What's changed\n\n- Added skills from MCP servers (beta). They show as `server:skill` in the `/` menu; other skills keep their names\n- Added a `PreSkillShellCommand` hook event that can refuse a skill or command's inline shell commands as it loads; on 2.1.331 and older, a settings file naming it opens a dialog at start\n- Added \"Always deliver\" to the prompt for held messages from other sessions\n- Added a footer line that stays while a flagged message has your session on a different model, until you pick one with `/model`\n- Added an OpenTelemetry `assistant_response` event for text Claude sends through SendUserMessage or Cowork's message tool, when response logging is on\n- Added a warning in VS Code and Desktop's Code tab when part of a session couldn't be saved, saying how to save it with `/compact`\n- Added a notice in VS Code and Desktop's Code tab when a resumed session's earlier messages weren't loaded, as the terminal already shows\n- Added your Cyber Verification Program access tier to the startup header, beside the model name when your tier applies to that model and you're signed in with a claude.ai account\n- Fixed `claude auth login` reporting `Login successful.` when a claude.ai login could not be saved: it now exits 1 and says what to check, such as a leftover lock file or a full disk\n- Fixed Read, @-mentions and compaction hanging on a named pipe that nothing writes to, such as a `.env` mounted by a locked secrets manager; the read now fails after 20 seconds\n- Fixed turns ending in \"Prompt is too long\" after repeated auto-compaction failures when one more compaction at the context limit could have kept them going\n- Fixed compaction failing when a summary kept running past the output limit: after three cut-off replies, the last try now asks for a shorter summary\n- Fixed a freeze when a permission rule or hook condition with several wildcards was checked against a long command\n- Fixed freezes and runaway memory use in most cases while a hook prints output without end\n- Fixed a freeze and context overflow when a hook blocks or fails during a turn, or after `/compact`, with a very large log; text over about 50,000 characters is now shortened\n- Fixed the terminal freezing, and ignoring Ctrl+C, while a local MCP server floods its standard output\n- Fixed a freeze when a prompt or piped input holds an `@` followed by a very long unbroken string, such as minified CSS with an embedded font\n- Fixed a long freeze when opening a rewind point after a large tracked file was rewritten\n- Fixed SSE MCP servers hanging or refusing every tool call after their event stream was cut and came back on a new endpoint or not at all, until reconnected by hand\n- Fixed Remote Control showing a session in the desktop app, VS Code or the Agent SDK as running while it waited there on a dialog or an MCP server's question\n- Fixed a usage limit being reported as reached to Remote Control, IDE and SDK clients after it had already reset\n- Fixed CLAUDE.md and rules files being sent to the model a second time, in most cases, after a session moves into a worktree under `.claude/worktrees` with EnterWorktree or is resumed there\n- Fixed tool calls that never ran being counted as done in a claude.ai chat's summary line after you declined a permission prompt in a session that had restarted\n- Linux: Fixed the Bash edit diff showing an unchanged symlink as edited after Claude had read the file through it\n- Fixed resuming a session and `/stats` freezing for seconds when a transcript holds many damaged lines\n- Fixed a family name such as `sonnet` in `--fallback-model` being dropped when `availableModels` allows only an older version of it\n- Fixed keys lagging for seconds while `/stats` reads large session transcripts, also after the dialog is closed, and with debug logging on while a language server floods its stderr\n- Fixed a session failing when the cloud refused its default model and an `availableModels` list that isn't enforced named neither it nor an older model of that family\n- Fixed an enforced list of older models failing on Google Cloud's Agent Platform and Foundry when the first is refused: it now steps down to the next in that family, if listed newest first\n- Fixed `opus` failing on Bedrock, Google Cloud's Agent Platform and Foundry behind a gateway that refuses a model in its own words: it now steps down to an older model that answers\n- Fixed the start-up model upgrade offer on Bedrock and Google Cloud's Agent Platform naming a model that your `availableModels` list leaves out\n- Fixed Bedrock sub-agents failing when your account lists no profile for their model in the parent's region: they now use the model's own profile, which can be outside that region\n- Fixed Foundry sessions leaving a model family when an admin's list blocks the version `sonnet`, `opus` or `haiku` points to: they now use its newest allowed version under a built-in or mapped name\n- Fixed the `sonnet` alias on Bedrock Mantle resolving to Haiku 4.5: it now means Sonnet 5, not Sonnet 5.5, and an account without Sonnet 5 gets an error, so enable it first\n- Fixed Ctrl+C at the prompt starting a new turn, and a double Ctrl+C not exiting, when a background agent it stopped had an unread subagent report\n- Fixed `/install-github-app` ticking a workflow again after going back with Esc\n- Fixed dictated text past 10,000 characters being lost\n- Fixed raw \"JSON Parse error\" and \"The operation was aborted.\" API errors when the non-streaming retry got a broken response or was interrupted\n- Fixed Esc not stopping computer use between actions on macOS when Claude Code's window or an app you allowed is in front; an Esc meant for that app's popup now stops computer use instead\n- Fixed a rare hang when a helper command, such as an API key helper, ran past its time limit\n- Fixed selecting text in fullscreen pushing the footer's right-hand label onto a second row, which moved the text under the mouse and could copy the wrong line\n- Fixed a PreToolUse hook's reason for asking not showing on terminal Read, Grep, Glob, Edit and Write prompts (anthropics/claude-code#102892, anthropics/claude-code#105343)\n- Fixed `temp_*` folders piling up in `~/.claude/plugins/cache` when a downloaded plugin couldn't be copied into place\n- Fixed `--effort` being ignored when starting an interactive session with `--environment` while `CLAUDE_CODE_EFFORT_LEVEL` is set to the same level\n- Fixed headless and cloud sessions reporting a foreground fork's Agent call as finished the moment the fork started\n- Fixed local MCP servers seeing a new session ID after a Remote Control session's process restarts\n- Fixed idle compaction being skipped for subscribers still well under their weekly limit\n- Fixed an @-mentioned text file with an extension being silently dropped when even its first 2,000 lines exceed the read limit; Claude is now told its size and how to read it\n- Fixed the plugin \"not cached\" error pointing to `/plugin` instead of `/reload-plugins`, the command that reloads plugins\n- Fixed self-hosted runner sessions failing their first clone under Anthropic-managed git when the machine's git config has an `includeIf \"gitdir:\"` or (git 2.44 to 2.46) `\"onbranch:\"` section\n- Fixed replies that start with phrases like \"You've used\" or \"You've hit your\" showing as a red usage limit error\n- Fixed a resumed conversation sometimes missing its last messages after a crash or kill on Bedrock, Google Cloud's Agent Platform, Foundry and other third-party providers\n- Fixed NotebookEdit saving an invalid notebook when an edit changes a cell's type; turning a cell with attachments into code is now refused\n- Fixed a long README in a design system moved from standalone Claude Design losing its list of files to load when Claude starts a deck or design\n- Fixed MCP tool calls failing with \"malformed task handle\" when the server's task ID is longer than 128 characters; IDs of up to 1,024 characters now work\n- Self-hosted runner: Fixed `--configure-git` sometimes reporting a hung `git --version` as a git that isn't on PATH\n- Fixed task ids being reused and deleted tasks coming back when several tasks were deleted or updated at once, and TaskGet listing completed tasks as blockers\n- Fixed stale and repeated rows in the fullscreen Ctrl+R history picker when prompts share a timestamp\n- Fixed Code Mode silently skipping a tool call whose input has a list of over 4,096 items, and freezing on a very large typed array in a tool's input, which is now refused\n- Fixed Code Mode leaving a message unanswered when it was typed during a command and Esc was pressed before Claude replied; the message now starts a new turn, which a second Esc stops\n- Fixed Code Mode not telling Claude when a slow command moved to the background and left its script with empty output, or of the time limit on background commands in `claude -p` and the Agent SDK\n- Fixed Code Mode sometimes waiting for minutes on a command that had already been stopped\n- Fixed a typed slash command's inline shell commands not running in Code Mode after a background script's output arrived\n- Fixed Code Mode sessions in the Agent SDK and `claude -p` sometimes losing Claude's last reply on resume after being stopped while a script was running\n- Remote Control: Fixed sessions hosted by the desktop app or VS Code showing as idle while /compact runs\n- Fixed a session sometimes losing its \"needs input\" status after a background task's report in Claude Desktop\n- Fixed Grep: -o missing an empty match at the end of a file with no last newline, -o with multiline adding an empty line or misnumbering lines in non-UTF-8 files, and -A and -B ignored beside a zero -C\n- Fixed unbinding a chord in `keybindings.json` still leaving its first key waiting for a second when it was spelled `meta` and bound as `alt`, or the reverse\n- Fixed moving an empty session to the background sometimes failing with \"Couldn't load transcript from file\"\n- Fixed OpenTelemetry reporting a failed `mcp_server_connection` event at each start for a built-in server that isn't turned on for the account\n- Fixed Esc not stopping a Bash command while it waited for its file diff in large or slow git repositories, which held the next message\n- Fixed pasted links and relative paths ending in an image file name appearing late and swallowing an Enter pressed right after\n- Fixed `/mcp reconnect all` and `/mcp disable all` counting a built-in server that isn't turned on for the account\n- Fixed interrupting a turn while a mod's `turn.step` hook was waiting showing \"user-cancel\" as an error instead of \"Interrupted\"\n- Fixed `~/.claude.json` being reported as corrupted when another session was in the middle of saving it\n- Fixed web searches failing with an API error when Claude's list of allowed or blocked domains was empty or had duplicates\n- Fixed resuming a paused workflow in Code Mode waiting for minutes while other background work was running\n- Fixed subagents in Code Mode failing with \"Agent stalled\" and losing their command when a script ran for more than 10 minutes\n- Improved `claude plugin marketplace add` on Windows to wait and try again in some cases when another program, such as a virus scanner, briefly holds the downloaded files\n- Windows: Improved stability on some company PCs, where Claude Code could exit with no output shortly after start\n- Improved computer use setup: the Screen Recording permission prompt can now restart Claude Code and resume the chat\n- Improved computer use to take less context until Claude uses it\n- Improved the error when a proxy or gateway cuts or damages a compressed response: a turn now ends in plain words instead of raw \"ZlibError fetching\" text\n- Improved `/context`: shorter output in fullscreen, so the total is less likely to scroll off in a short window, and the legend names its unit once\n- Improved peak memory use and speed of `/usage` on machines with many recent sessions\n- Improved `/permissions` to refuse a rule that would be skipped at the next start, such as ",
-      "sourceExcerpt": "Fixed Remote Control showing a session in the desktop app, VS Code or the Agent SDK as running while it waited there on a dialog or an MCP server's question / Fixed CLAUDE.md and rules files being sent to the model a second time, in most cases, after a session moves into a worktree under .claude/worktrees with EnterWorktree or is resumed there",
-      "details": {
-        "schemaVersion": 1,
-        "mode": "rule",
-        "inputHash": "f5d2ab79c5171996ffbe",
-        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
-        "change": "主な話題：不具合修正、モデル対応、MCP・外部連携。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
-        "before": "旧版の具体的な挙動は取得した本文だけでは確認できません。比較結果は未確認です。",
-        "after": "「Claude Code v2.1.332：公式リリース」で案内された範囲が対象です。機能・提供条件は下の公式出典で照合してください。",
-        "workflow": "読み取り専用のテスト用コネクターを一つ接続し、最初のターンと再接続後に同じツールが使えるかを確認する。対象は「Claude Code v2.1.332：公式リリース」。この更新が必要な操作に影響するかを切り分けるための提案です。",
-        "steps": [
-          "現在の製品名・バージョン・ログイン方法を控え、公開データを使うテスト用フォルダを用意する。",
-          "読み取り専用のテスト用コネクターを一つ接続し、最初のターンと再接続後に同じツールが使えるかを確認する。同じ入力・同じ依頼を保存する。",
-          "公式ノートの対象バージョンに切り替え、同じ依頼を再実行する。成功可否・手直し回数・出力差分を記録する。"
-        ],
-        "commands": [],
-        "benefit": "この作業で再現した場合に限り、やり直しや手動確認が減る可能性があります。速度・品質の改善率は測定していません。",
-        "environment": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
-        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
-        "community": {
-          "status": "candidates",
-          "checkedAt": "2026-11-25T04:47:24Z",
-          "searches": [
-            {
-              "platform": "GitHub",
-              "query": "repo:anthropics/claude-code is:issue \"2.1.332\"",
-              "status": "found"
-            },
-            {
-              "platform": "X",
-              "status": "unavailable",
-              "reason": "X API未設定。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
-            },
-            {
-              "platform": "Reddit",
-              "status": "not_searched",
-              "reason": "Actionsには承認済みのReddit API接続がありません。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
-            }
-          ],
-          "sources": [
-            {
-              "url": "https://github.com/anthropics/claude-code/issues/112112",
-              "title": "Claude has significantly drifted, continuously:",
-              "publishedAt": "2026-11-25T04:45:33Z",
-              "platform": "GitHub",
-              "kind": "user_report",
-              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
-              "summary": "利用者の投稿（原文タイトル）：Claude has significantly drifted, continuously:",
-              "excerpt": "**Bug Description** Claude has significantly drifted, continuously: we discussed and have continuously not built on \"Z\", we never built or build on \"second dimsional exponents\", and have discussed scalar collapses across the board many time",
-              "verified": false
-            },
-            {
-              "url": "https://github.com/anthropics/claude-code/issues/112109",
-              "title": "[FEATURE] Expose per-model weekly limits (e.g. Fable) in statusLine rate_limits",
-              "publishedAt": "2026-11-25T04:04:34Z",
-              "platform": "GitHub",
-              "kind": "user_report",
-              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
-              "summary": "利用者の投稿（原文タイトル）：[FEATURE] Expose per-model weekly limits (e.g. Fable) in statusLine rate_limits",
-              "excerpt": "## Feature request Please pass the per-model weekly usage rows (for example the Fable weekly bucket) to the `statusLine` command's stdin JSON, alongside the existing `rate_limits.seven_day`. ### What happens today (Claude Code 2.1.332, Wind",
-              "verified": false
-            },
-            {
-              "url": "https://github.com/anthropics/claude-code/issues/112089",
-              "title": "Subagents re-write ~50K tokens of identical start-up context on every spawn — add a cache breakpoint at the end of the shared start-up blocks",
-              "publishedAt": "2026-11-25T00:50:36Z",
-              "platform": "GitHub",
-              "kind": "user_report",
-              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
-              "summary": "利用者の投稿（原文タイトル）：Subagents re-write ~50K tokens of identical start-up context on every spawn — add a cache breakpoint at the end of the shared start-up blocks",
-              "excerpt": "**Version:** Claude Code 2.1.332, macOS. Measured from the harness's own transcript records (`api-request`, `api-request-blob`, `api-request-shape`, first `assistant` usage) in `~/.claude/projects/*/*/subagents/`. **What happens.** Every su",
-              "verified": false
-            }
-          ]
-        }
-      },
-      "sourcePublishedAt": "2026-11-25T01:32:14Z"
-    },
-    {
-      "id": "gh:nightly-labs/openbot:v0.78.0",
-      "date": "2026-11-25",
-      "product": "OpenBot",
-      "category": "連携・自動化",
-      "title": "OpenBot v0.78.0：公式リリース",
-      "score": 5,
-      "summary": "主な話題：安全性・権限管理、モデル対応、エージェントの作業・設定。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
-      "why": "MacとWindowsのAIエージェントに作業を委任する際の安全性に関わるため、優先して確認する価値があります。",
-      "try": "検証用リポジトリで現在の設定をバックアップし、権限・サンドボックス動作を更新前後で比較してください。",
-      "availability": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
-      "sourceUrl": "https://github.com/nightly-labs/openbot/releases/tag/v0.78.0",
-      "sourceName": "GitHub Releases",
-      "status": "自動収集",
-      "reviewed": false,
-      "channel": "stable",
-      "tags": [
-        "日本語暫定分類",
-        "OpenBot",
-        "自動収集"
-      ],
-      "auto": true,
-      "sourceText": "## What's Changed\n* Open the Claude sign-in page from OpenBot on macOS by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/15355\n* Restore MCP tools after a failed start of a server with no sign-in by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/15356\n* Keep the user's open question when a routine run asks one by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/15362\n* release: prepare the mobile app v1.4.13 by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15360\n* OpenBot Chrome extension by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/15115\n* Remove the empty Grok sessions that model checks leave by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/15389\n* Say when the processor cannot run Gemini, also with no CLI output by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/15390\n* build(nix): install OpenBot 0.77.0 by @github-actions[bot] in https://github.com/nightly-labs/openbot/pull/15391\n* Duplicate an agent on Windows without a file permission error by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/15399\n* Keep a secure sign-in that went to the next page when its submit times out by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/15408\n* Send Discord alerts for credit purchases by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/15447\n* Move extension shared tabs card into the server menu by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/15637\n* Keep a question card where it appeared in the turn by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/15646\n* Mark the mobile app 1.4.13 available on Android, and turn on its cloud servers and browser flags by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15663\n* Send a phone question answer to the server of the agent by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15296\n* Route GPT live voice to a Bluetooth headset on Android 11 and earlier by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15237\n* Open a tapped file before automatic picture downloads on mobile by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15272\n* Keep the last plan limit reading while a provider reconnects by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15303\n* Start new agents on a visible model, not a hidden one by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15246\n* Show the current spoken sentence in the GPT live voice chat message by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15265\n* Hide the server drawer close button from screen readers while the drawer is closed by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15208\n* Show thread replies that came while the mobile app was in the background by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15178\n* Reconnect the phone when requests time out on a stalled connection by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15171\n* Download a stopped chat video again when the server is connected by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/15128\n* Show Connect on the phone when a server runs its own provider CLI by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15255\n* Save chat files on iPhone through the share sheet by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15192\n* Select Alice on ElevenLabs key save on the phone by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15341\n* Tell the user why live voice cannot start and what to do by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15203\n* Open Shared files that a chat link names with a line number by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15677\n* Start a new Gemini session when Google refuses a schema tool result by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15671\n* Name the current desktop buttons in the phone steps to connect a computer by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15681\n* Speak in channels as in an agent chat by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/15668\n* Spread automatic update restarts and index the five-minute cron sweeps by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/15682\n* Explain the failing last page in the mobile MCP sign-in steps by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15688\n* Show \"Tap to see all\" on a cut visual card on mobile by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15691\n* Send only the tasks that a channel page needs to joined clients by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15672\n* Keep an agent on its own provider when only the model changes by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15658\n* Keep a star between letters or numbers in your own mobile message by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15664\n* Let agents find the voice conversation with the settings search by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15650\n* Check agent ownership in conversation reads and add protocol E2E coverage by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/15684\n* Sign in the Chrome extension in a normal browser tab by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/15699\n* Keep inline code in left-to-right order in right-to-left mobile chats by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15258\n* Continue a Codex chat when its saved model provider is gone by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/15700\n* Keep realtime-only OpenAI models out of the voice server Dictation list by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15418\n* Open the group chat at the waiting question card on mobile by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15414\n* Keep the name of a chat file shared from the phone by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15641\n* Make remote sync faster on the web client by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/15697\n* Report MCP servers that Pi cannot start by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/15708\n* Wake a sleeping Mac display before remote control by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15706\n* Use less CPU for streaming, workflows and joined clients by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/15712\n* Open the microphone while the phone speech model loads by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15402\n* Open the phone chat of the agent on the server that the user tapped by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15388\n* Add X as a Marketplace app that adds the X agent by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/15717\n* Show the form question above the field in the mobile question card by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15383\n* Keep a slow phone or web upload going while its send buffer drains by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15357\n* Post no WhatsApp \"Working on it…\" in a contact's chat on a personal number by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15363\n* Show the app connect card in the chat that the user reads by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15369\n* Show the agent title on the name line in the mobile chat list by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15726\n* Show all Sort orders in the Android chat-list menu by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15731\n* Keep typing in the private answer field while the server reconnects by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15740\n* Show the home agents when the list reveal cannot finish by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15741\n* Fade in new progress updates in the mobile chat by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15735\n* Retry a Hermes message start when the session changed at the same time by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15719\n* Skip chat downloads on the phone that no card or action needs by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15387\n* Call the Tasks page Threads on desktop and the web by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15707\n* Show a next step when OpenCode reports an unknown provider failure by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15710\n* Send workflow notifications to phones by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15659\n* Load a finished chat on the phone before the user opens it by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15744\n* Keep long Pi answers whole when they have many braces by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15732\n* Continue voice model downloads when the phone app goes to the background by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15758\n* Show agent question detail on joined servers and on the phone by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15773\n* Tell the phone user to download the voice model for Read aloud by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15765\n* Send product analytics events from the Chrome extension by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/15649\n* Turn off Codex's own browser plugins in OpenBot sessions by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/15794\n* Open a chat file link only when its folders match the file by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/15802\n* Make pin and unpin on the phone move at once by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15803\n* Open the server logo page from the server picture on mobile by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15807\n* Add thread limits to the mobile app and update them live by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15813\n* Make a new phone connection page after ICE gathering stalls by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15788\n* Stop chat-app agents from promising to tell the owner by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/15800\n* Show a clear message when iOS cannot load a picked photo by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15789\n* Save a phone agent's new account and model together by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15798\n* Remove nested list marks from text that is read aloud by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15804\n* Stop a browser tool call when its tab's page crashes by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15779\n* Add the prototype-mobile skill for in-app phone design variants by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15824\n* Show MCP Sign in on the phone for every HTTP server that is not signed in by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15820\n* Find the X reply button and post parts on the new X web app by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/15830\n* Let users hide servers in a hidden servers folder by @NorbertBodziony in https://github.com/nightly-labs/openbot/pull/15825\n* Open and create one-time routines on the phone by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15833\n* Show queued routine runs by their routine name on the phone by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15770\n* Stop Natural-style agents from repeating their opening line by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/15801\n* Keep phone confirm cards at full width so long values stay inside by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15843\n* Keep a swiped failed Live Activity hidden on the phone by @nrb-dev in https://github.com/nightly-labs/openbot/pull/15852\n* Use the rea",
-      "sourceExcerpt": "Duplicate an agent on Windows without a file permission error by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/15399 / Remove the empty Grok sessions that model checks leave by @Sniezka1927 in https://github.com/nightly-labs/openbot/pull/15389",
-      "details": {
-        "schemaVersion": 1,
-        "mode": "rule",
-        "inputHash": "4bd8940ce5c2bf289c60",
-        "basis": "公式原文からの抽出とルールによる試し方案。実測結果ではありません。",
-        "change": "主な話題：安全性・権限管理、モデル対応、エージェントの作業・設定。キーワードに基づく日本語の暫定分類です。具体的な変更内容と提供条件は公式原文で確認してください。",
-        "before": "旧版の具体的な挙動は取得した本文だけでは確認できません。比較結果は未確認です。",
-        "after": "「OpenBot v0.78.0：公式リリース」で案内された範囲が対象です。機能・提供条件は下の公式出典で照合してください。",
-        "workflow": "空の検証フォルダで、許可した操作と確認・拒否されるべき操作を一つずつ実行し、ダイアログと実行結果を比較する。対象は「OpenBot v0.78.0：公式リリース」。この更新が必要な操作に影響するかを切り分けるための提案です。",
-        "steps": [
-          "現在の製品名・バージョン・ログイン方法を控え、公開データを使うテスト用フォルダを用意する。",
-          "空の検証フォルダで、許可した操作と確認・拒否されるべき操作を一つずつ実行し、ダイアログと実行結果を比較する。同じ入力・同じ依頼を保存する。",
-          "公式ノートの対象バージョンに切り替え、同じ依頼を再実行する。成功可否・手直し回数・出力差分を記録する。"
-        ],
-        "commands": [],
-        "benefit": "この作業で再現した場合に限り、やり直しや手動確認が減る可能性があります。速度・品質の改善率は測定していません。",
-        "environment": "プラン・地域・アプリ/CLIの対応条件は公式ページで確認が必要です。",
-        "limitations": "ChatGPT Plus / Claude Pro / Google AI Proの契約からAPI利用権や他製品の機能を推定しません。CLI・アプリ・Webの提供差に注意してください。",
-        "community": {
-          "status": "candidates",
-          "checkedAt": "2026-11-25T04:47:24Z",
-          "searches": [
-            {
-              "platform": "GitHub",
-              "query": "repo:nightly-labs/openbot is:issue \"0.78.0\"",
-              "status": "found"
-            },
-            {
-              "platform": "X",
-              "status": "unavailable",
-              "reason": "X API未設定。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
-            },
-            {
-              "platform": "Reddit",
-              "status": "not_searched",
-              "reason": "Actionsには承認済みのReddit API接続がありません。日次レポートまたは編集時に本文を確認できた投稿を採用します。"
-            }
-          ],
-          "sources": [
-            {
-              "url": "https://github.com/nightly-labs/openbot/issues/16050",
-              "title": "[Bug]: Chrome connection error lacks a verified extension installation link",
-              "publishedAt": "2026-11-24T20:18:56Z",
-              "platform": "GitHub",
-              "kind": "user_report",
-              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
-              "summary": "利用者の投稿（原文タイトル）：[Bug]: Chrome connection error lacks a verified extension installation link",
-              "excerpt": "### Platform Windows ### Installation source Other ### OpenBot version 0.78.0 ### Operating system and hardware Windows 10.0.26300 (x64) ### Agent runs on Desktop app ### Providers ChatGPT (Codex CLI) ### Provider CLI version 0.172.0 ### Mo",
-              "verified": false
-            },
-            {
-              "url": "https://github.com/nightly-labs/openbot/issues/16076",
-              "title": "[Bug]: Browser: Instagram cookie consent banner cannot be dismissed, blocks login",
-              "publishedAt": "2026-11-24T21:11:10Z",
-              "platform": "GitHub",
-              "kind": "user_report",
-              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
-              "summary": "利用者の投稿（原文タイトル）：[Bug]: Browser: Instagram cookie consent banner cannot be dismissed, blocks login",
-              "excerpt": "### Platform Windows ### Installation source Other ### OpenBot version 0.78.0 ### Operating system and hardware Windows 10.0.22631 (x64) ### Agent runs on Desktop app ### Seen in Desktop app ### Providers Claude (Claude Code) ### Provider C",
-              "verified": false
-            },
-            {
-              "url": "https://github.com/nightly-labs/openbot/issues/16087",
-              "title": "[Bug]: HTML preview swallows hash links, so hash-routed pages cannot navigate",
-              "publishedAt": "2026-11-24T21:38:07Z",
-              "platform": "GitHub",
-              "kind": "user_report",
-              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
-              "summary": "利用者の投稿（原文タイトル）：[Bug]: HTML preview swallows hash links, so hash-routed pages cannot navigate",
-              "excerpt": "### Platform Linux ### Installation source Other ### OpenBot version 0.78.0 ### Operating system and hardware Linux 6.17.0-1029-nvidia (arm64) ### Agent runs on Server ### Providers Claude (Claude Code) ### Provider CLI version 2.1.331 ### ",
-              "verified": false
-            },
-            {
-              "url": "https://github.com/nightly-labs/openbot/issues/16245",
-              "title": "[Bug]: openbot.save_mcp_server via tool_call turns headers array objects into null",
-              "publishedAt": "2026-11-25T04:34:34Z",
-              "platform": "GitHub",
-              "kind": "user_report",
-              "relation": "同じバージョンへの言及。機能別の関連性・再現性は未確認。",
-              "summary": "利用者の投稿（原文タイトル）：[Bug]: openbot.save_mcp_server via tool_call turns headers array objects into null",
-              "excerpt": "### Platform macOS ### Installation source Other ### OpenBot version 0.78.0 ### Operating system and hardware macOS 15.8.3 (x64) ### Agent runs on Desktop app ### Providers Cursor ### Provider CLI version 2026.11.22-e9042b2 ### Model gemini",
-              "verified": false
-            }
-          ]
-        }
-      },
-      "sourcePublishedAt": "2026-11-24T17:33:10Z"
     },
     {
       "id": "claude-2-1-314",
